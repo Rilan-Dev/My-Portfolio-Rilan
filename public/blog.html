@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog | Mohammed Rilan</title>
+    <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        /* Enhanced Blog Detail Page Styles */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-color: #ff6b6b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body.blog-detail-page {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Progress Bar */
+        .blog-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: var(--primary-gradient);
+            z-index: 1000;
+            transition: width 0.1s ease;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Container */
+        .blog-detail-shell {
+            max-width: fit-content;
+            padding-top: 30px;
+            padding-bottom: 80px;
+            padding-left: 80px;
+            padding-right: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Header Section */
+        .blog-detail-header {
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-color);
+            color: var(--text-primary);
+        }
+
+        .back-btn ion-icon {
+            font-size: 20px;
+        }
+
+        .meta-block {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .blog-pill {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-block .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-muted);
+            border-radius: 50%;
+        }
+
+        .meta-block time,
+        #detail-readtime {
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .blog-detail-title {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 20px 0 30px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .author-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        .author-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Hero Image Section */
+        .blog-hero {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin: 40px 0;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .blog-hero img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            transition: transform 10s ease;
+        }
+
+        .blog-hero:hover img {
+            transform: scale(1.05);
+        }
+
+        .blog-hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+            pointer-events: none;
+        }
+
+        /* Content Section */
+        .blog-detail-content {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            margin: 40px 0;
+            border: 1px solid var(--border-color);
+            animation: fadeInUp 0.8s ease 0.4s both;
+            backdrop-filter: blur(10px);
+        }
+
+        .blog-detail-content h1,
+        .blog-detail-content h2,
+        .blog-detail-content h3,
+        .blog-detail-content h4,
+        .blog-detail-content h5,
+        .blog-detail-content h6 {
+            margin: 40px 0 20px;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .blog-detail-content h1 {
+            font-size: 2.5rem;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 20px;
+            margin-top: 0;
+        }
+
+        .blog-detail-content h2 {
+            font-size: 2rem;
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+        }
+
+        .blog-detail-content h3 {
+            font-size: 1.5rem;
+            border-left: 4px solid #f093fb;
+            padding-left: 20px;
+        }
+
+        .blog-detail-content p {
+            margin: 20px 0;
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .blog-detail-content strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .blog-detail-content em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .blog-detail-content a {
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .blog-detail-content a:hover {
+            border-bottom-color: var(--accent-color);
+        }
+
+        .blog-detail-content ul,
+        .blog-detail-content ol {
+            margin: 20px 0 20px 30px;
+            color: var(--text-secondary);
+        }
+
+        .blog-detail-content li {
+            margin: 10px 0;
+            font-size: 17px;
+        }
+
+        .blog-detail-content code {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-color);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+        }
+
+        .blog-detail-content pre {
+            background: #1a1a1a;
+            border-radius: var(--radius-md);
+            padding: 25px;
+            margin: 30px 0;
+            overflow-x: auto;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+
+        .blog-detail-content pre::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f56;
+            box-shadow: 20px 0 #ffbd2e, 40px 0 #27ca3f;
+        }
+
+        .blog-detail-content blockquote {
+            border-left: 4px solid var(--accent-color);
+            padding: 25px;
+            margin: 30px 0;
+            background: rgba(255, 107, 107, 0.05);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-style: italic;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-detail-content blockquote::before {
+            content: '"';
+            position: absolute;
+            font-size: 120px;
+            color: rgba(255, 107, 107, 0.1);
+            top: -40px;
+            left: 10px;
+            font-family: serif;
+        }
+
+        .blog-detail-content blockquote p {
+            font-size: 18px;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .blog-detail-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+            margin: 30px 0;
+            display: block;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .blog-detail-content img:hover {
+            transform: scale(1.01);
+        }
+
+        .blog-detail-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .blog-detail-content th {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .blog-detail-content td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .blog-detail-content tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Social Share Section */
+        .blog-share {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid var(--border-color);
+            animation: fadeInUp 0.8s ease 0.6s both;
+            backdrop-filter: blur(10px);
+        }
+
+        .blog-share h3 {
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .share-btn.twitter:hover {
+            background: #1da1f2;
+            border-color: #1da1f2;
+            color: white;
+        }
+
+        .share-btn.linkedin:hover {
+            background: #0077b5;
+            border-color: #0077b5;
+            color: white;
+        }
+
+        .share-btn.facebook:hover {
+            background: #4267B2;
+            border-color: #4267B2;
+            color: white;
+        }
+
+        .share-btn.copy:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Author Bio Section */
+        .author-bio {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            animation: fadeInUp 0.8s ease 0.8s both;
+            backdrop-filter: blur(10px);
+        }
+
+        .author-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .author-bio-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .author-bio-content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* Related Posts Section */
+        .related-posts {
+            margin: 60px 0 40px;
+            animation: fadeInUp 0.8s ease 1s both;
+        }
+
+        .related-posts h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .related-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            height: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .related-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-color);
+        }
+
+        .related-card-media {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .related-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .related-card:hover .related-card-media img {
+            transform: scale(1.1);
+        }
+
+        .related-card-body {
+            padding: 25px;
+        }
+
+        .related-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .related-card-category {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .related-card-date {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .related-card-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            color: var(--text-primary);
+        }
+
+        .related-card-excerpt {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-clamp: 3;
+        }
+
+        .related-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .related-card-link:hover {
+            gap: 12px;
+        }
+
+        /* Footer CTA Section */
+        .blog-detail-footer {
+            margin: 60px 0 40px;
+            animation: fadeInUp 0.8s ease 1.2s both;
+        }
+
+        .cta {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .cta p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+        }
+
+        .cta .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 40px;
+            background: var(--primary-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .blog-detail-shell {
+                padding-top: 80px;
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .blog-detail-title {
+                font-size: 2.2rem;
+            }
+
+            .blog-detail-content {
+                padding: 30px;
+            }
+
+            .blog-detail-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .blog-detail-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .blog-detail-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .blog-hero img {
+                height: 300px;
+            }
+
+            .author-bio {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+
+            .share-buttons {
+                justify-content: center;
+            }
+
+            .share-btn {
+                flex: 1;
+                min-width: 140px;
+                justify-content: center;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                padding: 30px 20px;
+            }
+
+            .cta p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blog-detail-title {
+                font-size: 1.8rem;
+            }
+
+            .meta-block {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .meta-block .dot {
+                display: none;
+            }
+
+            .blog-detail-content {
+                padding: 20px;
+            }
+
+            .share-btn {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="blog-detail-page">
+    <!-- Progress Bar -->
+    <div class="blog-progress" id="blog-progress"></div>
+    
+    <!-- Main Content -->
+    <main class="blog-detail-shell">
+        <!-- Header Section -->
+        <header class="blog-detail-header">
+            <a href="./index.html#blog" class="back-btn">
+                <ion-icon name="arrow-back-outline"></ion-icon>
+                Back to Blog
+            </a>
+            
+            <div class="meta-block">
+                <span class="blog-pill" id="detail-category">Technology</span>
+                <span class="dot"></span>
+                <time id="detail-date">March 15, 2024</time>
+                <span class="dot"></span>
+                <span id="detail-readtime">5 min read</span>
+            </div>
+            
+            <h1 class="blog-detail-title" id="detail-title">Mastering Modern Web Development: Best Practices and Tools</h1>
+            
+            <div class="author-meta">
+                <div class="author-info">
+                    <img src="./assets/images/my-avatar.png" alt="Mohammed Rilan" class="author-thumb">
+                    <div>
+                        <h4>Mohammed Rilan</h4>
+                        <p>Full Stack Developer & Technical Writer</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Image -->
+        <section class="blog-hero">
+            <div class="blog-hero-overlay"></div>
+            <img id="detail-image" src="./assets/images/blog-1.jpg" alt="Blog header image" loading="lazy" />
+        </section>
+
+        <!-- Main Content -->
+        <article class="blog-detail-content" id="detail-content">
+            <p>In the rapidly evolving landscape of web development, staying updated with modern practices and tools is crucial for building efficient, scalable, and maintainable applications. This comprehensive guide explores the essential tools and best practices every developer should know.</p>
+
+            <h2>1. Modern JavaScript Frameworks</h2>
+            <p>The JavaScript ecosystem has matured significantly, offering powerful frameworks for different use cases:</p>
+            
+            <h3>React.js</h3>
+            <p>With its component-based architecture and virtual DOM, React continues to dominate the frontend landscape. The introduction of React Hooks has revolutionized state management and lifecycle methods.</p>
+            
+            <pre>
+              <code class="language-javascript">
+                // Example React component with hooks
+                import React, { useState, useEffect } from 'react';
+
+                const Counter = () =&gt; {
+                    const [count, setCount] = useState(0);
+                    
+                    useEffect(() =&gt; {
+                        document.title = `Count: ${count}`;
+                    }, [count]);
+                    
+                    return (
+                        &lt;div&gt;
+                            &lt;p&gt;Count: &#123;count&#125;&lt;/p&gt;
+                            &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+                                Increment
+                            &lt;/button&gt;
+                        &lt;/div&gt;
+                    );
+                };
+              </code>
+            </pre>
+
+            <h3>Vue.js 3</h3>
+            <p>Vue 3 introduces the Composition API, providing better TypeScript support and improved performance. Its progressive nature makes it adaptable for projects of all sizes.</p>
+
+            <h2>2. Server-Side Technologies</h2>
+            <p>Modern backend development focuses on performance, scalability, and developer experience:</p>
+
+            <ul>
+                <li><strong>Node.js with Express:</strong> Fast, unopinionated web framework</li>
+                <li><strong>Next.js:</strong> Full-stack React framework with server-side rendering</li>
+                <li><strong>GraphQL:</strong> Query language for APIs with precise data fetching</li>
+                <li><strong>Serverless Architecture:</strong> Cost-effective and scalable solutions</li>
+            </ul>
+
+            <blockquote>
+                <p>"The best tools are those that solve specific problems efficiently while maintaining developer productivity and code quality."</p>
+            </blockquote>
+
+            <h2>3. Development Tools and Workflow</h2>
+            <p>A proper development setup can significantly boost productivity:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tool</th>
+                        <th>Purpose</th>
+                        <th>Popular Choice</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Package Manager</td>
+                        <td>Dependency management</td>
+                        <td>npm / yarn / pnpm</td>
+                    </tr>
+                    <tr>
+                        <td>Bundler</td>
+                        <td>Module bundling</td>
+                        <td>Webpack / Vite</td>
+                    </tr>
+                    <tr>
+                        <td>Testing Framework</td>
+                        <td>Test automation</td>
+                        <td>Jest / Vitest</td>
+                    </tr>
+                    <tr>
+                        <td>Type Checking</td>
+                        <td>Static type analysis</td>
+                        <td>TypeScript</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>4. Performance Optimization</h2>
+            <p>Performance is no longer a luxury but a necessity. Key optimization strategies include:</p>
+
+            <ol>
+                <li><strong>Code Splitting:</strong> Load only what's necessary</li>
+                <li><strong>Lazy Loading:</strong> Defer non-critical resources</li>
+                <li><strong>Image Optimization:</strong> Use modern formats (WebP, AVIF)</li>
+                <li><strong>Caching Strategies:</strong> Implement proper cache policies</li>
+                <li><strong>Bundle Analysis:</strong> Identify and remove bloat</li>
+            </ol>
+
+            <h2>5. DevOps and Deployment</h2>
+            <p>Modern deployment pipelines ensure reliability and efficiency:</p>
+
+            <p>Continuous Integration and Continuous Deployment (CI/CD) pipelines automate testing and deployment processes. Tools like GitHub Actions, GitLab CI, and Jenkins help maintain code quality and streamline releases.</p>
+
+            <h2>Conclusion</h2>
+            <p>The web development landscape continues to evolve at a rapid pace. By mastering modern tools and following best practices, developers can build applications that are not only functional but also performant, maintainable, and scalable. The key is to stay curious, keep learning, and adapt to new technologies while maintaining a solid foundation in core principles.</p>
+        </article>
+
+        <div class="blog-modal" data-blog-modal>
+          <div class="blog-modal-overlay" data-blog-overlay></div>
+          <article class="blog-modal-card">
+            <button class="modal-close-btn" aria-label="Close blog post" data-blog-close>
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+            <div class="blog-modal-media">
+              <img src="" alt="Blog header" id="blog-modal-image" loading="lazy" />
+            </div>
+            <div class="blog-modal-content-wrapper">
+              <p class="blog-modal-meta" id="blog-modal-meta"></p>
+              <h3 class="blog-modal-title" id="blog-modal-title"></h3>
+              <div class="blog-modal-content" id="blog-modal-content"></div>
+            </div>
+          </article>
+      </div>
+
+        <!-- Social Share
+        <div class="blog-share">
+            <h3>Share this post:</h3>
+            <div class="share-buttons">
+                <button class="share-btn twitter" onclick="shareOnTwitter()">
+                    <ion-icon name="logo-twitter"></ion-icon>
+                    Twitter
+                </button>
+                <button class="share-btn linkedin" onclick="shareOnLinkedIn()">
+                    <ion-icon name="logo-linkedin"></ion-icon>
+                    LinkedIn
+                </button>
+                <button class="share-btn facebook" onclick="shareOnFacebook()">
+                    <ion-icon name="logo-facebook"></ion-icon>
+                    Facebook
+                </button>
+                <button class="share-btn copy" onclick="copyLink()">
+                    <ion-icon name="link-outline"></ion-icon>
+                    Copy Link
+                </button>
+            </div>
+        </div> -->
+
+        <!-- Author Bio -->
+        <section class="author-bio">
+            <img src="./assets/images/my-avatar.png" alt="Mohammed Rilan" class="author-avatar">
+            <div class="author-bio-content">
+                <h3>About the Author</h3>
+                <p>Mohammed Rilan is a passionate Full Stack Developer with over 5 years of experience in building modern web applications. He specializes in JavaScript ecosystems, cloud architecture, and performance optimization. When not coding, he enjoys writing technical articles and mentoring aspiring developers.</p>
+                <a href="./index.html#contact" class="btn ghost">Get in Touch</a>
+            </div>
+        </section>
+
+        <!-- Related Posts -->
+        <section class="related-posts">
+            <h2>Related Posts</h2>
+            <div class="related-grid" id="related-grid">
+                <!-- Example Related Posts -->
+                <div class="related-card">
+                    <div class="related-card-media">
+                        <img src="./assets/images/blog-2.jpg" alt="React Performance" loading="lazy">
+                    </div>
+                    <div class="related-card-body">
+                        <div class="related-card-meta">
+                            <span class="related-card-category">React</span>
+                            <span class="related-card-date">Feb 28, 2024</span>
+                        </div>
+                        <h3 class="related-card-title">Advanced React Performance Optimization Techniques</h3>
+                        <p class="related-card-excerpt">Learn how to optimize your React applications for maximum performance with these advanced techniques and tools.</p>
+                        <a href="#" class="related-card-link">
+                            Read More
+                            <ion-icon name="arrow-forward-outline"></ion-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="related-card">
+                    <div class="related-card-media">
+                        <img src="./assets/images/blog-3.jpg" alt="API Design" loading="lazy">
+                    </div>
+                    <div class="related-card-body">
+                        <div class="related-card-meta">
+                            <span class="related-card-category">Backend</span>
+                            <span class="related-card-date">Jan 15, 2024</span>
+                        </div>
+                        <h3 class="related-card-title">REST vs GraphQL: Choosing the Right API Architecture</h3>
+                        <p class="related-card-excerpt">A comprehensive comparison between REST and GraphQL APIs to help you make informed architectural decisions.</p>
+                        <a href="#" class="related-card-link">
+                            Read More
+                            <ion-icon name="arrow-forward-outline"></ion-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="related-card">
+                    <div class="related-card-media">
+                        <img src="./assets/images/blog-4.jpg" alt="DevOps" loading="lazy">
+                    </div>
+                    <div class="related-card-body">
+                        <div class="related-card-meta">
+                            <span class="related-card-category">DevOps</span>
+                            <span class="related-card-date">Dec 10, 2023</span>
+                        </div>
+                        <h3 class="related-card-title">Building Efficient CI/CD Pipelines for Modern Web Apps</h3>
+                        <p class="related-card-excerpt">Step-by-step guide to setting up automated deployment pipelines that ensure code quality and reliability.</p>
+                        <a href="#" class="related-card-link">
+                            Read More
+                            <ion-icon name="arrow-forward-outline"></ion-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer CTA -->
+        <footer class="blog-detail-footer">
+            <div class="cta">
+                <p>Want to chat about this post or discuss potential projects?</p>
+                <a href="./index.html#contact" class="btn">
+                    <ion-icon name="chatbubble-outline"></ion-icon>
+                    Get in touch
+                </a>
+            </div>
+        </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script type="module" src="./assets/js/blog-detail.js"></script>
+    
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+</body>
+</html>

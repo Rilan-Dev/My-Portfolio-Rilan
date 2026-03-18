@@ -1,397 +1,1136 @@
 "use strict";
 
-// Load all dynamic content when DOM is ready
-document.addEventListener("DOMContentLoaded", function () {
-  loadPersonalInfo();
-  loadAboutSection();
-  loadResumeSection();
-  loadPortfolioSection();
-  loadBlogSection();
+import {
+  fetchPortfolioData,
+  subscribeToPortfolioData,
+  submitContactMessage,
+} from "./data.js";
+import { initAnalytics, logEvent, getAnalyticsInstance } from "./firebase.js";
+
+let portfolioData = null;
+let unsubscribePortfolioListener = null;
+let staticFeaturesInitialized = false;
+let testimonialHandlersBound = false;
+let filterHandlersInitialized = false;
+let currentFilterValue = "all";
+let categoryLabelMap = {};
+let blogModalElements = {};
+let markdownLoaderPromise = null;
+
+const ICON_NAME_PATTERN = /^[a-z0-9-]+$/i;
+const FALLBACKS = {
+  avatar: "./assets/images/my-avatar.png",
+  service: "./assets/images/icon-dev.svg",
+  testimonial: "./assets/images/avatar-1.png",
+  client: "./assets/images/logo-1-color.png",
+  project: "./assets/images/project-1.jpg",
+  blog: "./assets/images/blog-1.jpg",
+};
+
+function sanitizeText(value) {
+  if (typeof value !== "string") return "";
+  return value.replace(/[&<>"']/g, (char) => {
+    switch (char) {
+      case "&":
+        return "&amp;";
+      case "<":
+        return "&lt;";
+      case ">":
+        return "&gt;";
+      case '"':
+        return "&quot;";
+      case "'":
+        return "&#39;";
+      default:
+        return char;
+    }
+  });
+}
+
+function sanitizeUrl(url) {
+  if (typeof url !== "string") return "#";
+  const trimmed = url.trim();
+  if (/^(https?:|mailto:|tel:)/i.test(trimmed)) {
+    return trimmed;
+  }
+  return "#";
+}
+
+function sanitizeIconName(name, fallback = "link-outline") {
+  if (typeof name !== "string") return fallback;
+  const normalized = name.trim();
+  return ICON_NAME_PATTERN.test(normalized) ? normalized : fallback;
+}
+
+function getSafeImage(url, fallback) {
+  const safe = sanitizeUrl(url || "");
+  if (!safe || safe === "#") {
+    return fallback;
+  }
+  return safe;
+}
+
+function truncateText(text, maxLength = 200) {
+  if (typeof text !== "string") return "";
+  if (text.length <= maxLength) return text;
+  return `${text.slice(0, maxLength - 1)}…`;
+}
+
+function stripMarkdown(md = "") {
+  return md
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/\!\[[^\]]*]\([^)]+\)/g, " ")
+    .replace(/\[[^\]]*]\([^)]+\)/g, " ")
+    .replace(/[*_~>#-]/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function sanitizeHtml(html) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html || "", "text/html");
+  doc.querySelectorAll("script, style").forEach((node) => node.remove());
+  doc.querySelectorAll("*").forEach((el) => {
+    [...el.attributes].forEach((attr) => {
+      const name = attr.name.toLowerCase();
+      if (name.startsWith("on")) {
+        el.removeAttribute(attr.name);
+        return;
+      }
+      if ((name === "src" || name === "href") && !/^(https?:|mailto:|tel:|#)/i.test(attr.value)) {
+        el.removeAttribute(attr.name);
+      }
+    });
+  });
+  return doc.body.innerHTML;
+}
+
+function loadMarkdownParser() {
+  if (typeof window !== "undefined" && window.marked) {
+    return Promise.resolve(window.marked);
+  }
+  if (!markdownLoaderPromise) {
+    markdownLoaderPromise = import("./marked.esm.js")
+      .then((mod) => {
+        window.marked = mod.marked;
+        return mod.marked;
+      })
+      .catch(() => null);
+  }
+  return markdownLoaderPromise;
+}
+
+function renderMarkdownSafe(md) {
+  let rawHtml = "";
+  if (md && typeof window !== "undefined" && window.marked) {
+    rawHtml = window.marked.parse(md);
+  } else if (typeof md === "string") {
+    rawHtml = md.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+  }
+  return sanitizeHtml(rawHtml);
+}
+
+document.addEventListener("DOMContentLoaded", initializeApplication);
+
+async function initializeApplication() {
+  initAnalytics()
+    .then((analytics) => {
+      if (analytics) {
+        logEvent(analytics, "screen_view", {
+          firebase_screen: "portfolio",
+          firebase_screen_class: "LandingPage",
+        });
+      }
+    })
+    .catch(() => { });
+
+  loadMarkdownParser().catch(() => { });
+
+  await loadInitialData();
+  initStaticFunctionality();
+  bindDynamicInteractions();
+  setupRealtimeUpdates();
+}
+
+async function loadInitialData() {
+  try {
+    portfolioData = await fetchPortfolioData();
+  } catch (error) {
+    console.error("Failed to fetch portfolio data from Firebase:", error);
+    portfolioData = {};
+  }
+
+  renderPortfolio(portfolioData);
+}
+
+function setupRealtimeUpdates() {
+  if (unsubscribePortfolioListener) {
+    unsubscribePortfolioListener();
+  }
+
+  unsubscribePortfolioListener = subscribeToPortfolioData((data) => {
+    portfolioData = data;
+    renderPortfolio(portfolioData);
+    bindDynamicInteractions();
+  }, {
+    onError: (error) => {
+      console.error("Real-time portfolio listener failed:", error);
+    },
+  });
+}
+
+function renderPortfolio(data) {
+  if (!data || typeof data !== "object") {
+    return;
+  }
+
+  loadPersonalInfo(data.personalInfo);
+  loadAboutSection(data.about);
+  loadResumeSection(data.resume);
+  loadPortfolioSection(data.portfolio);
+  loadBlogSection(data.blog);
+
+  const analytics = getAnalyticsInstance();
+  if (analytics) {
+    logEvent(analytics, "portfolio_content_rendered");
+  }
+}
+
+function bindDynamicInteractions() {
   initTestimonialModals();
-  initAllFunctionality();
-});
+  bindPortfolioFilters();
+  bindBlogCards();
+}
 
-// Personal Information Loader
-function loadPersonalInfo() {
-  // Set basic info
-  document.getElementById("sidebar-name").textContent =
-    portfolioData.personalInfo.name;
-  document.getElementById("sidebar-title").textContent =
-    portfolioData.personalInfo.title;
-  document.getElementById("avatar-img").src = portfolioData.personalInfo.avatar;
-  document.getElementById("avatar-img").alt = portfolioData.personalInfo.name;
+function loadPersonalInfo(personalInfo = {}) {
+  const nameElement = document.getElementById("sidebar-name");
+  const titleElement = document.getElementById("sidebar-title");
+  const avatarImg = document.getElementById("avatar-img");
 
-  // Load contacts
+  if (nameElement) {
+    nameElement.textContent = personalInfo.name || "";
+  }
+
+  if (titleElement) {
+    titleElement.textContent = personalInfo.title || "";
+  }
+
+  if (avatarImg) {
+    avatarImg.src = getSafeImage(personalInfo.avatar, FALLBACKS.avatar);
+    avatarImg.alt = personalInfo.name || "Profile avatar";
+  }
+
   const contactsList = document.getElementById("contacts-list");
-  portfolioData.personalInfo.contacts.forEach((contact) => {
-    const li = document.createElement("li");
-    li.className = "contact-item";
+  if (contactsList) {
+    contactsList.innerHTML = "";
+    const contacts = Array.isArray(personalInfo.contacts)
+      ? personalInfo.contacts
+      : [];
 
-    li.innerHTML = `
-      <div class="icon-box">
-        <ion-icon name="${contact.icon}"></ion-icon>
-      </div>
-      <div class="contact-info">
-        <p class="contact-title">${contact.title}</p>
-        ${
-          contact.type === "link"
-            ? `<a href="${contact.link}" class="contact-link">${contact.value}</a>`
-            : `<${contact.type === "text" ? "address" : "time"}>${
-                contact.value
-              }</${contact.type === "text" ? "address" : "time"}>`
-        }
-      </div>
-    `;
+    contacts.forEach((contact) => {
+      const li = document.createElement("li");
+      li.className = "contact-item";
 
-    contactsList.appendChild(li);
-  });
+      const iconBox = document.createElement("div");
+      iconBox.className = "icon-box";
+      const icon = document.createElement("ion-icon");
+      icon.setAttribute(
+        "name",
+        sanitizeIconName(contact.icon || "information-circle-outline", "information-circle-outline")
+      );
+      iconBox.appendChild(icon);
 
-  // Load social links
+      const infoBox = document.createElement("div");
+      infoBox.className = "contact-info";
+
+      const title = document.createElement("p");
+      title.className = "contact-title";
+      title.textContent = contact.title || "";
+      infoBox.appendChild(title);
+
+      const type = (contact.type || "text").toLowerCase();
+      const value = contact.value || "";
+
+      if (type === "link" && contact.link) {
+        const link = document.createElement("a");
+        link.className = "contact-link";
+        link.href = sanitizeUrl(contact.link);
+        link.textContent = value;
+        infoBox.appendChild(link);
+      } else if (type === "time") {
+        const time = document.createElement("time");
+        time.textContent = value;
+        infoBox.appendChild(time);
+      } else {
+        const address = document.createElement("address");
+        address.textContent = value;
+        infoBox.appendChild(address);
+      }
+
+      li.appendChild(iconBox);
+      li.appendChild(infoBox);
+      contactsList.appendChild(li);
+    });
+  }
+
   const socialList = document.getElementById("social-list");
-  portfolioData.personalInfo.socialLinks.forEach((social) => {
-    const li = document.createElement("li");
-    li.className = "social-item";
+  if (socialList) {
+    socialList.innerHTML = "";
+    const socials = Array.isArray(personalInfo.socialLinks)
+      ? personalInfo.socialLinks
+      : [];
 
-    li.innerHTML = `
-      <a href="${social.link}" class="social-link">
-        <ion-icon name="${social.icon}"></ion-icon>
-      </a>
-    `;
+    socials.forEach((social) => {
+      const li = document.createElement("li");
+      li.className = "social-item";
 
-    socialList.appendChild(li);
-  });
+      const anchor = document.createElement("a");
+      anchor.href = sanitizeUrl(social.link || "#");
+      anchor.className = "social-link";
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+
+      const icon = document.createElement("ion-icon");
+      icon.setAttribute("name", sanitizeIconName(social.icon || "link-outline", "link-outline"));
+      anchor.appendChild(icon);
+
+      li.appendChild(anchor);
+
+      socialList.appendChild(li);
+    });
+  }
 }
 
-// About Section Loader
-function loadAboutSection() {
-  // Load about text
-  const aboutText = document.getElementById("about-text");
-  portfolioData.about.text.forEach((text) => {
-    const p = document.createElement("p");
-    p.textContent = text;
-    aboutText.appendChild(p);
-  });
+function loadAboutSection(about = {}) {
+  const aboutTextContainer = document.getElementById("about-text");
+  if (aboutTextContainer) {
+    aboutTextContainer.innerHTML = "";
+    const aboutParagraphs = Array.isArray(about.text) ? about.text : [];
+    aboutParagraphs.forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      aboutTextContainer.appendChild(p);
+    });
+  }
 
-  // Load services
   const serviceList = document.getElementById("service-list");
-  portfolioData.about.services.forEach((service) => {
-    const li = document.createElement("li");
-    li.className = "service-item";
+  if (serviceList) {
+    serviceList.innerHTML = "";
+    const services = Array.isArray(about.services) ? about.services : [];
+    services.forEach((service) => {
+      const li = document.createElement("li");
+      li.className = "service-item";
 
-    li.innerHTML = `
-      <div class="service-icon-box">
-        <img src="${service.icon}" alt="${service.title} icon" width="40">
-      </div>
-      <div class="service-content-box">
-        <h4 class="h4 service-item-title">${service.title}</h4>
-        <p class="service-item-text">${service.description}</p>
-      </div>
-    `;
+      const iconBox = document.createElement("div");
+      iconBox.className = "service-icon-box";
+      const iconImg = document.createElement("img");
+      iconImg.src = getSafeImage(service.icon, FALLBACKS.service);
+      iconImg.alt = `${service.title || "Service"} icon`;
+      iconImg.width = 40;
+      iconBox.appendChild(iconImg);
 
-    serviceList.appendChild(li);
-  });
+      const contentBox = document.createElement("div");
+      contentBox.className = "service-content-box";
+      const title = document.createElement("h4");
+      title.className = "h4 service-item-title";
+      title.textContent = service.title || "";
+      const description = document.createElement("p");
+      description.className = "service-item-text";
+      description.textContent = service.description || "";
+      contentBox.appendChild(title);
+      contentBox.appendChild(description);
 
-  // Load testimonials
+      li.appendChild(iconBox);
+      li.appendChild(contentBox);
+
+      serviceList.appendChild(li);
+    });
+  }
+
   const testimonialsList = document.getElementById("testimonials-list");
-  portfolioData.about.testimonials.forEach((testimonial, index) => {
-    const li = document.createElement("li");
-    li.className = "testimonials-item";
+  if (testimonialsList) {
+    testimonialsList.innerHTML = "";
+    const testimonials = Array.isArray(about.testimonials)
+      ? about.testimonials
+      : [];
 
-    li.innerHTML = `
-      <div class="content-card" data-testimonials-item>
-        <figure class="testimonials-avatar-box">
-          <img src="${testimonial.avatar}" alt="${testimonial.name}" width="60" data-testimonials-avatar>
-        </figure>
-        <h4 class="h4 testimonials-item-title" data-testimonials-title>${testimonial.name}</h4>
-        <div class="testimonials-text" data-testimonials-text>
-          <p>${testimonial.text}</p>
-        </div>
-      </div>
-    `;
+    testimonials.forEach((testimonial, index) => {
+      const li = document.createElement("li");
+      li.className = "testimonials-item";
 
-    testimonialsList.appendChild(li);
-  });
+      const card = document.createElement("div");
+      card.className = "content-card";
+      card.setAttribute("data-testimonials-item", "");
+      card.dataset.testimonialIndex = String(index);
 
-  // Load clients
+      const figure = document.createElement("figure");
+      figure.className = "testimonials-avatar-box";
+      const img = document.createElement("img");
+      img.src = getSafeImage(testimonial.avatar, FALLBACKS.testimonial);
+      img.alt = testimonial.name || "Testimonial";
+      img.width = 60;
+      img.dataset.testimonialsAvatar = "";
+      figure.appendChild(img);
+
+      const title = document.createElement("h4");
+      title.className = "h4 testimonials-item-title";
+      title.dataset.testimonialsTitle = "";
+      title.textContent = testimonial.name || "";
+
+      const textWrapper = document.createElement("div");
+      textWrapper.className = "testimonials-text";
+      textWrapper.dataset.testimonialsText = "";
+      const paragraph = document.createElement("p");
+      paragraph.textContent = testimonial.text || "";
+      textWrapper.appendChild(paragraph);
+
+      card.appendChild(figure);
+      card.appendChild(title);
+      card.appendChild(textWrapper);
+
+      li.appendChild(card);
+      testimonialsList.appendChild(li);
+    });
+  }
+
   const clientsList = document.getElementById("clients-list");
-  portfolioData.about.clients.forEach((client) => {
-    const li = document.createElement("li");
-    li.className = "clients-item";
+  if (clientsList) {
+    clientsList.innerHTML = "";
+    const clients = Array.isArray(about.clients) ? about.clients : [];
+    clients.forEach((clientLogo) => {
+      const li = document.createElement("li");
+      li.className = "clients-item";
 
-    li.innerHTML = `
-      <a href="#">
-        <img src="${client}" alt="client logo">
-      </a>
-    `;
+      const anchor = document.createElement("a");
+      anchor.href = "#";
+      const img = document.createElement("img");
+      img.src = getSafeImage(typeof clientLogo === "string" ? clientLogo : "", FALLBACKS.client);
+      img.alt = "client logo";
+      anchor.appendChild(img);
 
-    clientsList.appendChild(li);
-  });
+      li.appendChild(anchor);
+
+      clientsList.appendChild(li);
+    });
+  }
 }
 
-// Resume Section Loader
-function loadResumeSection() {
-  // Load education
+function loadResumeSection(resume = {}) {
   const educationList = document.getElementById("education-list");
-  portfolioData.resume.education.forEach((edu) => {
-    const li = document.createElement("li");
-    li.className = "timeline-item";
+  if (educationList) {
+    educationList.innerHTML = "";
+    const educationItems = Array.isArray(resume.education)
+      ? resume.education
+      : [];
+    educationItems.forEach((edu) => {
+      const li = document.createElement("li");
+      li.className = "timeline-item";
 
-    li.innerHTML = `
-      <h4 class="h4 timeline-item-title">${edu.institution}</h4>
-      <span>${edu.period}</span>
-      <p class="timeline-text">${edu.description}</p>
-    `;
+      const title = document.createElement("h4");
+      title.className = "h4 timeline-item-title";
+      title.textContent = edu.institution || "";
 
-    educationList.appendChild(li);
-  });
+      const period = document.createElement("span");
+      period.textContent = edu.period || "";
 
-  // Load experience
+      const description = document.createElement("p");
+      description.className = "timeline-text";
+      description.textContent = edu.description || "";
+
+      li.appendChild(title);
+      li.appendChild(period);
+      li.appendChild(description);
+
+      educationList.appendChild(li);
+    });
+  }
+
   const experienceList = document.getElementById("experience-list");
-  portfolioData.resume.experience.forEach((exp) => {
-    const li = document.createElement("li");
-    li.className = "timeline-item";
+  if (experienceList) {
+    experienceList.innerHTML = "";
+    const experienceItems = Array.isArray(resume.experience)
+      ? resume.experience
+      : [];
+    experienceItems.forEach((exp) => {
+      const li = document.createElement("li");
+      li.className = "timeline-item";
 
-    li.innerHTML = `
-      <h4 class="h4 timeline-item-title">${exp.position}</h4>
-      <span>${exp.period}</span>
-      <p class="timeline-text">${exp.description}</p>
-    `;
+      const title = document.createElement("h4");
+      title.className = "h4 timeline-item-title";
+      title.textContent = exp.position || "";
 
-    experienceList.appendChild(li);
-  });
+      const period = document.createElement("span");
+      period.textContent = exp.period || "";
 
-  // Load skills
+      const description = document.createElement("p");
+      description.className = "timeline-text";
+      description.textContent = exp.description || "";
+
+      li.appendChild(title);
+      li.appendChild(period);
+      li.appendChild(description);
+
+      experienceList.appendChild(li);
+    });
+  }
+
   const skillsList = document.getElementById("skills-list");
-  portfolioData.resume.skills.forEach((skill) => {
-    const li = document.createElement("li");
-    li.className = "skills-item";
+  if (skillsList) {
+    skillsList.innerHTML = "";
+    const skills = Array.isArray(resume.skills) ? resume.skills : [];
+    skills.forEach((skill) => {
+      const percentage = Number(skill.percentage) || 0;
+      const cappedPercentage = Math.min(Math.max(percentage, 0), 100);
+      const li = document.createElement("li");
+      li.className = "skills-item";
 
-    li.innerHTML = `
-      <div class="title-wrapper">
-        <h5 class="h5">${skill.name}</h5>
-        <data value="${skill.percentage}">${skill.percentage}%</data>
-      </div>
-      <div class="skill-progress-bg">
-        <div class="skill-progress-fill" style="width: ${skill.percentage}%"></div>
-      </div>
-    `;
+      const titleWrapper = document.createElement("div");
+      titleWrapper.className = "title-wrapper";
+      const name = document.createElement("h5");
+      name.className = "h5";
+      name.textContent = skill.name || "";
+      const data = document.createElement("data");
+      data.value = String(cappedPercentage);
+      data.textContent = `${cappedPercentage}%`;
+      titleWrapper.appendChild(name);
+      titleWrapper.appendChild(data);
 
-    skillsList.appendChild(li);
-  });
+      const progressBg = document.createElement("div");
+      progressBg.className = "skill-progress-bg";
+      const progressFill = document.createElement("div");
+      progressFill.className = "skill-progress-fill";
+      progressFill.style.width = `${cappedPercentage}%`;
+      progressBg.appendChild(progressFill);
+
+      li.appendChild(titleWrapper);
+      li.appendChild(progressBg);
+
+      skillsList.appendChild(li);
+    });
+  }
 }
 
-// Portfolio Section Loader
-function loadPortfolioSection() {
+function loadPortfolioSection(portfolio = {}) {
+  const rawCategories = Array.isArray(portfolio.categories)
+    ? portfolio.categories
+    : [];
+  const normalizedCategories = rawCategories.map((category) => {
+    const value =
+      typeof category.value === "string"
+        ? category.value.toLowerCase()
+        : typeof category === "string"
+          ? category.toLowerCase()
+          : "all";
+    const label =
+      category.label ||
+      category.title ||
+      (typeof category === "string" ? category : "All");
+
+    return {
+      label,
+      value: value || "all",
+    };
+  });
+
+  if (normalizedCategories.length === 0) {
+    normalizedCategories.push({ label: "All", value: "all" });
+  }
+
+  categoryLabelMap = {};
+  normalizedCategories.forEach((category) => {
+    categoryLabelMap[category.value] = category.label;
+  });
+
+  if (!categoryLabelMap[currentFilterValue]) {
+    currentFilterValue = normalizedCategories[0].value;
+  }
+
+  const filterList = document.querySelector(".filter-list");
+  if (filterList) {
+    filterList.innerHTML = "";
+    normalizedCategories.forEach((category) => {
+      const li = document.createElement("li");
+      li.className = "filter-item";
+
+      const button = document.createElement("button");
+      button.textContent = category.label;
+      button.dataset.filterBtn = "";
+      button.dataset.category = category.value;
+      if (category.value === currentFilterValue) {
+        button.classList.add("active");
+      }
+
+      li.appendChild(button);
+      filterList.appendChild(li);
+    });
+  }
+
+  const selectList = document.querySelector(".select-list");
+  if (selectList) {
+    selectList.innerHTML = "";
+    normalizedCategories.forEach((category) => {
+      const li = document.createElement("li");
+      li.className = "select-item";
+
+      const button = document.createElement("button");
+      button.textContent = category.label;
+      button.dataset.selectItem = category.value;
+
+      li.appendChild(button);
+      selectList.appendChild(li);
+    });
+  }
+
+  const selectValue = document.querySelector("[data-selecct-value]");
+  if (selectValue) {
+    selectValue.innerText =
+      categoryLabelMap[currentFilterValue] || normalizedCategories[0].label;
+  }
+
   const projectList = document.getElementById("project-list");
+  if (projectList) {
+    projectList.innerHTML = "";
+    const projects = Array.isArray(portfolio.projects)
+      ? portfolio.projects
+      : [];
 
-  portfolioData.portfolio.projects.forEach((project) => {
-    const li = document.createElement("li");
-    li.className = "project-item active";
-    li.setAttribute("data-filter-item", "");
-    li.setAttribute("data-category", project.category);
+    projects.forEach((project) => {
+      const category =
+        typeof project.category === "string"
+          ? project.category.toLowerCase()
+          : "all";
 
-    li.innerHTML = `
-      <a href="${project.link}">
-        <figure class="project-img">
-          <div class="project-item-icon-box">
-            <ion-icon name="eye-outline"></ion-icon>
-          </div>
-          <img src="${project.image}" alt="${project.title}" loading="lazy">
-        </figure>
-        <h3 class="project-title">${project.title}</h3>
-        <p class="project-category">${project.category}</p>
-      </a>
-    `;
+      const li = document.createElement("li");
+      li.className = "project-item active";
+      li.setAttribute("data-filter-item", "");
+      li.dataset.category = category;
 
-    projectList.appendChild(li);
-  });
+      const anchor = document.createElement("a");
+      anchor.href = sanitizeUrl(project.link || "#");
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+
+      const figure = document.createElement("figure");
+      figure.className = "project-img";
+
+      const iconBox = document.createElement("div");
+      iconBox.className = "project-item-icon-box";
+      const eyeIcon = document.createElement("ion-icon");
+      eyeIcon.setAttribute("name", "eye-outline");
+      iconBox.appendChild(eyeIcon);
+
+      const img = document.createElement("img");
+      img.src = getSafeImage(project.image, FALLBACKS.project);
+      img.alt = project.title || "Project";
+      img.loading = "lazy";
+
+      figure.appendChild(iconBox);
+      figure.appendChild(img);
+
+      const title = document.createElement("h3");
+      title.className = "project-title";
+      title.textContent = project.title || "";
+
+      const categoryText = document.createElement("p");
+      categoryText.className = "project-category";
+      categoryText.textContent = project.category || "";
+
+      anchor.appendChild(figure);
+      anchor.appendChild(title);
+      anchor.appendChild(categoryText);
+
+      li.appendChild(anchor);
+
+      projectList.appendChild(li);
+    });
+  }
 }
 
-// Blog Section Loader
-function loadBlogSection() {
+function loadBlogSection(blog = {}) {
   const blogList = document.getElementById("blog-list");
+  if (!blogList) {
+    return;
+  }
 
-  portfolioData.blog.posts.forEach((post) => {
+  blogList.innerHTML = "";
+  const posts = Array.isArray(blog.posts) ? blog.posts : [];
+
+  posts.forEach((post, index) => {
     const li = document.createElement("li");
-    li.className = "blog-post-item";
+    li.className = "blog-card";
+    li.dataset.blogIndex = String(index);
 
-    li.innerHTML = `
-      <a href="${post.link}">
-        <figure class="blog-banner-box">
-          <img src="${post.image}" alt="${post.title}" loading="lazy">
-        </figure>
-        <div class="blog-content">
-          <div class="blog-meta">
-            <p class="blog-category">${post.category}</p>
-            <span class="dot"></span>
-            <time datetime="${post.date}">${post.date}</time>
-          </div>
-          <h3 class="h3 blog-item-title">${post.title}</h3>
-          <p class="blog-text">${post.excerpt}</p>
-        </div>
-      </a>
-    `;
+    const media = document.createElement("div");
+    media.className = "blog-card-media";
+    const img = document.createElement("img");
+    img.src = getSafeImage(post.image, FALLBACKS.blog);
+    img.alt = post.title || "Blog image";
+    img.loading = "lazy";
+    media.appendChild(img);
 
+    const body = document.createElement("div");
+    body.className = "blog-card-body";
+
+    const metaRow = document.createElement("div");
+    metaRow.className = "blog-card-meta";
+
+    const categoryBadge = document.createElement("span");
+    categoryBadge.className = "blog-pill";
+    categoryBadge.textContent = post.category || "Blog";
+
+    const date = document.createElement("time");
+    if (post.date) {
+      date.setAttribute("datetime", post.date);
+      date.textContent = post.date;
+    } else {
+      date.textContent = "";
+    }
+
+    const contentText = getBlogPostContent(post);
+    const readTime = computeReadingTime(contentText);
+    const readTimeEl = document.createElement("span");
+    readTimeEl.className = "blog-meta-text";
+    readTimeEl.textContent = `${readTime} min read`;
+
+    metaRow.appendChild(categoryBadge);
+    metaRow.appendChild(date);
+    metaRow.appendChild(readTimeEl);
+
+    const title = document.createElement("h3");
+    title.className = "blog-card-title";
+    title.textContent = post.title || "";
+
+    const excerpt = document.createElement("p");
+    excerpt.className = "blog-card-excerpt";
+    const preview = truncateText(stripMarkdown(contentText || post.excerpt || ""), 220);
+    excerpt.textContent = preview;
+
+    const actions = document.createElement("div");
+    actions.className = "blog-card-actions";
+    const readBtn = document.createElement("button");
+    readBtn.type = "button";
+    readBtn.className = "btn blog-read-btn";
+    readBtn.dataset.blogOpen = String(index);
+    readBtn.textContent = "Read article";
+    actions.appendChild(readBtn);
+
+    const slug = getBlogPostSlug(post, index);
+    const detailLink = document.createElement("a");
+    detailLink.href = `blog.html?slug=${encodeURIComponent(slug)}`;
+    detailLink.className = "btn ghost blog-visit-btn";
+    detailLink.textContent = "Open detail page";
+    actions.appendChild(detailLink);
+
+    // if (post.link) {
+    //   const external = document.createElement("a");
+    //   external.href = sanitizeUrl(post.link);
+    //   external.target = "_blank";
+    //   external.rel = "noopener noreferrer";
+    //   external.className = "btn ghost blog-visit-btn";
+    //   external.textContent = "Open link";
+    //   actions.appendChild(external);
+    // }
+
+    body.appendChild(metaRow);
+    body.appendChild(title);
+    body.appendChild(excerpt);
+    body.appendChild(actions);
+
+    li.appendChild(media);
+    li.appendChild(body);
     blogList.appendChild(li);
   });
 }
 
-// Initialize testimonial modals with dynamic data
+function computeReadingTime(text) {
+  const words = stripMarkdown(text || "")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+function getBlogPostContent(post = {}) {
+  return typeof post.content === "string" && post.content.trim().length
+    ? post.content
+    : post.excerpt || "";
+}
+
+function getBlogPostSlug(post, index) {
+  if (typeof post.slug === "string" && post.slug.trim()) {
+    return post.slug.trim();
+  }
+  if (typeof post.title === "string" && post.title.trim()) {
+    return post.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+  return `post-${index}`;
+}
+
 function initTestimonialModals() {
-  const testimonialsItem = document.querySelectorAll(
-    "[data-testimonials-item]"
-  );
+  const testimonialsList = document.getElementById("testimonials-list");
   const modalContainer = document.querySelector("[data-modal-container]");
   const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
   const overlay = document.querySelector("[data-overlay]");
-
-  // modal variable
   const modalImg = document.querySelector("[data-modal-img]");
-  const modalTitle = document.querySelector("[data-modal-title]");
-  const modalText = document.querySelector("[data-modal-text]");
+  const modalTitle = document.getElementById("modal-name");
+  const modalDate = document.getElementById("modal-date");
+  const modalText = document.getElementById("modal-text");
 
-  // modal toggle function
-  const testimonialsModalFunc = function () {
+  if (
+    !testimonialsList ||
+    !modalContainer ||
+    !modalCloseBtn ||
+    !overlay ||
+    !modalImg ||
+    !modalTitle ||
+    !modalText
+  ) {
+    return;
+  }
+
+  const toggleModal = () => {
     modalContainer.classList.toggle("active");
     overlay.classList.toggle("active");
   };
 
-  // add click event to all modal items
-  for (let i = 0; i < testimonialsItem.length; i++) {
-    testimonialsItem[i].addEventListener("click", function () {
-      const testimonial = portfolioData.about.testimonials[i];
+  const openModal = (testimonial) => {
+    if (!testimonial) {
+      return;
+    }
 
-      modalImg.src = testimonial.avatar;
-      modalImg.alt = testimonial.name;
-      modalTitle.innerHTML = testimonial.name;
+    modalImg.src = getSafeImage(testimonial.avatar, FALLBACKS.testimonial);
+    modalImg.alt = testimonial.name || "Testimonial avatar";
+    modalTitle.textContent = testimonial.name || "Anonymous";
 
-      // Set date if available
-      const dateElement = document.getElementById("modal-date");
-      if (dateElement && testimonial.date) {
-        dateElement.textContent = testimonial.date;
-        dateElement.setAttribute("datetime", testimonial.date);
-      }
-
-      // Set testimonial text
-      const modalTextElement = document.getElementById("modal-text");
-      if (modalTextElement) {
-        modalTextElement.innerHTML = `<p>${testimonial.text}</p>`;
-      }
-
-      testimonialsModalFunc();
-    });
-  }
-
-  // add click event to modal close button
-  modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-  overlay.addEventListener("click", testimonialsModalFunc);
-}
-
-// Initialize all functionality
-function initAllFunctionality() {
-  // element toggle function
-  const elementToggleFunc = function (elem) {
-    elem.classList.toggle("active");
-  };
-
-  // sidebar variables
-  const sidebar = document.querySelector("[data-sidebar]");
-  const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-  // sidebar toggle functionality for mobile
-  sidebarBtn.addEventListener("click", function () {
-    elementToggleFunc(sidebar);
-  });
-
-  // custom select variables
-  const select = document.querySelector("[data-select]");
-  const selectItems = document.querySelectorAll("[data-select-item]");
-  const selectValue = document.querySelector("[data-selecct-value]");
-  const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-  select.addEventListener("click", function () {
-    elementToggleFunc(this);
-  });
-
-  // add event in all select items
-  for (let i = 0; i < selectItems.length; i++) {
-    selectItems[i].addEventListener("click", function () {
-      let selectedValue = this.innerText.toLowerCase();
-      selectValue.innerText = this.innerText;
-      elementToggleFunc(select);
-      filterFunc(selectedValue);
-    });
-  }
-
-  // filter variables
-  const filterItems = document.querySelectorAll("[data-filter-item]");
-  const filterBtns = document.querySelectorAll("[data-filter-btn]");
-
-  // Filter function
-  const filterFunc = function (selectedValue) {
-    for (let i = 0; i < filterItems.length; i++) {
-      if (selectedValue === "all") {
-        filterItems[i].classList.add("active");
-      } else if (selectedValue === filterItems[i].dataset.category) {
-        filterItems[i].classList.add("active");
+    if (modalDate) {
+      if (testimonial.date) {
+        modalDate.textContent = testimonial.date;
+        modalDate.setAttribute("datetime", testimonial.date);
       } else {
-        filterItems[i].classList.remove("active");
+        modalDate.textContent = "";
+        modalDate.removeAttribute("datetime");
       }
+    }
+
+    modalText.innerHTML = "";
+    if (testimonial.text) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = testimonial.text;
+      modalText.appendChild(paragraph);
+    }
+
+    if (!modalContainer.classList.contains("active")) {
+      toggleModal();
     }
   };
 
-  // Add event in all filter button items
-  let lastClickedBtn = filterBtns[0];
+  const handleListClick = (event) => {
+    const trigger = event.target.closest("[data-testimonials-item]");
+    if (!trigger) {
+      return;
+    }
 
-  for (let i = 0; i < filterBtns.length; i++) {
-    filterBtns[i].addEventListener("click", function () {
-      let selectedValue = this.dataset.category;
-      filterFunc(selectedValue);
+    const index = parseInt(trigger.dataset.testimonialIndex, 10);
+    if (Number.isNaN(index)) {
+      return;
+    }
 
-      // Update active class on buttons
-      lastClickedBtn.classList.remove("active");
-      this.classList.add("active");
-      lastClickedBtn = this;
+    const testimonial = portfolioData?.about?.testimonials?.[index];
+    if (!testimonial) {
+      return;
+    }
 
-      // Update the select dropdown value
-      selectValue.innerText = this.innerText;
+    openModal(testimonial);
+  };
+
+  if (!testimonialHandlersBound) {
+    testimonialsList.addEventListener("click", handleListClick);
+    modalCloseBtn.addEventListener("click", toggleModal);
+    overlay.addEventListener("click", toggleModal);
+    testimonialHandlersBound = true;
+  }
+}
+
+function bindPortfolioFilters() {
+  const select = document.querySelector("[data-select]");
+  const selectList = document.querySelector(".select-list");
+  const selectValue = document.querySelector("[data-selecct-value]");
+  const filterList = document.querySelector(".filter-list");
+
+  if (!select || !selectList || !selectValue || !filterList) {
+    return;
+  }
+
+  const applyFilter = (value) => {
+    const normalizedValue = value || "all";
+    currentFilterValue = normalizedValue;
+
+    const filterItems = document.querySelectorAll("[data-filter-item]");
+    filterItems.forEach((item) => {
+      const category = item.dataset.category || "all";
+      if (normalizedValue === "all" || normalizedValue === category) {
+        item.classList.add("active");
+      } else {
+        item.classList.remove("active");
+      }
+    });
+
+    filterList.querySelectorAll("[data-filter-btn]").forEach((button) => {
+      const isActive = button.dataset.category === normalizedValue;
+      button.classList.toggle("active", isActive);
+    });
+
+    selectValue.innerText =
+      categoryLabelMap[normalizedValue] ||
+      categoryLabelMap.all ||
+      selectValue.innerText;
+  };
+
+  if (!filterHandlersInitialized) {
+    select.addEventListener("click", () => {
+      select.classList.toggle("active");
+    });
+
+    selectList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-select-item]");
+      if (!button) {
+        return;
+      }
+
+      const value = (button.dataset.selectItem || "all").toLowerCase();
+      select.classList.remove("active");
+      applyFilter(value);
+    });
+
+    filterList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-filter-btn]");
+      if (!button) {
+        return;
+      }
+
+      const value = (button.dataset.category || "all").toLowerCase();
+      applyFilter(value);
+    });
+
+    filterHandlersInitialized = true;
+  }
+
+  if (!categoryLabelMap[currentFilterValue]) {
+    const firstCategory = filterList.querySelector("[data-filter-btn]");
+    currentFilterValue = firstCategory
+      ? (firstCategory.dataset.category || "all").toLowerCase()
+      : "all";
+  }
+
+  applyFilter(currentFilterValue);
+}
+
+function bindBlogCards() {
+  const blogList = document.getElementById("blog-list");
+  if (!blogList || blogList.dataset.bound === "true") {
+    return;
+  }
+
+  blogList.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-blog-open]");
+    if (!button) return;
+    const index = Number(button.dataset.blogOpen);
+    if (Number.isInteger(index)) {
+      openBlogModal(index);
+    }
+  });
+
+  if (blogList) {
+    blogList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-blog-open]");
+      if (!button) {
+        return;
+      }
+      const index = Number(button.dataset.blogOpen);
+      const posts = Array.isArray(portfolioData?.blog?.posts) ? portfolioData.blog.posts : [];
+      const post = posts[index];
+      if (post) {
+        openBlogModal(post, index);
+      }
     });
   }
 
-  // contact form variables
+  blogList.dataset.bound = "true";
+}
+
+function setupBlogModalShell() {
+  if (blogModalElements.initialized) return;
+
+  blogModalElements = {
+    modal: document.querySelector("[data-blog-modal]"),
+    overlay: document.querySelector("[data-blog-overlay]"),
+    closeBtn: document.querySelector("[data-blog-close]"),
+    title: document.getElementById("blog-modal-title"),
+    meta: document.getElementById("blog-modal-meta"),
+    image: document.getElementById("blog-modal-image"),
+    content: document.getElementById("blog-modal-content"),
+  };
+
+  const { modal, overlay, closeBtn } = blogModalElements;
+
+  const close = () => closeBlogModal();
+
+  if (overlay) overlay.addEventListener("click", close);
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal?.classList.contains("active")) {
+      closeBlogModal();
+    }
+  });
+
+  blogModalElements.initialized = true;
+}
+
+function openBlogModal(post, index) {
+  setupBlogModalShell();
+  const { modal, overlay, title, meta, image, content } = blogModalElements;
+  if (!modal || !overlay || !title || !meta || !image || !content || !post) return;
+
+  const markdown = getBlogPostContent(post);
+  const safeContent = renderMarkdownSafe(markdown);
+  title.textContent = post.title || "";
+  const readTime = computeReadingTime(markdown);
+  const category = post.category || "Blog";
+  const date = post.date || "";
+  meta.textContent = [category, date, `${readTime} min read`].filter(Boolean).join(" • ");
+
+  image.src = getSafeImage(post.image, FALLBACKS.blog);
+  image.alt = post.title || "Blog image";
+  content.innerHTML = safeContent || "<p>No content available.</p>";
+
+  modal.classList.add("active");
+  overlay.classList.add("active");
+}
+
+function closeBlogModal() {
+  const { modal, overlay } = blogModalElements;
+  if (modal) modal.classList.remove("active");
+  if (overlay) overlay.classList.remove("active");
+}
+
+function initStaticFunctionality() {
+  if (staticFeaturesInitialized) {
+    return;
+  }
+
+  const elementToggleFunc = (elem) => {
+    elem.classList.toggle("active");
+  };
+
+  const sidebar = document.querySelector("[data-sidebar]");
+  const sidebarBtn = document.querySelector("[data-sidebar-btn]");
+  if (sidebar && sidebarBtn) {
+    sidebarBtn.addEventListener("click", () => {
+      elementToggleFunc(sidebar);
+    });
+  }
+
   const form = document.querySelector("[data-form]");
   const formInputs = document.querySelectorAll("[data-form-input]");
   const formBtn = document.querySelector("[data-form-btn]");
-
-  // add event to all form input field
-  for (let i = 0; i < formInputs.length; i++) {
-    formInputs[i].addEventListener("input", function () {
-      // check form validation
-      if (form.checkValidity()) {
-        formBtn.removeAttribute("disabled");
-      } else {
-        formBtn.setAttribute("disabled", "");
-      }
+  if (form && formBtn) {
+    formInputs.forEach((input) => {
+      input.addEventListener("input", () => {
+        if (form.checkValidity()) {
+          formBtn.removeAttribute("disabled");
+        } else {
+          formBtn.setAttribute("disabled", "");
+        }
+      });
     });
   }
 
-  // page navigation variables
   const navigationLinks = document.querySelectorAll("[data-nav-link]");
   const pages = document.querySelectorAll("[data-page]");
+  if (navigationLinks.length && pages.length) {
+    navigationLinks.forEach((link) => {
+      link.addEventListener("click", function () {
+        const targetPage = this.innerHTML.toLowerCase().trim();
 
-  // add event to all nav link
-  for (let i = 0; i < navigationLinks.length; i++) {
-    navigationLinks[i].addEventListener("click", function () {
-      for (let j = 0; j < pages.length; j++) {
-        if (this.innerHTML.toLowerCase() === pages[j].dataset.page) {
-          pages[j].classList.add("active");
-          navigationLinks[j].classList.add("active");
-          window.scrollTo(0, 0);
-        } else {
-          pages[j].classList.remove("active");
-          navigationLinks[j].classList.remove("active");
-        }
-      }
+        pages.forEach((page) => {
+          page.classList.toggle("active", page.dataset.page === targetPage);
+        });
+
+        navigationLinks.forEach((navLink) => {
+          navLink.classList.toggle("active", navLink === this);
+        });
+
+        window.scrollTo(0, 0);
+      });
     });
   }
+
+  bindBlogCards();
+
+  initContactFormHandler();
+
+  staticFeaturesInitialized = true;
+}
+
+function initContactFormHandler() {
+  const form = document.querySelector("[data-form]");
+  const submitButton = form?.querySelector("[data-form-btn]");
+  if (!form || form.dataset.bound === "true") {
+    return;
+  }
+
+  const statusMessage = document.createElement("p");
+  statusMessage.className = "muted";
+  statusMessage.role = "status";
+  form.appendChild(statusMessage);
+
+  const setStatus = (text, isError = false) => {
+    statusMessage.textContent = text || "";
+    statusMessage.style.color = isError ? "var(--tomato_60, #f87171)" : "";
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    setStatus("");
+
+    const name = form.fullname?.value?.trim() || "";
+    const email = form.email?.value?.trim() || "";
+    const body = form.message?.value?.trim() || "";
+
+    if (!name || !email || !body) {
+      setStatus("Please complete all fields.", true);
+      return;
+    }
+
+    if (submitButton) {
+      submitButton.disabled = true;
+    }
+    form.fullname.disabled = true;
+    form.email.disabled = true;
+    form.message.disabled = true;
+
+    try {
+      await submitContactMessage({ name, email, body });
+      setStatus("Message sent. Thank you!", false);
+      form.reset();
+      if (submitButton) {
+        submitButton.disabled = true;
+      }
+    } catch (error) {
+      const friendly = error?.message || "Unable to send your message. Please try again.";
+      setStatus(friendly, true);
+    } finally {
+      form.fullname.disabled = false;
+      form.email.disabled = false;
+      form.message.disabled = false;
+      if (submitButton) {
+        submitButton.disabled = false;
+      }
+    }
+  });
+
+  form.dataset.bound = "true";
 }
