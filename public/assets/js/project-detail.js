@@ -129,6 +129,25 @@ function renderCaseStudy(project, projects) {
   renderRelated(project, projects);
   setButton("demo-link", project.link, "Visit " + project.title + " (external site; sign-in may be required)");
   setButton("github-link", project.github, "View source repository for " + project.title);
+  // Private work must never be represented by fabricated or empty demo URLs.
+  const access = $("project-access-note");
+  if (access) {
+    const hasDemo = Boolean(safeLink(project.link));
+    const hasSource = Boolean(safeLink(project.github));
+    access.textContent = hasDemo && hasSource
+      ? "Public demonstration and source links are available above."
+      : hasDemo
+        ? "The live product is linked above. Its source repository is not publicly listed."
+        : hasSource
+          ? "The source repository is linked above. No public live demonstration is listed."
+          : "No public demo or repository is listed for this project. Some engineering contributions involve private systems.";
+  }
+  const enquiry = $("project-enquiry");
+  if (enquiry) {
+    enquiry.href = "mailto:mohammedrilan.ksa@gmail.com?subject=" +
+      encodeURIComponent("Portfolio project enquiry: " + project.title);
+    enquiry.setAttribute("aria-label", "Ask about " + project.title + " by email");
+  }
   document.title = project.title + " | Mohammed Rilan J";
   const canonical = document.querySelector("link[rel=canonical]");
   if (canonical) canonical.href = "https://my-portfolio-rilan2025.web.app/project-detail.html?slug=" + encodeURIComponent(project.slug);
