@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mohammed Rilan J | Full-Stack & AI Engineer · Dubai</title>
     <meta name="description" content="Explore Mohammed Rilan J's full-stack software, AI engineering, mobile applications and backend projects. Based in Dubai, UAE." />
-    <meta name="theme-color" content="#121212" />
+    <meta name="theme-color" content="#0c111a" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Mohammed Rilan J | Full-Stack & AI Engineer" />
     <meta property="og:description" content="Full-stack applications, AI assistants, RAG workflows and mobile software." />
@@ -33,6 +33,7 @@
   -->
     <link rel="stylesheet" href="./assets/css/style.css?v=20261204-5" />
     <link rel="stylesheet" href="./assets/css/style-enhancements.css?v=20261204-5" />
+    <link rel="stylesheet" href="./assets/css/ux.css?v=20261204-8" />
 
     <!--
     - google font link
@@ -40,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -60,11 +61,10 @@
         <div class="sidebar-info">
           <figure class="avatar-box">
             <img
-              src="./assets/images/my-avatar.png"
-              alt="Mohammed Rilan"
-              width="80"
-              id="avatar-img"
+              src="./assets/images/optimized/rilan-avator.webp"
+              alt="Portrait of Mohammed Rilan J"
               width="150"
+              id="avatar-img"
               height="200"
               decoding="async"
               fetchpriority="high"
@@ -72,7 +72,8 @@
           </figure>
 
           <div class="info-content">
-            <h1 class="name" title="Mohammed Rilan" id="sidebar-name">
+            <p class="profile-overline">SOFTWARE ENGINEER / UAE</p>
+            <h1 class="name" title="Mohammed Rilan J" id="sidebar-name">
               Mohammed Rilan
             </h1>
 
@@ -87,8 +88,8 @@
         </div>
 
         <div class="sidebar-info_more" id="sidebar-details">
+          <div class="profile-availability"><span class="status-dot" aria-hidden="true"></span>Available for engineering opportunities</div>
           <div class="separator"></div>
-
           <ul class="contacts-list" id="contacts-list">
             <!-- Contacts will be populated dynamically -->
           </ul>
@@ -98,6 +99,10 @@
           <ul class="social-list" id="social-list">
             <!-- Social links will be populated dynamically -->
           </ul>
+          <a class="sidebar-resume-link" href="./resume.html">
+            <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+            Full professional resume <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </aside>
 
@@ -111,27 +116,18 @@
       -->
 
         <nav class="navbar" aria-label="Portfolio sections">
+          <a class="nav-brand" href="#about" data-section-link="about" aria-label="Return to About">
+            <span class="nav-brand-mark">R<span>.</span></span>
+            <span class="nav-brand-caption">Portfolio <small>2026 / Dubai</small></span>
+          </a>
           <ul class="navbar-list">
-            <li class="navbar-item">
-              <button class="navbar-link active" data-nav-link aria-current="page">About</button>
-            </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Resume</button>
-            </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Portfolio</button>
-            </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Blog</button>
-            </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Contact</button>
-            </li>
+            <li><button type="button" class="navbar-link active" data-nav-link aria-current="page"><ion-icon name="person-outline" aria-hidden="true"></ion-icon><span>About</span></button></li>
+            <li><button type="button" class="navbar-link" data-nav-link><ion-icon name="layers-outline" aria-hidden="true"></ion-icon><span>Resume</span></button></li>
+            <li><button type="button" class="navbar-link" data-nav-link><ion-icon name="grid-outline" aria-hidden="true"></ion-icon><span>Portfolio</span></button></li>
+            <li><button type="button" class="navbar-link" data-nav-link><ion-icon name="reader-outline" aria-hidden="true"></ion-icon><span>Blog</span></button></li>
+            <li><button type="button" class="navbar-link" data-nav-link><ion-icon name="chatbubble-outline" aria-hidden="true"></ion-icon><span>Contact</span></button></li>
           </ul>
+          <a class="nav-quick-contact" href="mailto:mohammedrilan.ksa@gmail.com" aria-label="Email Mohammed Rilan">Let's talk <span aria-hidden="true">↗</span></a>
         </nav>
 
         <!--
@@ -140,20 +136,38 @@
 
         <article class="about active" data-page="about">
           <section class="portfolio-hero" aria-labelledby="hero-title">
-            <p class="hero-eyebrow">Dubai, UAE · Full-stack engineering · Applied AI</p>
-            <h2 id="hero-title" class="hero-heading">Building thoughtful software, from interfaces to intelligent systems.</h2>
-            <p class="hero-lead">Web and mobile products, secure APIs, SaaS platforms and practical AI agents. Explore real project contributions and the engineering behind them.</p>
-            <div class="hero-actions">
-              <a class="hero-cta hero-primary" href="#portfolio" data-section-link="portfolio">Explore projects <span aria-hidden="true">↗</span></a>
-              <a class="hero-cta hero-secondary" href="#contact" data-section-link="contact">Get in touch</a>
-              <a class="hero-cta hero-secondary" href="./resume.html">View resume</a>
+            <div class="hero-copy">
+              <div class="hero-meta"><span class="hero-status"><span class="status-dot" aria-hidden="true"></span> OPEN TO OPPORTUNITIES</span><span class="hero-location">Dubai · UAE</span></div>
+              <p class="hero-eyebrow">FULL-STACK ENGINEERING / APPLIED AI / PRODUCT THINKING</p>
+              <h2 id="hero-title" class="hero-heading">Making complex technology <em>feel effortless.</em></h2>
+              <p class="hero-lead">I’m Mohammed Rilan J. I engineer useful digital products—thoughtful interfaces, robust platforms, mobile experiences, and practical AI workflows.</p>
+              <div class="hero-actions">
+                <a class="hero-cta hero-primary" href="#portfolio" data-section-link="portfolio">Explore selected work <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></a>
+                <a class="hero-cta hero-secondary" href="#contact" data-section-link="contact">Let's work together</a>
+              </div>
+              <div class="hero-metrics" aria-label="Portfolio at a glance">
+                <span><strong>24</strong><small>documented projects</small></span>
+                <span><strong>03</strong><small>engineering articles</small></span>
+                <a href="./resume.html">View resume <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-            <div class="hero-focus" aria-label="Engineering focus areas">
-              <span>AI / RAG</span><span>Next.js / React</span><span>Django / APIs</span><span>Flutter / Android</span>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="visual-top"><span class="window-dots"><i></i><i></i><i></i></span><span>ENGINEERING / SYSTEM MAP</span></div>
+              <div class="visual-core">
+                <span class="visual-ring visual-ring-outer"></span><span class="visual-ring visual-ring-inner"></span>
+                <span class="visual-center">BUILD<span>→</span>SHIP</span>
+                <span class="orbit-label orbit-one">UI / UX</span>
+                <span class="orbit-label orbit-two">API</span>
+                <span class="orbit-label orbit-three">AI</span>
+                <span class="orbit-label orbit-four">CLOUD</span>
+              </div>
+              <div class="visual-bottom"><span><b class="visual-live-dot"></b> System thinking, human outcomes</span><span>01 — 04</span></div>
             </div>
           </section>
           <header>
-            <h2 class="h2 article-title">About me</h2>
+            <p class="section-eyebrow">01 / THE PERSON BEHIND THE WORK</p>
+            <h2 class="h2 article-title">Craft and engineering, together.</h2>
+            <p class="section-intro">From the first screen to the last API call, I care about how everything works—and how it feels to use.</p>
           </header>
 
           <section class="about-text" id="about-text">
@@ -165,7 +179,7 @@
         -->
 
           <section class="service">
-            <h3 class="h3 service-title">Areas of expertise</h3>
+            <h3 class="h3 service-title">What I bring to a team</h3>
 
             <ul class="service-list" id="service-list">
               <!-- Services will be populated dynamically -->
@@ -180,21 +194,8 @@
 
         <article class="resume" data-page="resume">
           <header>
-            <h2 class="h2 article-title">Resume</h2>
+            <p class="section-eyebrow">02 / JOURNEY</p><h2 class="h2 article-title">Experience built through shipping.</h2><p class="section-intro">The roles, products and technologies shaping the way I work.</p><a class="section-action" href="./resume.html">Printable professional resume <span aria-hidden="true">↗</span></a>
           </header>
-
-          <section class="timeline">
-            <div class="title-wrapper">
-              <div class="icon-box">
-                <ion-icon name="book-outline"></ion-icon>
-              </div>
-              <h3 class="h3">Education</h3>
-            </div>
-
-            <ol class="timeline-list" id="education-list">
-              <!-- Education will be populated dynamically -->
-            </ol>
-          </section>
 
           <section class="timeline">
             <div class="title-wrapper">
@@ -209,8 +210,21 @@
             </ol>
           </section>
 
+          <section class="timeline">
+            <div class="title-wrapper">
+              <div class="icon-box">
+                <ion-icon name="book-outline"></ion-icon>
+              </div>
+              <h3 class="h3">Education</h3>
+            </div>
+
+            <ol class="timeline-list" id="education-list">
+              <!-- Education will be populated dynamically -->
+            </ol>
+          </section>
+
           <section class="skill">
-            <h3 class="h3 skills-title">My Skills</h3>
+            <h3 class="h3 skills-title">Technology toolkit</h3>
 
             <ul class="skills-list content-card" id="skills-list">
               <!-- Skills will be populated dynamically -->
@@ -224,10 +238,18 @@
 
         <article class="portfolio" data-page="portfolio">
           <header>
-            <h2 class="h2 article-title">Portfolio</h2>
+            <p class="section-eyebrow">03 / SELECTED WORK</p><h2 class="h2 article-title">Products, platforms & possibilities.</h2><p class="section-intro">A collection of documented engineering contributions—from AI assistants to mobile experiences and SaaS workflows.</p>
           </header>
 
           <section class="projects">
+            <div class="portfolio-toolbar">
+              <label class="project-search-label" for="project-search"><ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+                <input type="search" id="project-search" placeholder="Search projects, tools, topics…" autocomplete="off" aria-label="Search project case studies">
+                <span class="search-shortcut" aria-hidden="true">/</span>
+              </label>
+              <p class="results-count" id="project-results" role="status" aria-live="polite">Explore all 24 case studies</p>
+            </div>
+            <p class="filter-caption">Explore by discipline</p>
             <!-- Filter buttons -->
             <ul class="filter-list">
               <li class="filter-item">
@@ -289,6 +311,12 @@
             <ul class="project-list" id="project-list">
               <!-- Projects will be populated dynamically -->
             </ul>
+            <button type="button" id="project-more" class="project-load-more" aria-controls="project-list" hidden>Show more projects</button>
+            <div id="project-empty" class="project-empty" hidden>
+              <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+              <h3>No matching projects</h3><p>Try a different term or choose another discipline.</p>
+              <button type="button" id="reset-projects">Clear search & filters</button>
+            </div>
           </section>
         </article>
 
@@ -298,7 +326,7 @@
 
         <article class="blog" data-page="blog">
           <header>
-            <h2 class="h2 article-title">Blog</h2>
+            <p class="section-eyebrow">04 / FIELD NOTES</p><h2 class="h2 article-title">Ideas worth sharing.</h2><p class="section-intro">Practical thoughts about reliable AI, interfaces, and how software gets built.</p>
           </header>
 
       <section class="blog-posts">
@@ -314,15 +342,18 @@
 
         <article class="contact" data-page="contact">
           <header>
-            <h2 class="h2 article-title">Contact</h2>
+            <p class="section-eyebrow">05 / SAY HELLO</p><h2 class="h2 article-title">Good things start with a conversation.</h2><p class="section-intro">Exploring a role, collaboration or engineering challenge? I would love to hear about it.</p>
           </header>
 
-          <p class="location-note">Based in Dubai, United Arab Emirates · Open to engineering collaborations and remote opportunities.</p>
+          <div class="contact-direct">
+            <div><p class="contact-direct-kicker">DIRECT CONTACT</p><h3>Have an idea? Let's make it real.</h3><p>Based in Dubai, UAE. Open to relevant engineering roles and collaborations.</p></div>
+            <div class="contact-direct-actions"><a href="mailto:mohammedrilan.ksa@gmail.com"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon> Email me</a><a href="https://www.linkedin.com/in/mohammed-rilan-j-095b5a21a" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon> LinkedIn</a></div>
+          </div>
 
           
 
           <section class="contact-form">
-            <h3 class="h3 form-title">Contact Form</h3>
+            <h3 class="h3 form-title">Start with a note</h3>
 
             <p class="form-helper">This form opens an email draft in your device's mail app. No message is stored on this website. Alternatively, email <a href="mailto:mohammedrilan.ksa@gmail.com">mohammedrilan.ksa@gmail.com</a>.</p>
             <form action="#" class="form" data-form>
@@ -335,7 +366,7 @@
                   type="text"
                   name="fullname"
                   class="form-input"
-                  placeholder="Full name"
+                  placeholder="Your name"
                   aria-label="Full name"
                   minlength="2" maxlength="100"
                   autocomplete="name"
@@ -347,7 +378,7 @@
                   type="email"
                   name="email"
                   class="form-input"
-                  placeholder="Email address"
+                  placeholder="Your email address"
                   aria-label="Email address"
                   maxlength="254"
                   autocomplete="email"
@@ -359,7 +390,7 @@
               <textarea
                 name="message"
                 class="form-input"
-                placeholder="Your Message"
+                placeholder="What would you like to discuss?"
                 aria-label="Your message"
                 minlength="10" maxlength="2000"
                 rows="6"
@@ -374,13 +405,19 @@
             </form>
           </section>
         </article>
+        <footer class="site-footer">
+          <div class="site-footer-brand"><strong>R<span>.</span></strong> Human-centered engineering, end to end.</div>
+          <span>© 2026 Mohammed Rilan J</span>
+          <a href="mailto:mohammedrilan.ksa@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+        </footer>
       </div>
     </main>
 
     <!--
     - custom js link
   -->
-    <script type="module" src="./assets/js/script.js?v=20261204-5"></script>
+    <script type="module" src="./assets/js/script.js?v=20261204-8"></script>
+    <script type="module" src="./assets/js/ux-effects.js?v=20261204-8"></script>
 
     <!--
     - ionicon link

@@ -16,6 +16,33 @@ A professional portfolio for full-stack, mobile, SaaS and applied AI engineering
 - **Optimized artwork:** selected thumbnails and portrait compressed from ~7.51 MB to ~0.286 MB (96.2% smaller). Original artwork remains available for source reference.
 - **Secure static publication:** committed, reviewed content renders without any public Firestore read/write request, and without depending on expired remote image tokens.
 
+## Design system and UI/UX acceptance
+
+The portfolio uses a custom editorial dark design with Space Grotesk and DM Sans,
+warm gold/teal highlights, responsive profile navigation and lightweight original
+SVG covers for **all 24 case studies and three articles** (illustrations, not fake
+product screenshots). The portfolio is searchable with category filters, provides
+a clear empty state and initially shows eight projects to make long mobile
+sessions easier to navigate. Additional projects are revealed on demand.
+
+Accessible design patterns include semantic landmarks, visible keyboard focus,
+at-least-44px primary controls, alt text, reduced-motion support, safe-area-aware
+mobile navigation, and no scroll-triggered animation dependency for content.
+The contact form opens an email draft; it never claims a message was sent.
+
+For the audit findings, test matrix and before/after screenshots, see
+[docs/UX_REVIEW_20261204.md](docs/UX_REVIEW_20261204.md).
+
+To run browser acceptance locally, install Playwright separately and its Chromium
+browser, then run:
+```bash
+npm run build
+QA_PHASE=acceptance node scripts/qa-ux.cjs
+```
+The test covers five widths, all five sections, the standalone resume, case
+study, article, login and admin entry pages, all 24 project slugs, three article
+slugs and search/filter interactions. Browser test outputs are gitignored.
+
 ## Technology
 
 HTML, CSS, JavaScript ES Modules, Firebase Authentication/Firestore/Storage (legacy admin only; public contact uses a mailto draft), Firebase Hosting, GitHub Pages, GitHub Actions. Professional case studies cover Next.js, React, TypeScript, Django, Laravel, ASP.NET Core, Flutter, Qdrant and cloud deployments.

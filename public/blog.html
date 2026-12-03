@@ -1,68 +1,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#171719" />
-  <meta name="robots" content="index,follow" />
-  <meta name="description" content="Technical notes on full-stack development, AI engineering, and building reliable software by Mohammed Rilan J." />
-  <title>Engineering Notes | Mohammed Rilan J</title>
-  <link rel="canonical" href="https://my-portfolio-rilan2025.web.app/blog.html" />
-  <link rel="icon" href="./assets/images/logo.ico" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261204-4" />
-  <link rel="stylesheet" href="./assets/css/style-enhancements.css?v=20261204-4" />
-  <style>
-    body { background:#111112; color:#f6f6f7; font-family:"Poppins",system-ui,sans-serif; }
-    .article-shell { width:min(880px, 100%); margin:0 auto; padding:clamp(22px,5vw,64px) clamp(16px,4vw,40px) 90px; }
-    .article-nav { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin-bottom:44px; }
-    .article-nav a {color:#f5ce79; font-size:14px;}
-    .article-eyebrow {font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.09em; color:#f5ce79; margin-bottom:16px;}
-    .article-meta {color:#a8a8b0; font-size:13px; margin:20px 0 25px;}
-    .article-title {font-size:clamp(30px,5vw,54px); font-weight:600; line-height:1.18; letter-spacing:-.035em; margin:0 0 22px;}
-    .article-lead {font-size:17px; line-height:1.8; color:#dbdbe0;}
-    .article-cover {width:100%; max-height:300px; object-fit:contain; margin:32px 0; padding:30px; background:#202022; border:1px solid #39393c; border-radius:18px;}
-    .article-shell #article-body {display:block;}
-    .article-content {font-size:16px; line-height:1.9; color:#e2e2e6; overflow-wrap:anywhere;}
-    .article-content h2 {font-size:clamp(23px,3vw,31px); line-height:1.35; margin:42px 0 16px; color:#fff;}
-    .article-content h3 {font-size:19px; margin:28px 0 12px; color:#fff;}
-    .article-content p {margin:0 0 22px;}
-    .article-content ul {margin:0 0 22px; padding-left:26px;}
-    .article-content li {list-style:disc; margin:6px 0;}
-    .article-content a, .related-article {color:#f5ce79; text-decoration:underline; text-underline-offset:4px;}
-    .article-footer {border-top:1px solid #39393c; margin-top:60px; padding-top:30px;}
-    .article-footer h2 {font-size:21px; margin-bottom:20px;}
-    #related-posts {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;}
-    .related-article {display:block; padding:16px; border:1px solid #39393c; border-radius:12px; background:#202022; line-height:1.6; text-decoration:none;}
-    #article-error {padding:40px 0;color:#e4e4e7;}
-    [hidden]{display:none!important;}
-    @media print {body{background:white;color:black} .article-nav,.article-footer{display:none} .article-shell{max-width:none}}
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Engineering notes on software architecture, reliable AI systems and thoughtful web experiences by Mohammed Rilan J.">
+  <link rel="canonical" href="https://my-portfolio-rilan2025.web.app/blog.html">
+  <link rel="icon" href="./assets/images/logo.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/ux-pages.css?v=20261204-8">
+  <title>Engineering notes | Mohammed Rilan J</title>
 </head>
-<body>
-  <a class="skip-link" href="#article">Skip to article</a>
-  <main class="article-shell" id="article">
-    <nav class="article-nav" aria-label="Page navigation">
-      <a href="./index.html#blog">← All articles</a>
-      <a href="./index.html#contact">Get in touch</a>
-    </nav>
-    <div id="article-loading" role="status">Loading article…</div>
-    <article id="article-body" hidden>
-      <p id="detail-category" class="article-eyebrow"></p>
-      <h1 id="detail-title" class="article-title"></h1>
-      <p id="detail-date" class="article-meta"></p>
-      <p id="detail-excerpt" class="article-lead"></p>
-      <img id="detail-image" class="article-cover" alt="" width="800" height="300" decoding="async" />
-      <div id="detail-content" class="article-content"></div>
-    </article>
-    <div id="article-error" hidden role="alert"></div>
-    <footer class="article-footer">
-      <h2>Explore more writing</h2>
-      <div id="related-posts"></div>
-    </footer>
-  </main>
-  <script type="module" src="./assets/js/blog-detail.js?v=20261204-7"></script>
+<body class="ux-page editorial-page">
+<a class="skip-link" href="#article-main">Skip to article</a>
+<div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+<header class="page-topbar">
+  <a href="./index.html#about" class="page-logo" aria-label="Portfolio homepage"><span class="page-logo-mark">R<span>.</span></span><span class="page-logo-name">Mohammed Rilan J<small>NOTES FROM THE FIELD</small></span></a>
+  <nav class="page-actions" aria-label="Article navigation"><a class="page-action" href="./index.html#blog">← All articles</a><a class="page-action accent" href="./index.html#contact">Let's talk ↗</a></nav>
+</header>
+<main class="editorial-shell" id="article-main">
+  <nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="./index.html">Portfolio</a> / <a href="./index.html#blog">Writing</a> / Article</nav>
+  <p id="article-loading" role="status">Opening article…</p>
+  <div id="article-error" role="alert" hidden></div>
+  <article id="article-body" hidden>
+    <p id="detail-category" class="page-eyebrow"></p>
+    <h1 id="detail-title" class="editorial-title"></h1>
+    <p id="detail-excerpt" class="editorial-lead"></p>
+    <div class="article-meta"><time id="detail-date"></time><span aria-hidden="true">·</span><span id="detail-readtime">Engineering notes</span><span aria-hidden="true">·</span><span>Mohammed Rilan J</span></div>
+    <figure class="article-cover"><img id="detail-image" alt="" width="640" height="400" decoding="async" fetchpriority="high"><figcaption>Original editorial artwork</figcaption></figure>
+    <div id="detail-content" class="article-content"></div>
+    <div class="article-action-row">
+      <p>Useful perspective? Share this note.</p>
+      <button type="button" id="copy-article-link" aria-live="polite">Copy article link ↗</button>
+    </div>
+  </article>
+  <section class="editorial-footer" aria-label="More articles">
+    <p class="page-eyebrow">KEEP READING</p><h2>More notes to explore.</h2>
+    <div id="related-posts"></div>
+  </section>
+</main>
+<footer class="page-footer"><span>© 2026 Mohammed Rilan J · Engineering with care.</span><a href="./index.html#portfolio">Explore projects ↗</a></footer>
+<script type="module" src="./assets/js/blog-detail.js?v=20261204-8"></script>
 </body>
 </html>

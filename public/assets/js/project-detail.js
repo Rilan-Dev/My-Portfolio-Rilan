@@ -79,7 +79,7 @@ function renderRelated(project, projects) {
     const anchor = create("a", "related-project-link");
     anchor.href = "./project-detail.html?slug=" + encodeURIComponent(p.slug);
     const artwork = create("img", "related-project-img");
-    setImage(artwork, p.image, p.title);
+    setImage(artwork, p.image, "Original illustrative artwork for " + p.title);
     artwork.loading = "lazy";
     anchor.append(artwork, create("h3", "h4", p.title));
     card.append(anchor);
@@ -107,7 +107,7 @@ function renderCaseStudy(project, projects) {
   $("project-category").textContent = project.category === "ai" ? "AI & Agent Workflows" :
     project.category === "applications" ? "Mobile Development" :
     project.category === "backend" ? "Backend & Data" : "Full-stack / SaaS";
-  setImage($("project-hero-image"), project.image, project.title + " project artwork");
+  setImage($("project-hero-image"), project.image, "Original illustrative cover for " + project.title);
   const overview = $("project-description");
   overview.replaceChildren();
   overview.append(create("p", "case-overview", project.description || "Case study information is being updated."));
@@ -130,7 +130,7 @@ function renderCaseStudy(project, projects) {
   setButton("demo-link", project.link, "Visit " + project.title + " (external site; sign-in may be required)");
   setButton("github-link", project.github, "View source repository for " + project.title);
   document.title = project.title + " | Mohammed Rilan J";
-  const canonical = document.querySelector(link[rel=canonical]);
+  const canonical = document.querySelector("link[rel=canonical]");
   if (canonical) canonical.href = "https://my-portfolio-rilan2025.web.app/project-detail.html?slug=" + encodeURIComponent(project.slug);
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = project.description || "Engineering case study";
@@ -147,8 +147,11 @@ async function loadProjectDetail() {
     if (wrapper) {
       wrapper.replaceChildren();
       const notice = create("div", "case-error");
-      notice.append(create("h1", "", "Project not found"));
-      notice.append(create("p", "", "This case study is unavailable or its link has changed."));
+      const missing = error?.message === "Project not found";
+      notice.append(create("h1", "", missing ? "Project not found" : "Project temporarily unavailable"));
+      notice.append(create("p", "", missing
+        ? "The project link may have changed. Explore the complete portfolio instead."
+        : "This project could not be loaded. Please try again from the portfolio."));
       const link = create("a", "btn", "Return to all projects");
       link.href = "./index.html#portfolio";
       notice.append(link);

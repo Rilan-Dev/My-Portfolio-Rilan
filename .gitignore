@@ -67,3 +67,6 @@ node_modules/
 # dataconnect generated files
 .dataconnect
 config.bat
+
+# Browser QA output (keep the tested workflow, not generated screenshots)
+qa/

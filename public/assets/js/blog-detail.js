@@ -49,7 +49,14 @@ async function loadArticle() {
     if (!post) { showError("This article could not be found. Select another article from the portfolio."); return; }
     el("detail-category").textContent = post.category || "Engineering";
     el("detail-title").textContent = post.title;
-    el("detail-date").textContent = post.date || "";
+    const articleDate = post.date ? new Date(post.date + "T12:00:00") : null;
+    const dateEl = el("detail-date");
+    if (post.date) dateEl.dateTime = post.date;
+    dateEl.textContent = articleDate && !Number.isNaN(articleDate.getTime())
+      ? articleDate.toLocaleDateString("en", {year:"numeric",month:"long",day:"numeric"})
+      : (post.date || "");
+    const words = String(post.content || post.excerpt || "").trim().split(/\s+/).filter(Boolean).length;
+    el("detail-readtime").textContent = Math.max(1,Math.ceil(words / 220)) + " min read";
     el("detail-excerpt").textContent = post.excerpt || "";
     el("detail-image").src = safeImage(post.image);
     el("detail-image").alt = "Article artwork: " + post.title;
@@ -68,7 +75,27 @@ async function loadArticle() {
     document.title = post.title + " | Mohammed Rilan J";
     const canonical = document.querySelector("link[rel=canonical]");
     if (canonical) canonical.href = "https://my-portfolio-rilan2025.web.app/blog.html?slug=" + encodeURIComponent(slugFor(post));
-    document.querySelector('meta[name="description"]').content = post.excerpt || "Engineering notes";
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.content = post.excerpt || "Engineering notes";
+    const copyButton = el("copy-article-link");
+    copyButton?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        copyButton.textContent = "Link copied ✓";
+      } catch {
+        copyButton.textContent = "Copy the URL from your address bar";
+      }
+    });
+    const progress = el("reading-progress");
+    if (progress) {
+      const updateProgress = () => {
+        const maximum = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        progress.style.width = Math.min(100,Math.round(scrollY / maximum * 100)) + "%";
+      };
+      addEventListener("scroll", updateProgress, {passive:true});
+      addEventListener("resize", updateProgress);
+      updateProgress();
+    }
     el("article-loading").hidden = true;
     el("article-body").hidden = false;
   } catch (error) {

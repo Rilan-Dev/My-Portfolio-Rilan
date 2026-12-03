@@ -84,5 +84,35 @@ for (const filename of readdirSync(join(root, "public/assets/images/optimized"))
   optimizedTotalBytes += size;
 }
 assert.ok(optimized >= 15);
+// Design-system and case-study regressions.
+import { execFileSync } from "node:child_process";
+const covers = readdirSync(join(root,"public/assets/images/covers")).filter(name=>name.endsWith(".svg"));
+assert.equal(covers.length, json.portfolio.projects.length + json.blog.posts.length,
+  "Every case study and article must have its own vector cover");
+for (const item of [...json.portfolio.projects,...json.blog.posts]) {
+  assert.match(item.image,/^\.\/assets\/images\/covers\/[a-z0-9-]+\.svg$/);
+  const svg=read("public/"+item.image.slice(2));
+  assert.match(svg,/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+  assert.ok(svg.length<12000, "SVG cover must be lightweight");
+  assert.ok(!/<script|onload=|javascript:/i.test(svg),"Covers must contain no executable code");
+}
+for (const f of [
+  "public/assets/js/script.js",
+  "public/assets/js/project-detail.js",
+  "public/assets/js/blog-detail.js",
+  "public/assets/js/resume.js",
+  "public/assets/js/ux-effects.js",
+  "public/assets/js/public-content.js"
+]) execFileSync(process.execPath,["--check",join(root,f)],{stdio:"pipe"});
+assert.match(html,/id="project-search"/);
+assert.match(html,/id="project-more"/);
+assert.match(html,/id="project-empty"/);
+assert.match(html,/class="hero-visual"/);
+assert.match(read("public/assets/css/ux.css"),/prefers-reduced-motion:reduce/);
+assert.match(read("public/assets/css/ux-pages.css"),/@media print/);
+assert.ok(!read("public/assets/js/project-detail.js").includes("document.querySelector(link[rel=canonical])"),
+  "Project details must not fail on the canonical selector");
+assert.match(read("public/sitemap.xml"),/project-detail\.html\?slug=/);
+
 console.log("PASS portfolio:", json.portfolio.projects.length, "projects,", json.blog.posts.length,
   "articles,", optimized, "optimized images /", Math.round(optimizedTotalBytes / 1024), "KiB total");
