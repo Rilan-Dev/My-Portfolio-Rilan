@@ -2,32 +2,22 @@
 
 import { getBundledPortfolio } from "./public-content.js";
 
-// Render the public content before loading Firebase modules.
-let firebaseModule;
-let firebaseModulePromise;
-function loadFirebaseModule() {
-  if (!firebaseModulePromise) {
-    firebaseModulePromise = import("./firebase.js").then((module) => {
-      firebaseModule = module;
-      return module;
-    });
-  }
-  return firebaseModulePromise;
-}
-function initAnalytics() { return loadFirebaseModule().then((module) => module.initAnalytics()); }
-function getAnalyticsInstance() { return firebaseModule?.getAnalyticsInstance() || null; }
-function logEvent(...args) { return firebaseModule?.logEvent(...args); }
-async function submitContactMessage(message) {
-  const { submitContactMessage: submit } = await import("./data.js");
-  return submit(message);
-}
-function subscribeToPortfolioData(callback, options) {
-  let cancelled = false;
-  let unsubscribe = () => {};
-  import("./data.js").then((module) => {
-    if (!cancelled) unsubscribe = module.subscribeToPortfolioData(callback, options);
-  }).catch((error) => options?.onError?.(error));
-  return () => { cancelled = true; unsubscribe(); };
+// Public pages deliberately make no calls to the shared, insecure Firestore
+// database. Content is released through audited repository snapshots.
+const initAnalytics = async () => null;
+const getAnalyticsInstance = () => null;
+const logEvent = () => {};
+async function submitContactMessage({ name, email, body }) {
+  // A mailto draft keeps visitor messages out of the open shared database.
+  const subject = `Portfolio enquiry — ${name}`;
+  const text = `Hello Mohammed,
+
+${body}
+
+From: ${name}
+Reply-to: ${email}`;
+  const href = `mailto:mohammedrilan.ksa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  window.location.href = href;
 }
 
 let portfolioData = null;
@@ -200,7 +190,7 @@ async function initializeApplication() {
   await loadInitialData();
   initStaticFunctionality();
   bindDynamicInteractions();
-  setupRealtimeUpdates();
+  // Public content is a deterministic, reviewed release.
 }
 
 async function loadInitialData() {
@@ -214,22 +204,8 @@ async function loadInitialData() {
   }
 }
 
-function setupRealtimeUpdates() {
-  if (unsubscribePortfolioListener) {
-    unsubscribePortfolioListener();
-  }
-
-  unsubscribePortfolioListener = subscribeToPortfolioData((data) => {
-    if (!hasPublicContent(data)) return;
-    portfolioData = data;
-    renderPortfolio(portfolioData);
-    bindDynamicInteractions();
-  }, {
-    onError: (error) => {
-      console.error("Real-time portfolio listener failed:", error);
-    },
-  });
-}
+// No anonymous Firestore listeners: the shared Firebase project currently
+// allows unrestricted reads and writes. Publishing requires reviewed Git commits.
 
 function renderPortfolio(data) {
   if (!data || typeof data !== "object") {
@@ -1166,7 +1142,7 @@ function initContactFormHandler() {
 
     const honeypot = form.querySelector('[name="company_website"]')?.value?.trim();
     if (honeypot) {
-      setStatus("Message sent. Thank you!", false);
+      setStatus("Thanks for your interest.", false);
       form.reset();
       return;
     }
@@ -1184,11 +1160,8 @@ function initContactFormHandler() {
 
     try {
       await submitContactMessage({ name, email, body });
-      setStatus("Message sent. Thank you!", false);
-      form.reset();
-      if (submitButton) {
-        submitButton.disabled = true;
-      }
+      setStatus("Your email app should open with a draft. Press Send there to deliver your message.", false);
+      if (submitButton) submitButton.disabled = false;
     } catch (error) {
       const friendly = error?.message || "Unable to send your message. Please try again.";
       setStatus(friendly, true);

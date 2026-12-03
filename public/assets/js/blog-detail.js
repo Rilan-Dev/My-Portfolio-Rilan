@@ -66,6 +66,8 @@ async function loadArticle() {
       el("related-posts").append(anchor);
     }
     document.title = post.title + " | Mohammed Rilan J";
+    const canonical = document.querySelector(link[rel=canonical]);
+    if (canonical) canonical.href = "https://my-portfolio-rilan2025.web.app/blog.html?slug=" + encodeURIComponent(slugFor(post));
     document.querySelector('meta[name="description"]').content = post.excerpt || "Engineering notes";
     el("article-loading").hidden = true;
     el("article-body").hidden = false;

@@ -130,6 +130,8 @@ function renderCaseStudy(project, projects) {
   setButton("demo-link", project.link, "Visit " + project.title + " (external site; sign-in may be required)");
   setButton("github-link", project.github, "View source repository for " + project.title);
   document.title = project.title + " | Mohammed Rilan J";
+  const canonical = document.querySelector(link[rel=canonical]);
+  if (canonical) canonical.href = "https://my-portfolio-rilan2025.web.app/project-detail.html?slug=" + encodeURIComponent(project.slug);
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = project.description || "Engineering case study";
 }

@@ -14,11 +14,11 @@ A professional portfolio for full-stack, mobile, SaaS and applied AI engineering
 - **Professional resume:** print-friendly, sourced from the owner's master career profile and newer approved resumes, with no passport, visa, DOB, salary or unsupported performance metrics.
 - **Responsive, accessible experience:** keyboard focus, mobile layouts, reduced-motion support, descriptive image alternatives, working project-detail routes, semantic HTML and clear calls to action.
 - **Optimized artwork:** selected thumbnails and portrait compressed from ~7.51 MB to ~0.286 MB (96.2% smaller). Original artwork remains available for source reference.
-- **Usable during backend outages:** committed public content renders first; Firestore can supply explicit post-refresh admin edits, without replacing the audited baseline with old unverified fields.
+- **Secure static publication:** committed, reviewed content renders without any public Firestore read/write request, and without depending on expired remote image tokens.
 
 ## Technology
 
-HTML, CSS, JavaScript ES Modules, Firebase Authentication/Firestore/Storage/Analytics (admin and contact flows), Firebase Hosting, GitHub Pages, GitHub Actions. Professional case studies cover Next.js, React, TypeScript, Django, Laravel, ASP.NET Core, Flutter, Qdrant and cloud deployments.
+HTML, CSS, JavaScript ES Modules, Firebase Authentication/Firestore/Storage (legacy admin only; public contact uses a mailto draft), Firebase Hosting, GitHub Pages, GitHub Actions. Professional case studies cover Next.js, React, TypeScript, Django, Laravel, ASP.NET Core, Flutter, Qdrant and cloud deployments.
 
 ## Run locally
 
@@ -40,9 +40,9 @@ The scripts are ES modules and need an HTTP origin.
 - **Case studies:** public/project-detail.html and public/assets/js/project-detail.js.
 - **Articles:** public/blog.html and public/assets/js/blog-detail.js.
 - **Printable resume:** public/resume.html.
-- **Authenticated administration:** public/admin.html and public/assets/js/admin.js.
+- **Legacy authenticated administration (untrusted shared project; do not treat as a secure production CMS):** public/admin.html and public/assets/js/admin.js.
 - **Firebase config:** public/assets/js/firebase-config.js; the existing Firestore project is love-3f982, not the Hosting project. Avoid changing the project without migration.
-- **Edit behavior:** an authenticated admin can save specific Firestore content paths. The published baseline remains the fallback and guard against stale historical data. Export audited changes to both JSON copies when preparing a new code release.
+- **Editing and publication:** the legacy admin can save edits in its separate Firestore document, but these edits are deliberately not read by the public site while that shared project is insecure. To publish reviewed updates, update both JSON snapshots through a GitHub PR and CI release.
 
 ## Deployment
 
