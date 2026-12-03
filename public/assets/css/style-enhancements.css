@@ -28,3 +28,9 @@ img { max-width: 100%; height: auto; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Local project logos are treated as artwork, not cropped photos. */
+.project-img { background: radial-gradient(circle at 30% 20%, #38332d, #1b1b1c 78%); border: 1px solid rgba(255,255,255,.08); }
+.project-item .project-img img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: contain; padding: clamp(10px, 2vw, 26px); }
+.project-item a { color: inherit; }
+.project-item a:focus-visible .project-img { outline: 3px solid #f5cd79; outline-offset: 3px; }
