@@ -38,7 +38,7 @@ const SECTION_DEFINITIONS = [
         key: "avatar",
         label: "Avatar image",
         type: "image",
-        uploadFolder: "personal/avatar",
+        uploadFolder: "portfolio/personal/avatar",
       },
     ],
   },
@@ -177,7 +177,7 @@ const SECTION_DEFINITIONS = [
         key: "icon",
         label: "Icon image",
         type: "image",
-        uploadFolder: "services/icons",
+        uploadFolder: "portfolio/services/icons",
       },
       {
         key: "description",
@@ -208,7 +208,7 @@ const SECTION_DEFINITIONS = [
         key: "avatar",
         label: "Avatar image",
         type: "image",
-        uploadFolder: "testimonials/avatars",
+        uploadFolder: "portfolio/testimonials/avatars",
       },
       {
         key: "text",
@@ -239,7 +239,7 @@ const SECTION_DEFINITIONS = [
         key: "url",
         label: "Logo image",
         type: "image",
-        uploadFolder: "clients/logos",
+        uploadFolder: "portfolio/clients/logos",
         required: true,
       },
     ],
@@ -290,32 +290,20 @@ const SECTION_DEFINITIONS = [
   },
   {
     id: "skills",
-    title: "Skills",
+    title: "Technical Skills",
     group: "Resume",
-    description: "Progress bars displayed in the skills section.",
+    description: "Evidence-based skill groups, without arbitrary percentages.",
     type: "list",
     path: ["resume", "skills"],
     itemType: "object",
     fields: [
-      { key: "name", label: "Skill name", type: "text", required: true },
-      {
-        key: "percentage",
-        label: "Proficiency (%)",
-        type: "number",
-        min: 0,
-        max: 100,
-        step: 1,
-        required: true,
-        helperText: "0 - 100",
-      },
+      { key: "name", label: "Skill group", type: "text", required: true },
+      { key: "skillsText", label: "Skills (comma separated)", type: "textarea", required: true },
     ],
-    fromFormValues: (values) => ({
-      name: values.name || "",
-      percentage: Number.isFinite(values.percentage) ? values.percentage : 0,
-    }),
-    getItemLabel: (item) => item?.name || "Skill",
-    getSummary: (item) =>
-      Number.isFinite(item?.percentage) ? [`${item.percentage}%`] : [null],
+    toFormValues: (item = {}) => ({ name: item?.name || "", skillsText: (item?.items || []).join(", ") }),
+    fromFormValues: (values) => ({ name: (values.name || "").trim(), items: (values.skillsText || "").split(",").map(item => item.trim()).filter(Boolean) }),
+    getItemLabel: (item) => item?.name || "Technical skill group",
+    getSummary: (item) => [(item?.items || []).join(" · ")],
   },
   {
     id: "portfolio-categories",
@@ -344,40 +332,43 @@ const SECTION_DEFINITIONS = [
   },
   {
     id: "portfolio-projects",
-    title: "Portfolio Projects",
+    title: "Projects & Case Studies",
     group: "Portfolio",
-    description: "Projects displayed in the portfolio section.",
+    description: "Manage case-study content, contributions, links and artwork.",
     type: "list",
     path: ["portfolio", "projects"],
     itemType: "object",
     fields: [
       { key: "title", label: "Project title", type: "text", required: true },
-      {
-        key: "category",
-        label: "Category value",
-        type: "text",
-        placeholder: "web design, web development, applications...",
-        required: true,
-      },
-      {
-        key: "image",
-        label: "Preview image",
-        type: "image",
-        uploadFolder: "portfolio/projects",
-        required: true,
-      },
-      {
-        key: "link",
-        label: "Project link",
-        type: "url",
-        placeholder: "https://...",
-      },
+      { key: "slug", label: "Unique URL slug", type: "text", required: true },
+      { key: "category", label: "Category", type: "text", required: true },
+      { key: "description", label: "Project summary", type: "textarea", required: true, rows: 4 },
+      { key: "role", label: "My contribution", type: "text" },
+      { key: "techText", label: "Technologies (comma separated)", type: "textarea" },
+      { key: "featuresText", label: "Features (one per line)", type: "textarea" },
+      { key: "image", label: "Artwork", type: "image", uploadFolder: "portfolio/projects", required: true },
+      { key: "link", label: "Published platform URL", type: "url" },
+      { key: "github", label: "Public GitHub URL", type: "url" },
     ],
+    toFormValues: (item = {}) => ({
+      ...item,
+      techText: Array.isArray(item.technologies) ? item.technologies.join(", ") : "",
+      featuresText: Array.isArray(item.features) ? item.features.join("\n") : "",
+    }),
+    fromFormValues: (v) => ({
+      title: v.title?.trim() || "",
+      slug: v.slug?.trim() || "",
+      category: v.category?.trim() || "web development",
+      description: v.description?.trim() || "",
+      role: v.role?.trim() || "",
+      image: v.image || "",
+      link: v.link || "",
+      github: v.github || "",
+      technologies: (v.techText || "").split(",").map(value => value.trim()).filter(Boolean),
+      features: (v.featuresText || "").split("\n").map(value => value.trim()).filter(Boolean),
+    }),
     getItemLabel: (item) => item?.title || "Project",
-    getSummary: (item) => [
-      item?.category ? `Category: ${item.category}` : null,
-      item?.link ? `Link: ${item.link}` : null,
-    ],
+    getSummary: (item) => [item?.category, item?.role],
   },
   {
     id: "blog-posts",
@@ -395,7 +386,7 @@ const SECTION_DEFINITIONS = [
         key: "image",
         label: "Featured image",
         type: "image",
-        uploadFolder: "blog/posts",
+        uploadFolder: "portfolio/blog/posts",
         required: true,
       },
       {
@@ -438,7 +429,7 @@ const SECTION_DEFINITIONS = [
     group: "Utilities",
     description: "Create additional email/password administrators for this dashboard.",
     type: "custom",
-    render: renderAdminUserSection,
+    render: renderAdminAccessGuidance,
   },
   {
     id: "media-upload",
@@ -852,7 +843,9 @@ function renderListSection(definition) {
     const nextItems = items.slice();
 
     if (editingState.mode === "edit" && Number.isInteger(editingState.index)) {
-      nextItems[editingState.index] = normalized;
+      nextItems[editingState.index] = typeof normalized === "object" && normalized !== null
+        ? { ...items[editingState.index], ...normalized }
+        : normalized;
     } else {
       nextItems.push(normalized);
     }
@@ -1070,7 +1063,10 @@ function renderMediaUploadSection(container, helpers) {
       helpers.showToast("Choose an image before uploading.", "error");
       return;
     }
-
+    if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+      helpers.showToast("Choose an image smaller than 5 MB.", "error");
+      return;
+    }
     submitBtn.disabled = true;
 
     try {
@@ -1506,5 +1502,18 @@ function createStoragePath(customPath, filename) {
   }
 
   const sanitized = filename.replace(/\s+/g, "-").toLowerCase();
-  return `uploads/${Date.now()}-${sanitized}`;
+  return `portfolio/uploads/${Date.now()}-${sanitized}`;
+}
+
+// Firebase client account registration does not provision administrator claims.
+function renderAdminAccessGuidance(container) {
+  container.replaceChildren();
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  const heading = document.createElement("h3");
+  heading.textContent = "Administrator access";
+  const message = document.createElement("p");
+  message.textContent = "Administrator roles must be provisioned by the Firebase project owner. Ordinary email/password registrations do not grant privileged access.";
+  panel.append(heading, message);
+  container.append(panel);
 }

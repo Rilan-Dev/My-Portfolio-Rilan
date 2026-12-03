@@ -1,11 +1,24 @@
 "use strict";
 
-import {
-  fetchPortfolioData,
-  subscribeToPortfolioData,
-  submitContactMessage,
-} from "./data.js";
-import { initAnalytics, logEvent, getAnalyticsInstance } from "./firebase.js";
+import { getBundledPortfolio } from "./public-content.js";
+
+// Public pages deliberately make no calls to the shared, insecure Firestore
+// database. Content is released through audited repository snapshots.
+const initAnalytics = async () => null;
+const getAnalyticsInstance = () => null;
+const logEvent = () => {};
+async function submitContactMessage({ name, email, body }) {
+  // A mailto draft keeps visitor messages out of the open shared database.
+  const subject = `Portfolio enquiry — ${name}`;
+  const text = `Hello Mohammed,
+
+${body}
+
+From: ${name}
+Reply-to: ${email}`;
+  const href = `mailto:mohammedrilan.ksa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  window.location.href = href;
+}
 
 let portfolioData = null;
 let unsubscribePortfolioListener = null;
@@ -68,7 +81,7 @@ function getSafeImage(url, fallback) {
   // The link sanitizer rejects relative paths; local portfolio images are safe.
   if (typeof url === "string") {
     const path = url.trim();
-    if (/^\.\/assets\/images\/[a-z0-9_.%-]+$/i.test(path) && !path.includes("..")) return path;
+    if (/^\.\/assets\/images\/(?:[a-z0-9_.%-]+\/)*[a-z0-9_.%-]+$/i.test(path) && !path.includes("..")) return path;
   }
   return fallback;
 }
@@ -83,71 +96,18 @@ function setImageFallback(image, fallback) {
 // Prefer project-specific local assets over expired Firebase Storage download tokens.
 // These files are committed alongside the site, so they work without Storage access.
 function getProjectImage(project = {}) {
+  const image = getSafeImage(project.image, "");
+  if (image.startsWith("./assets/images/") && image !== "") return image;
   const title = String(project.title || "").toLowerCase();
   const thumbnails = [
-    ["mtton", "mtton-logo.png"],
-    ["gif play", "gifplay-logo.png"],
-    ["megzy admin", "megzy-logo.png"],
-    ["megzy user", "megzy-user-logo.png"],
-    ["estore", "e-store-logo.png"],
-    ["e-store", "e-store-logo.png"],
-    ["tamil matrimonial", "matrimonial-logo.png"],
-    ["ai rag", "rag-logo.jpg"],
-    ["cyberbullying", "cyberbullying-logo.jpg"]
+    ["mtton", "mtton-logo"], ["gif play", "gifplay-logo"],
+    ["megzy admin", "megzy-logo"], ["megzy user", "megzy-user-logo"],
+    ["estore", "e-store-logo"], ["e-store", "e-store-logo"],
+    ["matrimonial", "matrimonial-logo"], ["rag", "rag-logo"],
+    ["cyberbullying", "cyberbullying-logo"]
   ];
   const found = thumbnails.find(([prefix]) => title.includes(prefix));
-  return found ? `./assets/images/${found[1]}` : getSafeImage(project.image, FALLBACKS.project);
-}
-
-// The legacy database still contains generic template material. Repair only the
-// recognized boilerplate in the public rendering; do not overwrite Firestore.
-function polishLegacyPortfolio(data) {
-  if (!hasPublicContent(data)) return data;
-  const text = data.about?.text || [];
-  const stockBiography = Array.isArray(text) && text.some((s) =>
-    /Creative Director and UI\/UX Designer from Sydney|famous brand companies/i.test(String(s))
-  );
-  if (!stockBiography) return data;
-  return {
-    ...data,
-    personalInfo: {
-      ...data.personalInfo,
-      title: "Full-Stack & AI Developer",
-      contacts: (data.personalInfo?.contacts || []).filter((item) =>
-        !["Birthday", "Phone", "Location"].includes(item.title)
-      ).concat([{title:"Location",value:"Dubai, United Arab Emirates",icon:"location-outline",type:"text"}]),
-      socialLinks: [{icon:"logo-github",link:"https://github.com/Rilan-Dev"}]
-    },
-    about: {
-      ...data.about,
-      text: [
-        "Dubai-based full-stack and AI-focused developer building practical web and mobile applications, backend APIs, and cloud services.",
-        "My recent work includes AI assistants, retrieval-augmented generation, multi-provider integrations and business software. I focus on maintainability, security, performance and thoughtful product design."
-      ],
-      services: [
-        {title:"Full-stack applications",description:"Modern web interfaces, backend APIs and database-driven business tools.",icon:"./assets/images/icon-dev.svg"},
-        {title:"AI engineering",description:"RAG knowledge retrieval, AI assistants and flexible LLM integrations.",icon:"./assets/images/icon-design.svg"},
-        {title:"Mobile development",description:"Flutter and Android applications with backend integrations.",icon:"./assets/images/icon-app.svg"},
-        {title:"Cloud deployment",description:"Containers, hosting, deployment workflows and performance diagnostics.",icon:"./assets/images/icon-photo.svg"}
-      ],
-      testimonials: [],
-      clients: []
-    }
-  };
-}
-function hasPublicContent(data) {
-  return Boolean(data && typeof data === "object" && (data.personalInfo || data.about || data.portfolio));
-}
-async function loadBundledPortfolioData() {
-  try {
-    const response = await fetch("./data/exported-portfolio.json", { cache: "no-cache" });
-    if (!response.ok) throw Error("Bundled content unavailable");
-    const data = await response.json();
-    return hasPublicContent(data) ? data : {};
-  } catch (error) {
-    console.warn("Bundled portfolio content unavailable:", error);
-    return {};
-  }
+  return found ? `./assets/images/optimized/${found[1]}.webp` : FALLBACKS.project;
 }
 
 function truncateText(text, maxLength = 200) {
@@ -225,41 +185,27 @@ async function initializeApplication() {
     })
     .catch(() => { });
 
-  loadMarkdownParser().catch(() => { });
+  // Article parsing is deferred to the dedicated detail page.
 
   await loadInitialData();
   initStaticFunctionality();
   bindDynamicInteractions();
-  setupRealtimeUpdates();
+  // Public content is a deterministic, reviewed release.
 }
 
 async function loadInitialData() {
   try {
-    const data = await fetchPortfolioData();
-    portfolioData = hasPublicContent(data) ? polishLegacyPortfolio(data) : await loadBundledPortfolioData();
-  } catch (error) {
-    console.warn("Live content unavailable; loading bundled portfolio:", error);
-    portfolioData = await loadBundledPortfolioData();
-  }
-  renderPortfolio(portfolioData);
-}
-
-function setupRealtimeUpdates() {
-  if (unsubscribePortfolioListener) {
-    unsubscribePortfolioListener();
-  }
-
-  unsubscribePortfolioListener = subscribeToPortfolioData((data) => {
-    if (!hasPublicContent(data)) return;
-    portfolioData = polishLegacyPortfolio(data);
+    portfolioData = await getBundledPortfolio();
     renderPortfolio(portfolioData);
-    bindDynamicInteractions();
-  }, {
-    onError: (error) => {
-      console.error("Real-time portfolio listener failed:", error);
-    },
-  });
+  } catch (error) {
+    console.error("Could not load public portfolio snapshot:", error);
+    const note = document.getElementById("content-loading-status");
+    if (note) note.textContent = "Content temporarily unavailable. Please use the email link to get in touch.";
+  }
 }
+
+// No anonymous Firestore listeners: the shared Firebase project currently
+// allows unrestricted reads and writes. Publishing requires reviewed Git commits.
 
 function renderPortfolio(data) {
   if (!data || typeof data !== "object") {
@@ -370,6 +316,8 @@ function loadPersonalInfo(personalInfo = {}) {
       const anchor = document.createElement("a");
       anchor.href = sanitizeUrl(social.link || "#");
       anchor.className = "social-link";
+      anchor.setAttribute("aria-label", social.label || "Open professional social profile");
+      anchor.title = social.label || "Social profile";
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
 
@@ -562,32 +510,21 @@ function loadResumeSection(resume = {}) {
     skillsList.innerHTML = "";
     const skills = Array.isArray(resume.skills) ? resume.skills : [];
     skills.forEach((skill) => {
-      const percentage = Number(skill.percentage) || 0;
-      const cappedPercentage = Math.min(Math.max(percentage, 0), 100);
+      if (!Array.isArray(skill.items)) return;
       const li = document.createElement("li");
-      li.className = "skills-item";
-
-      const titleWrapper = document.createElement("div");
-      titleWrapper.className = "title-wrapper";
-      const name = document.createElement("h5");
-      name.className = "h5";
-      name.textContent = skill.name || "";
-      const data = document.createElement("data");
-      data.value = String(cappedPercentage);
-      data.textContent = `${cappedPercentage}%`;
-      titleWrapper.appendChild(name);
-      titleWrapper.appendChild(data);
-
-      const progressBg = document.createElement("div");
-      progressBg.className = "skill-progress-bg";
-      const progressFill = document.createElement("div");
-      progressFill.className = "skill-progress-fill";
-      progressFill.style.width = `${cappedPercentage}%`;
-      progressBg.appendChild(progressFill);
-
-      li.appendChild(titleWrapper);
-      li.appendChild(progressBg);
-
+      li.className = "skills-item skill-group";
+      const title = document.createElement("h4");
+      title.className = "h4";
+      title.textContent = skill.name || "Technical skills";
+      const chips = document.createElement("div");
+      chips.className = "skill-chip-list";
+      skill.items.forEach((item) => {
+        const chip = document.createElement("span");
+        chip.className = "skill-chip";
+        chip.textContent = String(item);
+        chips.appendChild(chip);
+      });
+      li.append(title, chips);
       skillsList.appendChild(li);
     });
   }
@@ -689,16 +626,10 @@ function loadPortfolioSection(portfolio = {}) {
       li.dataset.category = category;
 
       const anchor = document.createElement("a");
-      const externalUrl = sanitizeUrl(project.link);
-      if (externalUrl !== "#") {
-        anchor.href = externalUrl;
-        if (/^https?:\/\//i.test(externalUrl)) {
-          anchor.target = "_blank";
-          anchor.rel = "noopener noreferrer";
-        }
-      } else {
-        anchor.href = `./project-detail.html?id=${index}`;
-      }
+      const slug = (project.slug || project.title || `project-${index}`)
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      anchor.href = `./project-detail.html?slug=${encodeURIComponent(slug)}`;
+      anchor.setAttribute("aria-label", `View case study: ${project.title || "Project"}`);
 
       const figure = document.createElement("figure");
       figure.className = "project-img";
@@ -725,11 +656,21 @@ function loadPortfolioSection(portfolio = {}) {
 
       const categoryText = document.createElement("p");
       categoryText.className = "project-category";
-      categoryText.textContent = project.category || "";
+      categoryText.textContent = categoryLabelMap[category] || project.category || "Engineering";
 
       anchor.appendChild(figure);
       anchor.appendChild(title);
       anchor.appendChild(categoryText);
+      if (project.description) {
+        const summary = document.createElement("p");
+        summary.className = "project-summary";
+        summary.textContent = truncateText(project.description, 155);
+        anchor.appendChild(summary);
+      }
+      const more = document.createElement("span");
+      more.className = "project-more";
+      more.textContent = "View case study";
+      anchor.appendChild(more);
 
       li.appendChild(anchor);
 
@@ -801,18 +742,11 @@ function loadBlogSection(blog = {}) {
 
     const actions = document.createElement("div");
     actions.className = "blog-card-actions";
-    const readBtn = document.createElement("button");
-    readBtn.type = "button";
-    readBtn.className = "btn blog-read-btn";
-    readBtn.dataset.blogOpen = String(index);
-    readBtn.textContent = "Read article";
-    actions.appendChild(readBtn);
-
     const slug = getBlogPostSlug(post, index);
     const detailLink = document.createElement("a");
     detailLink.href = `blog.html?slug=${encodeURIComponent(slug)}`;
     detailLink.className = "btn ghost blog-visit-btn";
-    detailLink.textContent = "Open detail page";
+    detailLink.textContent = "Read article";
     actions.appendChild(detailLink);
 
     // if (post.link) {
@@ -1169,6 +1103,13 @@ function initStaticFunctionality() {
     const trigger = [...navigationLinks].find(el => el.textContent.trim().toLowerCase() === initialPage);
     trigger?.click();
   }
+  document.querySelectorAll("[data-section-link]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const section = link.dataset.sectionLink;
+      const nav = [...navigationLinks].find((button) => button.textContent.trim().toLowerCase() === section);
+      if (nav) { event.preventDefault(); nav.click(); }
+    });
+  });
   bindBlogCards();
   initContactFormHandler();
   staticFeaturesInitialized = true;
@@ -1199,8 +1140,14 @@ function initContactFormHandler() {
     const email = form.email?.value?.trim() || "";
     const body = form.message?.value?.trim() || "";
 
-    if (!name || !email || !body) {
-      setStatus("Please complete all fields.", true);
+    const honeypot = form.querySelector('[name="company_website"]')?.value?.trim();
+    if (honeypot) {
+      setStatus("Thanks for your interest.", false);
+      form.reset();
+      return;
+    }
+    if (!name || !email || !body || body.length > 2000) {
+      setStatus("Please complete all fields (maximum 2,000 message characters).", true);
       return;
     }
 
@@ -1213,11 +1160,8 @@ function initContactFormHandler() {
 
     try {
       await submitContactMessage({ name, email, body });
-      setStatus("Message sent. Thank you!", false);
-      form.reset();
-      if (submitButton) {
-        submitButton.disabled = true;
-      }
+      setStatus("Your email app should open with a draft. Press Send there to deliver your message.", false);
+      if (submitButton) submitButton.disabled = false;
     } catch (error) {
       const friendly = error?.message || "Unable to send your message. Please try again.";
       setStatus(friendly, true);
@@ -1225,9 +1169,7 @@ function initContactFormHandler() {
       form.fullname.disabled = false;
       form.email.disabled = false;
       form.message.disabled = false;
-      if (submitButton) {
-        submitButton.disabled = false;
-      }
+      if (submitButton) submitButton.disabled = !form.checkValidity();
     }
   });
 

@@ -1,337 +1,160 @@
-import { fetchPortfolioData } from "./data.js";
-import { initAnalytics, logEvent, getAnalyticsInstance } from "./firebase.js";
+import { getBundledPortfolio } from "./public-content.js";
 
-// Default tech stack icons mapping
-const TECH_ICONS = {
-    'react': 'logo-react',
-    'vue': 'logo-vue',
-    'angular': 'logo-angular',
-    'javascript': 'logo-javascript',
-    'typescript': 'logo-tinkercad',
-    'nodejs': 'logo-nodejs',
-    'python': 'logo-python',
-    'java': 'logo-java',
-    'php': 'logo-php',
-    'html5': 'logo-html5',
-    'css3': 'logo-css3',
-    'sass': 'logo-sass',
-    'docker': 'logo-docker',
-    'aws': 'logo-aws',
-    'firebase': 'logo-firebase',
-    'mongodb': 'logo-mongodb',
-    'mysql': 'logo-mysql',
-    'postgresql': 'logo-postgresql',
-    'redis': 'logo-redis',
-    'graphql': 'logo-graphql',
-    'git': 'logo-git',
-    'github': 'logo-github',
-    'figma': 'logo-figma',
-    'android': 'logo-android',
-    'ios': 'logo-apple',
-    'flutter': 'logo-flutter',
-    'electron': 'logo-electron'
+const imageFallback = "./assets/images/logo.svg";
+const $ = (id) => document.getElementById(id);
+const safeLink = (value) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
 };
-
-function getProjectFromURL(projects) {
-    const params = new URLSearchParams(window.location.search);
-    const projectId = params.get('id');
-    const projectSlug = params.get('slug');
-    
-    if (projectId && !isNaN(projectId)) {
-        return projects[parseInt(projectId)] || projects[0];
-    }
-    
-    if (projectSlug) {
-        return projects.find(project => 
-            project.slug === projectSlug || 
-            generateSlug(project.title) === projectSlug
-        ) || projects[0];
-    }
-    
-    return projects[0];
+function create(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined && text !== null) element.textContent = String(text);
+  return element;
 }
-
-function generateSlug(text) {
-    return text.toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '');
+function setImage(image, src, alt) {
+  if (!image) return;
+  image.alt = alt || "Project artwork";
+  image.decoding = "async";
+  image.addEventListener("error", () => {
+    if (!image.src.endsWith("/assets/images/logo.svg")) image.src = imageFallback;
+  });
+  image.src = typeof src === "string" && (/^\.\/assets\/images\/[a-z0-9./_-]+$/i.test(src) || /^https:\/\//i.test(src)) ? src : imageFallback;
 }
-
-function renderTechStack(techArray) {
-    if (!Array.isArray(techArray)) return '';
-    
-    return techArray.map(tech => {
-        const techName = tech.toLowerCase();
-        const iconName = TECH_ICONS[techName] || 'code-outline';
-        
-        return `
-            <span class="tech-tag">
-                <ion-icon name="${iconName}"></ion-icon>
-                ${tech}
-            </span>
-        `;
-    }).join('');
+function resolveProject(projects) {
+  const params = new URLSearchParams(location.search);
+  const slug = params.get("slug");
+  const id = params.get("id");
+  if (slug) return projects.find((p) => p.slug === slug) ?? null;
+  if (id !== null && /^\d+$/.test(id)) return projects[Number(id)] ?? null;
+  return null;
 }
-
+function setButton(id, href, label) {
+  const anchor = $(id);
+  if (!anchor) return;
+  const safe = safeLink(href);
+  anchor.hidden = !safe;
+  if (!safe) return;
+  anchor.href = safe;
+  anchor.target = "_blank";
+  anchor.rel = "noopener noreferrer";
+  anchor.setAttribute("aria-label", label);
+}
 function renderFeatures(features) {
-    if (!Array.isArray(features)) return '<p>No features specified.</p>';
-    
-    return features.map(feature => `
-        <div class="feature-item">
-            <ion-icon name="checkmark-circle-outline" style="color: #10b981;"></ion-icon>
-            <span>${feature}</span>
-        </div>
-    `).join('');
+  const container = $("project-features");
+  if (!container) return;
+  container.replaceChildren();
+  const values = (Array.isArray(features) ? features : []).filter((s) => typeof s === "string" && s.trim());
+  for (const feature of values) {
+    const p = create("p", "feature-item", feature);
+    container.append(p);
+  }
+  if (!values.length) container.parentElement.hidden = true;
 }
-
-function renderChallenges(challenges) {
-    if (!Array.isArray(challenges) || challenges.length === 0) {
-        return '<p>No challenges documented for this project.</p>';
-    }
-    
-    return challenges.map((challenge, index) => `
-        <div class="challenge-item" data-aos="fade-up" data-aos-delay="${index * 100}">
-            <div class="challenge-icon">
-                <ion-icon name="flash-outline"></ion-icon>
-            </div>
-            <div>
-                <h4>${challenge.title || `Challenge ${index + 1}`}</h4>
-                <p>${challenge.description || ''}</p>
-                ${challenge.solution ? `<p><strong>Solution:</strong> ${challenge.solution}</p>` : ''}
-            </div>
-        </div>
-    `).join('');
+function renderTechnologies(technologies) {
+  const container = $("tech-stack");
+  if (!container) return;
+  container.replaceChildren();
+  for (const technology of (Array.isArray(technologies) ? technologies : [])) {
+    container.append(create("span", "tech-tag", technology));
+  }
 }
-
-function renderGallery(images, projectTitle) {
-    if (!Array.isArray(images) || images.length === 0) {
-        return '<p>No gallery images available.</p>';
-    }
-    
-    return images.map((img, index) => `
-        <div class="gallery-item" onclick="openLightbox('${img}')" 
-             data-aos="zoom-in" data-aos-delay="${index * 100}">
-            <img src="${img}" 
-                 alt="${projectTitle} - Image ${index + 1}" 
-                 loading="lazy">
-            <div class="gallery-overlay">
-                <ion-icon name="expand-outline"></ion-icon>
-            </div>
-        </div>
-    `).join('');
+function renderRelated(project, projects) {
+  const container = $("related-grid");
+  if (!container) return;
+  container.replaceChildren();
+  const same = projects.filter((p) => p !== project && p.category === project.category);
+  const other = projects.filter((p) => p !== project && p.category !== project.category);
+  const selected = [...same, ...other].slice(0, 3);
+  if (!selected.length) {
+    $("related-projects").hidden = true;
+    return;
+  }
+  for (const p of selected) {
+    const card = create("article", "related-card");
+    const anchor = create("a", "related-project-link");
+    anchor.href = "./project-detail.html?slug=" + encodeURIComponent(p.slug);
+    const artwork = create("img", "related-project-img");
+    setImage(artwork, p.image, p.title);
+    artwork.loading = "lazy";
+    anchor.append(artwork, create("h3", "h4", p.title));
+    card.append(anchor);
+    container.append(card);
+  }
 }
-
-function getRelatedProjects(currentProject, allProjects) {
-    if (!allProjects || allProjects.length <= 1) return [];
-    
-    const currentCategory = currentProject.category;
-    const related = [];
-    
-    // Find projects with same category
-    const sameCategory = allProjects.filter(project => 
-        project !== currentProject && 
-        project.category === currentCategory
-    );
-    
-    if (sameCategory.length > 0) {
-        related.push(...sameCategory.slice(0, 2));
-    }
-    
-    // Fill remaining slots with other projects
-    const remaining = 3 - related.length;
-    if (remaining > 0) {
-        const otherProjects = allProjects
-            .filter(project => project !== currentProject)
-            .filter(project => !related.includes(project))
-            .slice(0, remaining);
-        related.push(...otherProjects);
-    }
-    
-    return related.slice(0, 3);
+function renderGallery(project) {
+  const section = $("project-gallery");
+  const list = Array.isArray(project.gallery) ? project.gallery.filter((s) => typeof s === "string") : [];
+  if (!section || list.length === 0) {
+    if (section) section.hidden = true;
+    return;
+  }
+  const grid = create("div", "case-gallery");
+  for (const src of list) {
+    const image = create("img", "case-gallery-img");
+    image.loading = "lazy";
+    setImage(image, src, "Screenshot of " + project.title);
+    grid.append(image);
+  }
+  section.append(grid);
 }
-
-function renderRelatedProjects(relatedProjects) {
-    if (!relatedProjects || relatedProjects.length === 0) {
-        document.getElementById('related-projects').style.display = 'none';
-        return;
-    }
-    
-    const container = document.getElementById('related-grid');
-    
-    container.innerHTML = relatedProjects.map((project, index) => {
-        const slug = project.slug || generateSlug(project.title);
-        
-        return `
-            <div class="related-card" data-aos="fade-up" data-aos-delay="${index * 100}">
-                <img src="${project.image || './assets/images/project-1.jpg'}" 
-                     alt="${project.title || 'Related project'}"
-                     loading="lazy">
-                <div class="related-card-body">
-                    <span class="project-category">${project.category || 'Project'}</span>
-                    <h4>${project.title || 'Untitled Project'}</h4>
-                    <p>${project.description ? 
-                        (project.description.length > 100 ? 
-                            project.description.substring(0, 100) + '...' : 
-                            project.description) : 
-                        ''}</p>
-                    <a href="project-detail.html?slug=${slug}" class="btn ghost small">
-                        View Details
-                    </a>
-                </div>
-            </div>
-        `;
-    }).join('');
+function renderCaseStudy(project, projects) {
+  $("project-title").textContent = project.title;
+  $("project-category").textContent = project.category === "ai" ? "AI & Agent Workflows" :
+    project.category === "applications" ? "Mobile Development" :
+    project.category === "backend" ? "Backend & Data" : "Full-stack / SaaS";
+  setImage($("project-hero-image"), project.image, project.title + " project artwork");
+  const overview = $("project-description");
+  overview.replaceChildren();
+  overview.append(create("p", "case-overview", project.description || "Case study information is being updated."));
+  if (project.role) {
+    overview.append(create("h3", "h4", "Contribution"));
+    overview.append(create("p", "", project.role));
+  }
+  // No unsupported completion percentages, satisfaction metrics or invented timelines.
+  const stats = $("project-stats");
+  stats.replaceChildren();
+  stats.append(create("span", "case-status", "Selected engineering work · features and scope vary by release"));
+  const challenges = $("project-challenges");
+  if (challenges) challenges.hidden = true;
+  const timeline = $("project-timeline");
+  if (timeline?.parentElement) timeline.parentElement.hidden = true;
+  renderTechnologies(project.technologies);
+  renderFeatures(project.features);
+  renderGallery(project);
+  renderRelated(project, projects);
+  setButton("demo-link", project.link, "Visit " + project.title + " (external site; sign-in may be required)");
+  setButton("github-link", project.github, "View source repository for " + project.title);
+  document.title = project.title + " | Mohammed Rilan J";
+  const canonical = document.querySelector(link[rel=canonical]);
+  if (canonical) canonical.href = "https://my-portfolio-rilan2025.web.app/project-detail.html?slug=" + encodeURIComponent(project.slug);
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.content = project.description || "Engineering case study";
 }
-
-function setupProjectStats(project) {
-    const statsContainer = document.getElementById('project-stats');
-    
-    const stats = [
-        { label: 'Completion', value: '100%', icon: 'checkmark-done-outline' },
-        { label: 'Satisfaction', value: project.satisfaction || '98%', icon: 'happy-outline' },
-        { label: 'Technologies', value: Array.isArray(project.technologies) ? project.technologies.length : '5+', icon: 'layers-outline' },
-        { label: 'Timeline', value: project.timeline || '3 months', icon: 'calendar-outline' }
-    ];
-    
-    statsContainer.innerHTML = stats.map(stat => `
-        <div class="stat-item">
-            <ion-icon name="${stat.icon}" style="font-size: 48px; margin-bottom: 15px; opacity: 0.7;"></ion-icon>
-            <div class="stat-value">${stat.value}</div>
-            <div class="stat-label">${stat.label}</div>
-        </div>
-    `).join('');
-}
-
 async function loadProjectDetail() {
-    try {
-        // Initialize analytics
-        await initAnalytics();
-        
-        // Fetch portfolio data
-        const data = await fetchPortfolioData();
-        const projects = Array.isArray(data?.portfolio?.projects) ? data.portfolio.projects : [];
-        
-        if (projects.length === 0) {
-            throw new Error('No projects found');
-        }
-        
-        // Get current project
-        const project = getProjectFromURL(projects);
-        
-        // Update DOM elements
-        document.getElementById('project-title').textContent = project.title || 'Untitled Project';
-        document.getElementById('project-category').textContent = project.category || 'Project';
-        
-        const heroImage = document.getElementById('project-hero-image');
-        if (heroImage && project.image) {
-            heroImage.src = project.image;
-            heroImage.alt = project.title || 'Project image';
-        }
-        
-        const demoLink = document.getElementById('demo-link');
-        const githubLink = document.getElementById('github-link');
-        
-        if (demoLink && project.link) {
-            demoLink.href = project.link;
-        } else {
-            demoLink.style.display = 'none';
-        }
-        
-        if (githubLink && project.github) {
-            githubLink.href = project.github;
-        } else {
-            githubLink.style.display = 'none';
-        }
-        
-        // Update description
-        const descriptionEl = document.getElementById('project-description');
-        if (descriptionEl) {
-            descriptionEl.innerHTML = project.description ? 
-                `<p>${project.description}</p>` :
-                '<p>No description available for this project.</p>';
-        }
-        
-        // Render tech stack
-        const techStackEl = document.getElementById('tech-stack');
-        if (techStackEl) {
-            techStackEl.innerHTML = renderTechStack(project.technologies || []);
-        }
-        
-        // Render features
-        const featuresEl = document.getElementById('project-features');
-        if (featuresEl) {
-            featuresEl.innerHTML = renderFeatures(project.features || []);
-        }
-        
-        // Render challenges
-        const challengesEl = document.getElementById('project-challenges');
-        if (challengesEl) {
-            challengesEl.innerHTML = renderChallenges(project.challenges || []);
-        }
-        
-        // Render gallery
-        const galleryEl = document.getElementById('project-gallery');
-        if (galleryEl) {
-            galleryEl.innerHTML = renderGallery(project.gallery || [], project.title);
-        }
-        
-        // Setup stats
-        setupProjectStats(project);
-        
-        // Render related projects
-        const relatedProjects = getRelatedProjects(project, projects);
-        renderRelatedProjects(relatedProjects);
-        
-        // Update document title
-        document.title = `${project.title} | Portfolio Project`;
-        
-        // Track analytics
-        const analytics = getAnalyticsInstance();
-        if (analytics) {
-            logEvent(analytics, 'project_view', {
-                project_title: project.title,
-                project_category: project.category,
-                technologies_count: Array.isArray(project.technologies) ? project.technologies.length : 0
-            });
-        }
-        
-        // Initialize animations
-        initializeAnimations();
-        
-    } catch (error) {
-        console.error('Error loading project detail:', error);
-        
-        const container = document.querySelector('.project-detail-shell');
-        container.innerHTML = `
-            <div class="error-state" style="text-align: center; padding: 100px 20px;">
-                <h2>Project Not Found</h2>
-                <p>Sorry, the project you're looking for doesn't exist or has been moved.</p>
-                <a href="./index.html#portfolio" class="btn" style="margin-top: 30px;">
-                    Back to Portfolio
-                </a>
-            </div>
-        `;
+  try {
+    const data = await getBundledPortfolio();
+    const projects = Array.isArray(data.portfolio?.projects) ? data.portfolio.projects : [];
+    const project = resolveProject(projects);
+    if (!project) throw new Error("Project not found");
+    renderCaseStudy(project, projects);
+  } catch (error) {
+    const wrapper = document.querySelector(".project-detail-shell");
+    if (wrapper) {
+      wrapper.replaceChildren();
+      const notice = create("div", "case-error");
+      notice.append(create("h1", "", "Project not found"));
+      notice.append(create("p", "", "This case study is unavailable or its link has changed."));
+      const link = create("a", "btn", "Return to all projects");
+      link.href = "./index.html#portfolio";
+      notice.append(link);
+      wrapper.append(notice);
     }
+    console.warn("Project page could not render:", error);
+  }
 }
-
-function initializeAnimations() {
-    // Initialize AOS or similar animation library
-    // For now, we'll use a simple intersection observer
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animated');
-            }
-        });
-    }, { threshold: 0.1 });
-    
-    // Observe elements for animation
-    document.querySelectorAll('.stat-item, .tech-tag, .challenge-item, .gallery-item, .related-card')
-        .forEach(el => observer.observe(el));
-}
-
-// Load project when DOM is ready
-document.addEventListener('DOMContentLoaded', loadProjectDetail);
-
-// Export for module usage
-export { loadProjectDetail };
+document.addEventListener("DOMContentLoaded", loadProjectDetail);
