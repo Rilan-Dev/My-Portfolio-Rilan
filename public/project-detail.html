@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Project | Mohammed Rilan</title>
+    <title>Engineering Case Study | Mohammed Rilan J</title>
     <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon" />
-    <link rel="stylesheet" href="./assets/css/style.css" />
+    <meta name="description" content="Documented full-stack, mobile, SaaS and AI engineering case study by Mohammed Rilan J." />
+    <link rel="stylesheet" href="./assets/css/style.css?v=20261204-5" />
+    <link rel="stylesheet" href="./assets/css/style-enhancements.css?v=20261204-5" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -413,14 +415,14 @@
         </header>
 
         <section class="project-hero">
-            <img id="project-hero-image" alt="Project hero" loading="lazy" />
+            <img id="project-hero-image" alt="Project artwork" loading="eager" decoding="async" />
             <div class="project-overlay">
                 <div class="project-links">
-                    <a href="#" class="btn demo-btn" id="demo-link" target="_blank">
+                    <a href="#" class="btn demo-btn" id="demo-link" target="_blank" rel="noopener noreferrer" hidden>
                         <ion-icon name="play-circle-outline"></ion-icon>
                         Live Demo
                     </a>
-                    <a href="#" class="btn github-btn" id="github-link" target="_blank">
+                    <a href="#" class="btn github-btn" id="github-link" target="_blank" rel="noopener noreferrer" hidden>
                         <ion-icon name="logo-github"></ion-icon>
                         View Code
                     </a>
@@ -433,7 +435,7 @@
                 <h2>Project Overview</h2>
                 <div id="project-description"></div>
                 
-                <div class="project-challenges" id="project-challenges">
+                <div class="project-challenges" id="project-challenges" hidden>
                     <h3>Challenges & Solutions</h3>
                     <!-- Dynamically populated -->
                 </div>
@@ -463,18 +465,10 @@
             </div>
         </section>
 
-        <section class="project-gallery" id="project-gallery">
+        <section class="project-gallery" id="project-gallery" hidden>
             <h2>Project Gallery</h2>
             <!-- Dynamically populated -->
         </section>
-
-        <!-- Lightbox -->
-        <div class="lightbox" id="lightbox">
-            <button class="lightbox-close" onclick="closeLightbox()">
-                <ion-icon name="close-outline"></ion-icon>
-            </button>
-            <img class="lightbox-img" id="lightbox-img" alt="Lightbox image" />
-        </div>
 
         <section class="related-projects" id="related-projects">
             <h2>Related Projects</h2>
@@ -484,7 +478,7 @@
         </section>
     </main>
 
-    <script type="module" src="./assets/js/project-detail.js"></script>
+    <script type="module" src="./assets/js/project-detail.js?v=20261204-5"></script>
     <script
       type="module"
       src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
@@ -494,30 +488,6 @@
       src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
     ></script>
     
-    <script>
-        function openLightbox(imgSrc) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            lightboxImg.src = imgSrc;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-        
-        function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-        
-        // Close lightbox on ESC
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLightbox();
-        });
-        
-        // Close lightbox on background click
-        document.getElementById('lightbox').addEventListener('click', (e) => {
-            if (e.target === e.currentTarget) closeLightbox();
-        });
-    </script>
+
 </body>
 </html>

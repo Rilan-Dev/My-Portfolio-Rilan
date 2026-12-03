@@ -1,13 +1,22 @@
 {
+  "contentVersion": 20261204,
   "personalInfo": {
-    "name": "Mohammed Rilan",
-    "title": "Full-Stack & AI Developer",
+    "name": "Mohammed Rilan J",
+    "title": "Full-Stack & AI Engineer",
+    "avatar": "./assets/images/optimized/rilan-avator.webp",
     "contacts": [
       {
         "title": "Email",
-        "link": "mailto:mohamedrilan.dev@gmail.com",
-        "value": "mohamedrilan.dev@gmail.com",
+        "value": "mohammedrilan.ksa@gmail.com",
+        "link": "mailto:mohammedrilan.ksa@gmail.com",
         "icon": "mail-outline",
+        "type": "link"
+      },
+      {
+        "title": "Phone",
+        "value": "+971 58 830 1156",
+        "link": "tel:+971588301156",
+        "icon": "call-outline",
         "type": "link"
       },
       {
@@ -19,204 +28,687 @@
     ],
     "socialLinks": [
       {
+        "icon": "logo-linkedin",
+        "link": "https://www.linkedin.com/in/mohammed-rilan-j-095b5a21a",
+        "label": "LinkedIn profile"
+      },
+      {
         "icon": "logo-github",
-        "link": "https://github.com/Rilan-Dev"
-      }
-    ],
-    "avatar": "./assets/images/rilan-avator.png"
-  },
-  "portfolio": {
-    "categories": [
-      {
-        "label": "All",
-        "value": "all"
-      },
-      {
-        "label": "Web design",
-        "value": "web design"
-      },
-      {
-        "value": "applications",
-        "label": "Applications"
-      },
-      {
-        "value": "web development",
-        "label": "Web development"
-      },
-      {
-        "label": "AI / ML",
-        "value": "ai"
-      }
-    ],
-    "projects": [
-      {
-        "category": "web design",
-        "title": "Mtton – School ERP Dashboard (NextJS TypeScript)",
-        "link": "https://admin.mttonapp.com/",
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1760871699875_mtton_new_icon.png?alt=media&token=712b1355-eb65-444f-badd-42204fd578c1",
-        "description": "Mtton – School ERP Dashboard (NextJS TypeScript) — selected web or mobile engineering project."
-      },
-      {
-        "link": "https://play.google.com/store/apps/details?id=com.unicode.mttonstudent",
-        "title": "Mtton – Student App (Android & iOS) (Flutter)",
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1760871717945_mtton_new_icon.png?alt=media&token=8530ad93-664d-4b38-8a46-3fbd10aa26d6",
-        "category": "applications",
-        "description": "Mtton – Student App (Android & iOS) (Flutter) — selected web or mobile engineering project."
-      },
-      {
-        "category": "applications",
-        "title": "Gif Play – GIF Sharing Entertainment Mobile App (Flutter)",
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1765102431717_app_icon.png?alt=media&token=550a6cf4-652e-4547-9bcb-011daf9527bd",
-        "description": "Gif Play – GIF Sharing Entertainment Mobile App (Flutter) — selected web or mobile engineering project."
-      },
-      {
-        "link": "https://admin.megzy.in/",
-        "title": "Megzy Admin – Laravel PHP Web App (Maintenance)",
-        "category": "web development",
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1760871536607_Megzy-base.png?alt=media&token=af601b04-1114-439d-a49b-59f6c958fadb",
-        "description": "Megzy Admin – Laravel PHP Web App (Maintenance) — selected web or mobile engineering project."
-      },
-      {
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1760871559963_Megzy-base.png?alt=media&token=daad76f5-0b54-48ce-beb6-3f3468383a15",
-        "title": "Megzy User – Flutter Web App (Maintenance)",
-        "link": "https://megzy.in/",
-        "category": "web design",
-        "description": "Megzy User – Flutter Web App (Maintenance) — selected web or mobile engineering project."
-      },
-      {
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1765103585421_e-store-logo.png?alt=media&token=441c837d-737c-4971-80d0-8aa88703769e",
-        "category": "web development",
-        "title": "EStore – Mobile App (Flutter & Django)",
-        "description": "EStore – Mobile App (Flutter & Django) — selected web or mobile engineering project."
-      },
-      {
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1765109163553_e-store-logo.png?alt=media&token=3f07d045-8740-434f-9245-22f38b699c0c",
-        "category": "applications",
-        "title": "EStore – Web App (Flutter & Django)",
-        "description": "EStore – Web App (Flutter & Django) — selected web or mobile engineering project."
-      },
-      {
-        "category": "web development",
-        "title": "Tamil Matrimonial – Web App (Next.js & Supabase)",
-        "image": "./assets/images/matrimonial-logo.png",
-        "link": "https://weddingnew.com/",
-        "description": "Tamil Matrimonial – Web App (Next.js & Supabase) — selected web or mobile engineering project."
-      },
-      {
-        "title": "Tamil Matrimonial – Mobile App (Flutter & Supabase)",
-        "image": "./assets/images/matrimonial-logo.png",
-        "category": "applications",
-        "description": "Tamil Matrimonial – Mobile App (Flutter & Supabase) — selected web or mobile engineering project."
-      },
-      {
-        "title": "AI Rag System & Agentic AI (Next.js & Django & Python Libraries)",
-        "category": "ai",
-        "image": "./assets/images/rag-logo.jpg",
-        "description": "AI search and knowledge retrieval solution with Next.js, Django and Python."
-      },
-      {
-        "title": "Cyberbullying Prediction (Text & Images) (Next.js & Django & Python Libraries)",
-        "category": "ai",
-        "image": "./assets/images/cyberbullying-logo.jpg",
-        "description": "Text and image classification project using Python and web technologies."
+        "link": "https://github.com/Rilan-Dev",
+        "label": "GitHub projects"
       }
     ]
+  },
+  "about": {
+    "text": [
+      "I’m Mohammed Rilan J, a Dubai-based full-stack and AI engineer. I build and maintain web and mobile products, backend APIs and multi-tenant applications—from design and integration through deployment and support.",
+      "My background spans Flutter and Android, React/Next.js, Python/Django and enterprise APIs. More recent work focuses on AI applications: retrieval-augmented generation, knowledge-based assistants, model integrations and voice workflows.",
+      "I approach software as a product and an engineering system: accessible interfaces, clear API contracts, secure data boundaries, dependable deployments and honest measurement matter more than impressive-sounding metrics."
+    ],
+    "services": [
+      {
+        "title": "Full-stack product engineering",
+        "description": "React/Next.js, Django, Laravel and .NET-connected applications with accessible interfaces and clear API contracts.",
+        "icon": "./assets/images/icon-dev.svg"
+      },
+      {
+        "title": "AI, RAG & agent workflows",
+        "description": "LLM service integrations, retrieval pipelines, knowledge assistants and human-approved automation.",
+        "icon": "./assets/images/icon-design.svg"
+      },
+      {
+        "title": "Flutter & Android",
+        "description": "Cross-platform apps, native integrations, mobile UX and backend-connected experiences.",
+        "icon": "./assets/images/icon-app.svg"
+      },
+      {
+        "title": "SaaS, cloud & deployment",
+        "description": "Multi-tenant products, RBAC, Docker/Linux, CI/CD, observability and release support.",
+        "icon": "./assets/images/icon-photo.svg"
+      }
+    ],
+    "testimonials": [],
+    "clients": []
   },
   "resume": {
     "experience": [
       {
-        "description": "Delivered mobile (Flutter) and web (Next.js + .NET API) solutions, managed full project lifecycle, mentored juniors, integrated AI features, and handled Docker, Jenkins, and Kubernetes deployments.",
-        "position": "Mobile & Web Application Developer – Amaze-Tech Clans Ltd",
-        "period": "April 2023 — Present"
+        "position": "Full Stack & AI Engineer — SMTS Contracting LLC",
+        "period": "June 2026 — Present · UAE (remote)",
+        "description": "Full-stack web applications, configurable business CMS, UI enhancements, Next.js/Vercel migrations, separated UAT/production environments and deployment operations."
       },
       {
-        "position": "Freelance App Developer",
-        "description": "Built Android apps (Kotlin & Java) with Firebase/MySQL backends, developed Tamil Matrimonial and Student Management System apps, and managed authentication, API integration, and full-stack setups.",
-        "period": "June 2022 — December 2023"
+        "position": "Full Stack, Mobile & AI Developer — Amaze-Tech Clans Ltd",
+        "period": "2023/2024 — June 2026 · India",
+        "description": "Client web/mobile applications and API integrations across SaaS, logistics, AI, e-commerce and enterprise systems using Flutter, React/Next.js, Django/Laravel/.NET and Docker-based operations."
+      },
+      {
+        "position": "Freelance Mobile & Web Developer",
+        "period": "June 2022 — December 2023 · Contract",
+        "description": "Android Kotlin/Java, Flutter and web applications with Firebase/MySQL, authentication, API integrations and delivery support; overlaps with salaried work."
       }
     ],
     "education": [
       {
-        "institution": "Karaikal Polytechnic College of Engineering, Karaikal",
+        "institution": "Karaikal Polytechnic College of Engineering",
         "period": "2019 — 2022",
-        "description": "Information Technology (IT) – Focused on Software Development, Data structures, Web Development, Cloud Computing and Database Management."
-      },
-      {
-        "period": "2018",
-        "institution": "Thiruvalluvar Higher Secondary School, Ambagarathur",
-        "description": "Higher Secondary Certificate (H.S.C) – Excelled in Mathematics, Physics, and Computer Science."
-      },
-      {
-        "institution": "Sriman Narayanan English School, Thamanagudy",
-        "description": "Secondary School Leaving Certificate (S.S.L.C) – Completed with strong performance in science and mathematics.",
-        "period": "2017"
-      },
-      {
-        "institution": "RAAK Engineering & Technologies",
-        "description": "Computer Science & Engineering (CSE) – Focused on software development, algorithms, data structures, web development, machine learning, and database management.",
-        "period": "2022-2023"
+        "description": "Diploma in Information Technology · Karaikal, Puducherry, India."
       }
     ],
     "skills": [
       {
-        "percentage": 85,
-        "name": "Flutter & Mobile App Development"
+        "name": "Frontend & mobile",
+        "items": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Flutter",
+          "Dart",
+          "Kotlin",
+          "Android"
+        ]
       },
       {
-        "name": "Web Development (Next.js, Laravel, Node.js)",
-        "percentage": 80
+        "name": "Backend & APIs",
+        "items": [
+          "Python",
+          "Django REST Framework",
+          "Laravel",
+          "ASP.NET Core",
+          "REST",
+          "GraphQL",
+          "WebSockets"
+        ]
       },
       {
-        "name": "Backend & Databases (Firebase, MySQL, PostgreSQL, Supabase)",
-        "percentage": 75
+        "name": "AI & data",
+        "items": [
+          "LLM integrations",
+          "RAG",
+          "AI agents",
+          "Voice AI",
+          "Qdrant",
+          "PostgreSQL",
+          "MySQL",
+          "Redis"
+        ]
       },
       {
-        "name": "AI & Automation",
-        "percentage": 65
+        "name": "Platform & security",
+        "items": [
+          "Docker",
+          "Linux",
+          "Nginx",
+          "GitHub Actions",
+          "CI/CD",
+          "Vercel",
+          "Multi-tenancy",
+          "RBAC"
+        ]
+      }
+    ]
+  },
+  "portfolio": {
+    "categories": [
+      {
+        "label": "All projects",
+        "value": "all"
+      },
+      {
+        "label": "AI & Agents",
+        "value": "ai"
+      },
+      {
+        "label": "Full-stack / SaaS",
+        "value": "web development"
+      },
+      {
+        "label": "Mobile",
+        "value": "applications"
+      },
+      {
+        "label": "Backend & Data",
+        "value": "backend"
+      }
+    ],
+    "projects": [
+      {
+        "title": "Clara AI Platform — Multi-Tenant AI Assistants",
+        "slug": "clara-ai-platform",
+        "category": "ai",
+        "description": "Contributions to a multi-tenant AI assistant platform covering knowledge bases, document retrieval, agent workflows, organization access and deployment operations.",
+        "image": "./assets/images/optimized/rag-logo.webp",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Python",
+          "PostgreSQL",
+          "Qdrant",
+          "LLM APIs"
+        ],
+        "role": "AI, full-stack and platform contributions",
+        "features": [
+          "Knowledge-base ingestion and RAG workflows",
+          "Organizational roles and assistant configuration",
+          "API integrations and deployment support"
+        ],
+        "visibility": "case-study",
+        "link": "https://clara.ai.amazetechclans.com",
+        "linkLabel": "View platform (sign-in may be required)"
+      },
+      {
+        "title": "SMTS Digital Platforms & Content Management",
+        "slug": "smts-cms",
+        "category": "web development",
+        "description": "Responsive business sites and a configurable content-management workflow for project portfolios and digital assets, with separate release environments.",
+        "image": "./assets/images/SMTS-logo.svg",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Vercel",
+          "CMS",
+          "CI/CD"
+        ],
+        "role": "Full-stack and deployment contributions",
+        "features": [
+          "Content-management and portfolio workflows",
+          "Responsive layouts and reusable UI",
+          "UAT and production release processes"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "AI Comms Agent — Human-in-the-Loop Communications",
+        "slug": "ai-comms-agent",
+        "category": "ai",
+        "description": "AI-assisted communication workflows spanning account-connected email, messaging and voice. Work includes safe drafting, approvals and integration reliability.",
+        "image": "./assets/images/logo.svg",
+        "technologies": [
+          "TypeScript",
+          "AI Agents",
+          "Gmail APIs",
+          "WhatsApp",
+          "Voice AI",
+          "PostgreSQL"
+        ],
+        "role": "Product engineering and integrations",
+        "features": [
+          "Email summaries and draft workflows",
+          "Approval-aware interactions",
+          "Voice integration and diagnostics"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "Nexa Android Assistant — Device Interaction Research",
+        "slug": "nexa-personal-assistant",
+        "category": "applications",
+        "description": "Experimental Android-first assistant combining conversational AI, native device controls and explicit user approval for actions. Ongoing development, not presented as a finished consumer product.",
+        "image": "./assets/images/logo.svg",
+        "technologies": [
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "Kotlin",
+          "Android APIs"
+        ],
+        "role": "Mobile application and agent-tool development",
+        "features": [
+          "Android interface and accessibility actions",
+          "Voice and wake-word experimentation",
+          "User approvals and safe device operations"
+        ],
+        "visibility": "case-study",
+        "github": "https://github.com/Rilan-Dev/personal-ai-assistant"
+      },
+      {
+        "title": "NexaHub — Omnichannel AI Workflows",
+        "slug": "nexahub",
+        "category": "ai",
+        "description": "Messaging-platform architecture for AI-assisted workflows across email and chat channels, including provider configuration and backend integrations.",
+        "image": "./assets/images/logo.svg",
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Express",
+          "Socket.IO",
+          "Prisma",
+          "PostgreSQL"
+        ],
+        "role": "Full-stack and AI workflow contributions",
+        "features": [
+          "Omnichannel integration design",
+          "Configurable agent workflows",
+          "Realtime app and backend orchestration"
+        ],
+        "visibility": "case-study",
+        "link": "https://nexahub.ostechnologies.in",
+        "linkLabel": "View platform (sign-in may be required)"
+      },
+      {
+        "title": "Enterprise Data Governance & Quality Suite",
+        "slug": "enterprise-data-governance",
+        "category": "backend",
+        "description": "Enterprise discovery, catalog, profiling and governance workflows involving heterogeneous data sources, metadata, tenancy and operational dashboards.",
+        "image": "./assets/images/logo.svg",
+        "technologies": [
+          "Django",
+          "Python",
+          "PostgreSQL",
+          "SQL Server",
+          "REST APIs",
+          "Multi-Tenant SaaS"
+        ],
+        "role": "Backend API, data workflows and product contributions",
+        "features": [
+          "Data discovery and metadata management",
+          "Tenant-aware enterprise operations",
+          "API and data-quality integrations"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "EquiTenant — Multi-Tenant SaaS Platform",
+        "slug": "equitenant",
+        "category": "web development",
+        "description": "A configurable multi-industry SaaS architecture for tenant onboarding, catalog and RFQ workflows, role-based access and service integration.",
+        "image": "./assets/images/logo.svg",
+        "technologies": [
+          "Django REST",
+          "PostgreSQL",
+          "React",
+          "TypeScript",
+          "Redis"
+        ],
+        "role": "Backend and web platform contributions",
+        "features": [
+          "Tenant and organization separation",
+          "Catalog and workflow configuration",
+          "Role-based business interfaces"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "Star City Interiors — Company Website",
+        "slug": "star-city-interiors",
+        "category": "web development",
+        "description": "Company website and content presentation improvements with responsive user interfaces, SEO foundations and contact/lead capture flows.",
+        "image": "./assets/images/optimized/star-city-interiors-logo.webp",
+        "technologies": [
+          "Next.js",
+          "React",
+          "SEO",
+          "Responsive UI",
+          "Deployment"
+        ],
+        "role": "Frontend and deployment contributions",
+        "features": [
+          "Responsive business pages",
+          "Structured project content",
+          "Hosting and deployment support"
+        ],
+        "visibility": "case-study",
+        "link": "https://www.starcityinteriors.com",
+        "linkLabel": "Visit company website"
+      },
+      {
+        "title": "TWSL — Logistics & Delivery Operations",
+        "slug": "twsl-logistics",
+        "category": "applications",
+        "description": "Customer/driver mobile workflows and administration surfaces for delivery operations, status management and backend communication.",
+        "image": "./assets/images/optimized/twsl-logo.webp",
+        "technologies": [
+          "Flutter",
+          "Next.js",
+          "TypeScript",
+          "ASP.NET Core",
+          "REST APIs"
+        ],
+        "role": "Mobile and API integration contributions",
+        "features": [
+          "Driver/customer app experiences",
+          "Tracking and order status integration",
+          "Operational administration interfaces"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "Matrimonial Platform — Web Application",
+        "slug": "matrimonial-web",
+        "category": "web development",
+        "description": "Matrimonial platform functionality for member profiles, authentication, discovery, filters and accessible mobile-first experiences.",
+        "image": "./assets/images/optimized/matrimonial-logo.webp",
+        "technologies": [
+          "Next.js",
+          "React",
+          "Supabase",
+          "Authentication"
+        ],
+        "role": "Web application contributions",
+        "features": [
+          "Member profiles and search workflows",
+          "Authentication and account management",
+          "Responsive dashboard interfaces"
+        ],
+        "visibility": "case-study",
+        "github": "https://github.com/Rilan-Dev/Matrimonial-Web-App"
+      },
+      {
+        "title": "Cyberbullying Detection — Text & Image Analysis",
+        "slug": "cyberbullying-ai",
+        "category": "ai",
+        "description": "Django-backed machine-learning project investigating text and image moderation workflows and API-based classification.",
+        "image": "./assets/images/optimized/cyberbullying-logo.webp",
+        "technologies": [
+          "Python",
+          "Django",
+          "TensorFlow",
+          "Machine Learning",
+          "REST APIs"
+        ],
+        "role": "Backend and ML application contributions",
+        "features": [
+          "Text and image classification pipelines",
+          "API integrations",
+          "Model-serving workflows"
+        ],
+        "visibility": "case-study",
+        "github": "https://github.com/Rilan-Dev/AI-CyberBulling-Social-App-Backend-Django"
+      },
+      {
+        "title": "School Management System",
+        "slug": "school-management",
+        "category": "web development",
+        "description": "Web and application workflows for school operations, including role-based administration, student information and backend services.",
+        "image": "./assets/images/optimized/sm-system-logo.webp",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Django REST",
+          "JWT",
+          "Flutter"
+        ],
+        "role": "Full-stack and mobile application contributions",
+        "features": [
+          "Student and staff administration",
+          "School operations workflows",
+          "Role-based access"
+        ],
+        "visibility": "case-study",
+        "github": "https://github.com/Rilan-Dev/SM-System-Web"
+      },
+      {
+        "title": "Mtton — Student Learning Mobile App",
+        "slug": "mtton-student-app",
+        "category": "applications",
+        "description": "Cross-platform educational mobile application with student-facing content and backend integration.",
+        "image": "./assets/images/optimized/mtton-logo.webp",
+        "technologies": [
+          "Flutter",
+          "Firebase",
+          "Next.js"
+        ],
+        "role": "Mobile application enhancements and maintenance",
+        "features": [
+          "Student content workflows",
+          "Mobile app user experience",
+          "Backend integration"
+        ],
+        "visibility": "case-study",
+        "link": "https://play.google.com/store/apps/details?id=com.unicode.mttonstudent",
+        "linkLabel": "Google Play listing"
+      },
+      {
+        "title": "Mtton — School Administration Interface",
+        "slug": "mtton-erp",
+        "category": "web development",
+        "description": "School administration and education management interface built with TypeScript-based web technology.",
+        "image": "./assets/images/optimized/mtton-logo.webp",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Firebase"
+        ],
+        "role": "Web application and maintenance contributions",
+        "features": [
+          "Administration workflows",
+          "Responsive web interfaces"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "CarwaTaxi — Ride-Hailing Applications",
+        "slug": "carwataxi",
+        "category": "applications",
+        "description": "Android ride-hailing workflows for drivers and passengers, including booking, location tracking and backend API integrations.",
+        "image": "./assets/images/optimized/carwataxi-logo.webp",
+        "technologies": [
+          "Kotlin",
+          "Java",
+          "Android",
+          "REST APIs",
+          "Maps"
+        ],
+        "role": "Mobile development and integration contributions",
+        "features": [
+          "Booking and ride workflow interfaces",
+          "Location and API integrations",
+          "Driver and passenger experiences"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "Megzy — Admin Platform Maintenance",
+        "slug": "megzy-admin",
+        "category": "web development",
+        "description": "Maintenance and integration of a Laravel-based e-commerce administration application.",
+        "image": "./assets/images/optimized/megzy-logo.webp",
+        "technologies": [
+          "Laravel",
+          "PHP",
+          "MySQL",
+          "Web Administration"
+        ],
+        "role": "Maintenance and deployment contributions",
+        "features": [
+          "Administrative operations",
+          "Bug fixes and integration support"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "Megzy — Customer Web Experience",
+        "slug": "megzy-customer",
+        "category": "web development",
+        "description": "Customer-facing e-commerce web application improvements and maintenance.",
+        "image": "./assets/images/optimized/megzy-user-logo.webp",
+        "technologies": [
+          "Flutter Web",
+          "Laravel",
+          "API Integration"
+        ],
+        "role": "Frontend maintenance contributions",
+        "features": [
+          "Cross-platform web experience",
+          "API and content integration"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "EStore — Cross-Platform Commerce",
+        "slug": "estore-commerce",
+        "category": "applications",
+        "description": "E-commerce web/mobile development with Flutter and Django-based backend workflows.",
+        "image": "./assets/images/optimized/e-store-logo.webp",
+        "technologies": [
+          "Flutter",
+          "Django",
+          "REST APIs"
+        ],
+        "role": "Mobile and backend integrations",
+        "features": [
+          "Product and order workflows",
+          "API-driven interfaces"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "Tamil Matrimonial — Mobile Experience",
+        "slug": "matrimonial-mobile",
+        "category": "applications",
+        "description": "Flutter mobile experience for matrimonial profile and discovery workflows, integrated with Supabase.",
+        "image": "./assets/images/optimized/matrimonial-logo.webp",
+        "technologies": [
+          "Flutter",
+          "Supabase",
+          "Authentication"
+        ],
+        "role": "Mobile application development",
+        "features": [
+          "Member profiles",
+          "Search and account flows"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "Document Retrieval & Agentic AI Prototype",
+        "slug": "rag-agentic-ai",
+        "category": "ai",
+        "description": "Experimentation with retrieval-augmented generation and agent-oriented automation using Python and full-stack web integration.",
+        "image": "./assets/images/optimized/rag-logo.webp",
+        "technologies": [
+          "Python",
+          "Next.js",
+          "Django",
+          "RAG",
+          "LLM APIs"
+        ],
+        "role": "AI application engineering",
+        "features": [
+          "Document search",
+          "AI-assisted workflows",
+          "Integration with application APIs"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "Portfolio CMS — Firebase-Backed Editing",
+        "slug": "portfolio-cms",
+        "category": "web development",
+        "description": "Personal portfolio content-management implementation with a responsive public site, authenticated editing and data recovery.",
+        "image": "./assets/images/logo.svg",
+        "technologies": [
+          "JavaScript",
+          "Firebase",
+          "Firestore",
+          "HTML",
+          "CSS"
+        ],
+        "role": "Portfolio owner and development",
+        "features": [
+          "Public content and case-study pages",
+          "Admin dashboard",
+          "Static release and backup workflows"
+        ],
+        "visibility": "case-study",
+        "link": "https://my-portfolio-rilan2025.web.app/",
+        "linkLabel": "View live portfolio",
+        "github": "https://github.com/Rilan-Dev/My-Portfolio-Rilan"
+      },
+      {
+        "title": "ShopCMS — E-Commerce SaaS",
+        "slug": "shopcms",
+        "category": "web development",
+        "description": "Multi-tenant storefront and administration workflow with configurable catalogs and subscription-aware organization access.",
+        "image": "./assets/images/logo.svg",
+        "technologies": [
+          "React",
+          "Supabase",
+          "Multi-Tenant SaaS",
+          "REST APIs"
+        ],
+        "role": "Enterprise SaaS application contributions",
+        "features": [
+          "Tenant onboarding",
+          "Storefront configuration",
+          "Catalog workflows"
+        ],
+        "visibility": "case-study",
+        "link": "https://bz.amazetechclans.com",
+        "linkLabel": "View platform (sign-in may be required)"
+      },
+      {
+        "title": "Nadir — Property & Investment UI",
+        "slug": "nadir-investment",
+        "category": "applications",
+        "description": "Flutter interfaces for property investment workflows including account views, portfolio summaries and GraphQL integrations.",
+        "image": "./assets/images/optimized/nadir-logo.webp",
+        "technologies": [
+          "Flutter",
+          "GraphQL",
+          "Mobile UI"
+        ],
+        "role": "Mobile and API integration contributions",
+        "features": [
+          "Investment account interfaces",
+          "Portfolio summaries",
+          "GraphQL data integrations"
+        ],
+        "visibility": "case-study"
+      },
+      {
+        "title": "UI-Driven Platform & CMS Tooling",
+        "slug": "dynamic-ui-and-cms",
+        "category": "web development",
+        "description": "Work on server-driven interfaces and reusable CMS/editor patterns, including preview, publishing and content workflows.",
+        "image": "./assets/images/logo.svg",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "AI Tooling",
+          "CMS"
+        ],
+        "role": "Product UI and tooling contributions",
+        "features": [
+          "Preview/publish workflows",
+          "Reusable editor architecture",
+          "Content and versioning patterns"
+        ],
+        "visibility": "case-study",
+        "github": "https://github.com/Rilan-Dev/Dynamic-CMS-Editor-AI-Agents-Skill"
       }
     ]
   },
   "blog": {
     "posts": [
       {
-        "content": "Here you go, a blog-style writeup you can copy-paste and tweak as you like.\n\n---\n\n## How I Broke Internet for All My Docker Containers (With Fail2ban) — And Fixed It\n\nRecently I managed to cut off internet access for all my Docker containers while trying to harden a server with Fail2ban. What started as “let’s protect MSSQL from brute-force attacks” turned into “why does `apt update` hang forever inside my containers?”\n\nThis post is a walkthrough of:\n\n* What happened\n* How I debugged it step by step\n* The actual root cause\n* The fix\n* Concrete best practices to avoid doing this again\n\nIf you run Docker + iptables + Fail2ban on a Linux server, you’ll eventually hit something like this. Better to read about it than discover it at 2 AM on a production box.\n\n---\n\n## Background: The Setup\n\nEnvironment:\n\n* OS: Ubuntu (with `systemd-resolved`)\n* Containers: multiple apps + **SQL Server** (`mcr.microsoft.com/mssql/server:2022-latest`)\n* Security:\n\n  * `fail2ban` installed and configured\n  * iptables hardened a bit\n  * Docker daemon configured with a custom `daemon.json`\n\nAt some point in the past, Docker was configured like this:\n\n```json\n{\n  \"iptables\": false,\n  \"dns\": [\"8.8.8.8\", \"1.1.1.1\"]\n}\n```\n\nThat `\"iptables\": false` would later turn out to be crucial.\n\nThen I started adding Fail2ban jails, including one targeting MSSQL logs from inside a container, and I played with iptables rules and restarts.\n\nEverything seemed fine… until I jumped into a container to install some tools.\n\n---\n\n## The Symptom: Containers “Online But Offline”\n\nInside the SQL Server container, I ran:\n\n```bash\napt update\n```\n\nInstead of the usual `Hit:` and `Get:` lines, I got this:\n\n```text\n0% [Connecting to archive.ubuntu.com] [Connecting to security.ubuntu.com] [Connecting to packages.microsoft.com]\n```\n\nAnd it stayed there.\n\nEarlier in the journey, I had actually seen errors like:\n\n```text\nTemporary failure resolving 'archive.ubuntu.com'\nTemporary failure resolving 'security.ubuntu.com'\nTemporary failure resolving 'packages.microsoft.com'\n```\n\nSo at first it *was* DNS. But later, after some changes, DNS started resolving and the error changed: `apt` got stuck at “Connecting…”.\n\nThat gave me two distinct phases:\n\n1. **DNS broken** → `Temporary failure resolving ...`\n2. **Network path broken** → `Connecting to ...` but no progress\n\nInside the container, common tools weren’t even installed:\n\n```bash\nping -c3 8.8.8.8     # ping: command not found\ncurl -I http://archive.ubuntu.com  # curl: command not found\n```\n\nSo I couldn’t even use `ping` or `curl` from the container without fixing `apt` first. Catch-22.\n\n---\n\n## Step 1: Is It the Container or the Host?\n\nFirst important question: is this a **container-only problem**, or is the **host itself** offline?\n\nOn the host I checked:\n\n```bash\nping -c3 8.8.8.8\nping -c3 archive.ubuntu.com\ncurl -I http://archive.ubuntu.com || wget -S -O- http://archive.ubuntu.com 2>&1 | head -n 5\n```\n\nThis worked fine.\n\nSo:\n\n* Host had internet ✅\n* Host DNS was OK ✅\n* Only containers were broken ❌\n\nThat meant I was dealing with **Docker networking / firewall / NAT**.\n\n---\n\n## Step 2: Check DNS Inside the Container\n\nInside the container:\n\n```bash\ncat /etc/resolv.conf\n```\n\nI saw:\n\n```text\n# Generated by Docker Engine.\n\nnameserver 127.0.0.11\nsearch .\noptions edns0 trust-ad ndots:0\n\n# Based on host file: '/etc/resolv.conf' (internal resolver)\n# ExtServers: [8.8.8.8 1.1.1.1]\n```\n\nSo Docker’s built-in DNS (127.0.0.11) was configured and forwarding to `8.8.8.8` and `1.1.1.1`. That’s a normal, healthy Docker DNS config.\n\nGiven that `apt update` had advanced from “temporary failure resolving” to “connecting…”, DNS was no longer the real problem. The resolver was doing its job.\n\nSo the issue had moved from **“I can’t resolve names”** to **“I can’t establish outbound connections”**.\n\n---\n\n## Step 3: Check Routing and IP Forwarding\n\nOn the host:\n\n```bash\nip route\n```\n\nOutput (simplified):\n\n```text\ndefault via 103.180.237.1 dev ens160 proto static\n103.180.237.0/24 dev ens160 proto kernel scope link src 103.180.237.5\n172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown\n172.19.0.0/16 dev br-7004ca648f50 proto kernel scope link src 172.19.0.1\n...\n```\n\nDefault route looked fine.\n\nForwarding:\n\n```bash\nsysctl net.ipv4.ip_forward\n# net.ipv4.ip_forward = 1\n```\n\nSo Linux was configured to forward packets.\n\nAt this point, routing and forwarding looked OK.\n\n---\n\n## Step 4: Check iptables and NAT\n\nGiven Fail2ban and some firewall tweaks, iptables was a prime suspect.\n\nI checked the `nat` table:\n\n```bash\nsudo iptables -t nat -L -n -v\n```\n\nThe output was essentially empty:\n\n```text\nChain PREROUTING (policy ACCEPT 0 packets, 0 bytes)\nChain INPUT (policy ACCEPT 0 packets, 0 bytes)\nChain OUTPUT (policy ACCEPT 0 packets, 0 bytes)\nChain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)\n```\n\n**No MASQUERADE rules. No DOCKER chain. No NAT.**\n\nFor containers to reach the internet, Docker normally adds rules like:\n\n* A `DOCKER` chain in `nat`\n* A `MASQUERADE` rule in `POSTROUTING` for the bridge networks (e.g. `172.17.0.0/16`)\n\nThose were completely gone.\n\nWhy didn’t Docker recreate them when I restarted it?\n\n---\n\n## Step 5: The Missing Piece – Docker’s `iptables` Setting\n\nThe answer was in:\n\n```bash\ncat /etc/docker/daemon.json\n```\n\nIt contained:\n\n```json\n{\n  \"iptables\": false,\n  \"dns\": [\"8.8.8.8\", \"1.1.1.1\"]\n}\n```\n\nThis was the smoking gun.\n\n* `\"iptables\": false` tells Docker:\n  **“Do not touch iptables. Do not create NAT. Do not create DOCKER chains.”**\n* Earlier in the incident, I had **flushed iptables and nat tables** to clean up after Fail2ban experiments.\n* With `\"iptables\": false`, Docker did not recreate any of its usual rules.\n\nResult:\n\n* Containers had routes.\n* DNS worked.\n* But their packets were leaving with private IPs (172.x / 192.168.x) with **no NAT** and never coming back.\n\nThat’s exactly why `apt` was stuck on “Connecting…”: TCP SYN packets went out and died in the void.\n\n---\n\n## The Fix\n\n### 1. Let Docker Manage iptables Again\n\nI edited `/etc/docker/daemon.json` and removed the `iptables` flag:\n\nBefore:\n\n```json\n{\n  \"iptables\": false,\n  \"dns\": [\"8.8.8.8\", \"1.1.1.1\"]\n}\n```\n\nAfter:\n\n```json\n{\n  \"dns\": [\"8.8.8.8\", \"1.1.1.1\"]\n}\n```\n\n(Alternatively, you can set `\"iptables\": true` explicitly.)\n\nThen restarted Docker:\n\n```bash\nsudo systemctl restart docker\n```\n\n### 2. Restart the Containers\n\nFor safety I restarted the relevant stack:\n\n```bash\ncd ~/docker/sql-Server\ndocker compose down\ndocker compose up -d\n```\n\n### 3. Confirm NAT Rules Came Back\n\nAgain checked:\n\n```bash\nsudo iptables -t nat -L -n -v\n```\n\nThis time I saw the expected Docker rules:\n\n* `DOCKER` chain\n* `MASQUERADE` rules in `POSTROUTING` for Docker’s bridge networks\n\n### 4. Test Inside the Container\n\nBack inside the SQL container:\n\n```bash\napt update\n```\n\nNow it behaved normally:\n\n```text\nHit:1 http://archive.ubuntu.com/ubuntu jammy InRelease\nGet:2 http://security.ubuntu.com/ubuntu jammy-security InRelease [x kB]\n...\nFetched X kB in Ys (Z kB/s)\nReading package lists... Done\n```\n\nThen I installed some tools:\n\n```bash\napt install -y iputils-ping curl\n\nping -c3 8.8.8.8\nping -c3 archive.ubuntu.com\ncurl -I http://archive.ubuntu.com\n```\n\nEverything worked. Containers had internet again.\n\n---\n\n## Where Fail2ban Fits into This\n\nTo be fair, Fail2ban itself wasn’t the **direct** root cause, but it did participate in the chaos:\n\n* I added custom jails for Docker/MSSQL.\n* I restarted Fail2ban multiple times.\n* I played with iptables rules and flushes to “clean up” bans and chains.\n\nThat was all fine until it combined with `\"iptables\": false` and a full iptables flush. Once NAT rules were gone, Docker had no way to rebuild them.\n\nThe lesson: firewall + Fail2ban is not a toy on a server that also runs Docker, unless you’re methodical.\n\n---\n\n## Lessons Learned\n\n### 1. Docker Needs NAT (Unless You Really Know What You’re Doing)\n\nIf you tell Docker:\n\n```json\n\"iptables\": false\n```\n\nthen **you** are responsible for:\n\n* Creating MASQUERADE rules\n* Handling `DOCKER` equivalent functionality\n* Maintaining this across restarts\n\nIf you don’t explicitly want that complexity, just let Docker manage iptables:\n\n* Omit the `iptables` flag, or\n* Set `\"iptables\": true`\n\n### 2. Don’t Flush iptables Blindly on a Docker Host\n\nIf you do have to flush:\n\n1. **Backup first:**\n\n   ```bash\n   sudo sh -c 'iptables-save > /root/iptables.backup.$(date +%F-%T)'\n   sudo sh -c 'iptables-save -t nat > /root/iptables.nat.backup.$(date +%F-%T)'\n   ```\n\n2. **Flush and reset default policies carefully:**\n\n   ```bash\n   sudo iptables -F\n   sudo iptables -t nat -F\n   sudo iptables -X\n   sudo iptables -t nat -X\n\n   sudo iptables -P INPUT ACCEPT\n   sudo iptables -P FORWARD ACCEPT\n   sudo iptables -P OUTPUT ACCEPT\n   ```\n\n3. **Restart Docker to rebuild its chains:**\n\n   ```bash\n   sudo systemctl restart docker\n   ```\n\n4. Then restart your stacks (`docker compose down && docker compose up -d`).\n\n### 3. Fail2ban Jails for Dockerized Services Should Target INPUT\n\nFor Dockerized services like MSSQL:\n\n* The MSSQL container exposes a port on the host, e.g. `1450:1433`.\n* Fail2ban should monitor logs and ban IPs **on the host’s INPUT chain** for that port.\n* It should not touch FORWARD or DOCKER chains used for container egress.\n\nConceptually:\n\n```ini\n[mssqld-docker]\nenabled   = true\nport      = 1450\nfilter    = docker-mssql\nlogpath   = /var/lib/docker/containers/<container-id>/<container-id>-json.log\nbackend   = polling\nmaxretry  = 5\nfindtime  = 600\nbantime   = 3600\nbanaction = iptables-multiport\nchain     = INPUT\n```\n\nThis way:\n\n* Brute-force attempts on MSSQL are blocked.\n* Container outbound traffic (HTTP, HTTPS, DNS) remains unaffected.\n\n---\n\n## Practical Checklist for Next Time\n\nIf a Docker container suddenly can’t reach the internet, I now follow this mental checklist:\n\n1. **Host connectivity**\n\n   ```bash\n   ping -c3 8.8.8.8\n   ping -c3 archive.ubuntu.com\n   curl -I http://archive.ubuntu.com\n   ```\n\n2. **Container DNS**\n\n   ```bash\n   docker exec -it <container> cat /etc/resolv.conf\n   docker exec -it <container> apt update\n   ```\n\n3. **NAT & Docker iptables**\n\n   ```bash\n   sudo iptables -t nat -L -n -v\n   cat /etc/docker/daemon.json\n   ```\n\n   * NAT rules missing + `\"iptables\": false` = instant suspect.\n\n4. **Forwarding & ufw**\n\n   ```bash\n   sysctl net.ipv4.ip_forward\n   sudo ufw status verbose\n   ```\n\n5. **Fail2ban chains**\n\n   Inspect only if the above are good and you suspect bans on FORWARD or DOCKER paths.\n\n---\n\n## Closing Thoughts\n\nThe funny part is: nothing I did was *individually* crazy:\n\n* Installing Fail2ban ✅\n* Hardening iptables ✅\n* Setting Docker DNS ✅\n* Flushing iptables to clean up ❓\n\nBut all of that, combined with an old `\"iptables\": false` setting, created the perfect storm where:\n\n* The host was fine.\n* Docker containers were “half-alive”: DNS working, but no NAT.\n* Debug output (`apt` stuck at “Connecting…”) didn’t immediately scream “your NAT table is empty”.\n\nNow I treat Docker + iptables + Fail2ban as one integrated system:\n\n* Docker manages NAT.\n* Fail2ban bans on INPUT for published ports.\n* iptables is modified deliberately and backed up before major changes.\n\nAnd when `apt update` inside a container hangs at 0% again, I know exactly where to look first.",
-        "excerpt": "Here you go, a blog-style writeup you can copy-paste and tweak as you like.",
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/blog%2Fposts%2F1765050469642_Screenshot-2025-12-06-154607.png?alt=media&token=ff0d8124-4d60-4e84-b2e7-a8c1a6ec12c1",
-        "date": "06 Dec 2025",
-        "title": "How I Broke Internet for All My Docker Containers (With Fail2ban) — And Fixed It",
-        "category": "Problem Solving",
-        "link": ""
+        "title": "The value of reliable retrieval in AI applications",
+        "slug": "reliable-retrieval-ai-applications",
+        "category": "AI Engineering",
+        "date": "2026-12-04",
+        "image": "./assets/images/optimized/rag-logo.webp",
+        "excerpt": "A practical approach to building RAG features that can be evaluated and trusted.",
+        "content": "# Designing AI retrieval for real applications\n\nIn applied AI engineering, a convincing answer is not enough. A retrieval system must return useful source material, make uncertainty visible and be testable against real questions.\n\n## Start with the source\n\nDefine ingestion boundaries, document ownership and access rules before tuning prompts. Use the same permission checks for retrieved knowledge that your application uses for other data.\n\n## Measure retrieval, not just presentation\n\nCreate a small set of realistic questions. Check source relevance, citation support, answer correctness and latency independently. A stylistically polished answer is not evidence that retrieval worked.\n\n## Make operations visible\n\nRecord the difference between provider time, retrieval time and application processing time. Protect credentials, bound document sizes and preserve error detail in secure logs.\n\nThis is the engineering approach I use when thinking about RAG-enabled product workflows."
+      },
+      {
+        "title": "A release checklist for small full-stack teams",
+        "slug": "release-checklist-full-stack-teams",
+        "category": "Engineering",
+        "date": "2026-12-04",
+        "image": "./assets/images/optimized/urban-logo.webp",
+        "excerpt": "Production is a workflow, not just a green deployment badge.",
+        "content": "# Shipping responsibly as a small team\n\nA successful build proves that code compiled. It does not prove that a user can complete the core journey.\n\n## Separate test and production configuration\n\nKeep environment variables, service access and database migrations explicit. Verify that preview, staging and production use the correct resources.\n\n## Test what matters to people\n\nCheck keyboard and mobile navigation, images, contact flows, authentication boundaries and realistic slow-network behavior. Use real error states, not only happy-path screenshots.\n\n## Keep a rollback path\n\nRecord the commit, validate the release, retain working artifacts and know how to revert. Public content and configuration deserve the same discipline as application code."
+      },
+      {
+        "title": "Responsive UX is more than flexible grids",
+        "slug": "responsive-ux-flexible-grids",
+        "category": "UI / UX",
+        "date": "2026-12-04",
+        "image": "./assets/images/optimized/megzy-logo.webp",
+        "excerpt": "Accessibility, resilience and content hierarchy are core parts of adaptive design.",
+        "content": "# Building interfaces that adapt to real people\n\nResponsive layouts must handle text wrapping, keyboard focus, touch targets, unknown content length and slower devices—not just common screen widths.\n\nI start with content hierarchy and semantic HTML, then check mobile navigation and interaction patterns. The interface should work without hover, avoid unexpected motion and preserve visible focus when navigating by keyboard.\n\nI treat remote images as unreliable dependencies: descriptive alternatives, controlled dimensions and local fallbacks keep a page usable during external outages.\n\nFinally, I verify actual browser behavior. A CSS breakpoint is a hypothesis until it has been tested in the interface."
       }
-    ]
-  },
-  "about": {
-    "clients": [],
-    "services": [
-      {
-        "title": "Full-stack applications",
-        "description": "Modern web interfaces, backend APIs, authentication and database-driven business tools.",
-        "icon": "./assets/images/icon-dev.svg"
-      },
-      {
-        "title": "AI engineering",
-        "description": "Retrieval-augmented generation, AI assistants and multi-provider model integrations.",
-        "icon": "./assets/images/icon-design.svg"
-      },
-      {
-        "title": "Mobile development",
-        "description": "Flutter and Android applications integrated with robust backend services.",
-        "icon": "./assets/images/icon-app.svg"
-      },
-      {
-        "title": "Cloud deployment",
-        "description": "Docker-based deployment, CI/CD and performance diagnostics.",
-        "icon": "./assets/images/icon-photo.svg"
-      }
-    ],
-    "testimonials": [],
-    "text": [
-      "Dubai-based full-stack and AI-focused developer building web and mobile applications, backend APIs and cloud services with practical engineering and clean user experience.",
-      "Recent work includes AI assistants, retrieval-augmented generation, model integrations and business software. I focus on maintainability, security, performance and collaboration."
     ]
   }
 }

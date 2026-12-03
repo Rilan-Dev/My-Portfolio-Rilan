@@ -8,8 +8,10 @@ import {
   addDoc,
   collection,
   serverTimestamp,
+  arrayUnion,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { db } from "./firebase.js";
+import { getBundledPortfolio, reconcilePortfolio, collectPortfolioLeafPaths } from "./public-content.js";
 
 const PORTFOLIO_COLLECTION = "portfolio";
 const PORTFOLIO_DOC_ID = "default";
@@ -56,15 +58,11 @@ function getPortfolioDocRef() {
 }
 
 async function loadPortfolioDataFromFirestore() {
-  const docRef = getPortfolioDocRef();
-  const snapshot = await getDoc(docRef);
-
-  if (snapshot.exists()) {
-    const data = snapshot.data();
-    return isRecord(data) ? data : {};
-  }
-
-  return {};
+  const [bundled, snapshot] = await Promise.all([
+    getBundledPortfolio(),
+    getDoc(getPortfolioDocRef()),
+  ]);
+  return reconcilePortfolio(bundled, snapshot.exists() ? snapshot.data() : {});
 }
 
 let cachedPortfolioData = null;
@@ -98,10 +96,15 @@ export function subscribeToPortfolioData(callback, options = {}) {
 
   const unsubscribe = onSnapshot(
     docRef,
-    (snapshot) => {
-      const data = snapshot.exists() ? snapshot.data() : {};
-      cachedPortfolioData = isRecord(data) ? data : {};
-      callback(deepClone(cachedPortfolioData));
+    async (snapshot) => {
+      try {
+        const bundled = await getBundledPortfolio();
+        cachedPortfolioData = reconcilePortfolio(bundled, snapshot.exists() ? snapshot.data() : {});
+        callback(deepClone(cachedPortfolioData));
+      } catch (error) {
+        if (onError) onError(error);
+        else console.error("Cannot load portfolio content:", error);
+      }
     },
     (error) => {
       if (onError) {
@@ -122,6 +125,7 @@ export async function overwritePortfolioData(newData) {
 
   const docRef = getPortfolioDocRef();
   const payload = deepClone(newData);
+  payload.publicEditedPaths = collectPortfolioLeafPaths(payload);
   await setDoc(docRef, payload);
   cachedPortfolioData = payload;
   return deepClone(cachedPortfolioData);
@@ -134,7 +138,9 @@ export async function mergePortfolioData(partialData) {
 
   const docRef = getPortfolioDocRef();
   const payload = deepClone(partialData);
-  await setDoc(docRef, payload, { merge: true });
+  const paths = collectPortfolioLeafPaths(payload);
+  const changes = paths.length ? { ...payload, publicEditedPaths: arrayUnion(...paths) } : payload;
+  await setDoc(docRef, changes, { merge: true });
   cachedPortfolioData = deepMerge(cachedPortfolioData || {}, payload);
   return deepClone(cachedPortfolioData);
 }
