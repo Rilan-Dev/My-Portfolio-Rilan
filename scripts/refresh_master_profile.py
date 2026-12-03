@@ -224,7 +224,7 @@ data={
  "resume":{
   "experience":[
    {"position":"Full Stack & AI Engineer — SMTS Contracting LLC","period":"June 2026 — Present · UAE (remote)","description":"Full-stack web applications, configurable business CMS, UI enhancements, Next.js/Vercel migrations, separated UAT/production environments and deployment operations."},
-   {"position":"Full Stack, Mobile & AI Developer — Amaze-Tech Clans Ltd","period":"2023/2024 — June 2026 · India","description":"Client web/mobile applications and API integrations across SaaS, logistics, AI, e-commerce and enterprise systems using Flutter, React/Next.js, Django/Laravel/.NET and Docker-based operations."},
+   {"position":"Full Stack, Mobile & AI Developer — Amaze-Tech Clans Ltd","period":"Through June 2026 · India","description":"Client web/mobile applications and API integrations across SaaS, logistics, AI, e-commerce and enterprise systems using Flutter, React/Next.js, Django/Laravel/.NET and Docker-based operations."},
    {"position":"Freelance Mobile & Web Developer","period":"June 2022 — December 2023 · Contract","description":"Android Kotlin/Java, Flutter and web applications with Firebase/MySQL, authentication, API integrations and delivery support; overlaps with salaried work."}
   ],
   "education":[

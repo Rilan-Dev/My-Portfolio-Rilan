@@ -680,7 +680,7 @@ function loadPortfolioSection(portfolio = {}) {
 
       const categoryText = document.createElement("p");
       categoryText.className = "project-category";
-      categoryText.textContent = project.category || "";
+      categoryText.textContent = categoryLabelMap[category] || project.category || "Engineering";
 
       anchor.appendChild(figure);
       anchor.appendChild(title);
