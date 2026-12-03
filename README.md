@@ -12,7 +12,7 @@ A responsive, data-driven portfolio showcasing web applications, backend service
 - **Projects:** Web, mobile, and AI software with summaries and published links where available. Projects without a public demo use an internal detail page rather than a dead link.
 - **Blog & contact:** Technical notes and a Firebase-backed contact form.
 
-The public site uses semantic HTML, accessible keyboard focus, responsive mobile navigation, image fallbacks, reduced-motion preferences and a static content fallback if Firestore is unavailable.
+The public site uses semantic HTML, accessible keyboard focus, responsive mobile navigation, image fallbacks, reduced-motion preferences and a static content fallback if Firestore is unavailable. Expired third-party image links are replaced with checked-in project artwork, while known legacy template copy is corrected at render time without writing to Firestore.
 
 ## Technical overview
 
