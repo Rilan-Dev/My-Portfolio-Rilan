@@ -419,3 +419,11 @@ main{max-width:1400px;width:min(100%,1400px);margin:0 auto 58px;padding-inline:c
 .blog-visit-btn{min-height:40px;align-items:center}
 .site-footer>a{display:inline-flex;align-items:center;min-height:40px}
 .nav-brand{min-width:44px;min-height:44px}
+
+/* Useful recovery instead of a blank portfolio when the published JSON is unavailable. */
+.content-load-error{padding:24px;margin:0 0 15px;background:#332324;color:#fff0e4;border:1px solid #a67a64;border-radius:18px}
+.content-load-error h2{font-size:22px;line-height:1.25;margin:0 0 10px}
+.content-load-error p{font-size:14px;line-height:1.7;color:#f3e0d4;margin:0 0 14px}
+.content-load-error a{color:#ffe3a5;text-decoration:underline;text-underline-offset:3px}
+.content-load-error button{min-height:44px;padding:10px 17px;border-radius:10px;background:#f3cb83;color:#20180e;font-size:13px;font-weight:700}
+.content-load-error button:hover{background:#ffe1aa}

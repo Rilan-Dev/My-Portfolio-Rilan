@@ -60,6 +60,27 @@ node scripts/validate-portfolio.mjs
 
 The scripts are ES modules and need an HTTP origin.
 
+## Content and asset integrity
+
+The static release must pass both the portfolio schema checks and the new
+scripts/check-content-integrity.mjs test before deployment. Run npm run build
+(or npm test) locally; GitHub Actions uses the same build gate.
+
+The integrity check covers all 24 documented project pages, three articles,
+profile contact details, resume experience, education and skill groups,
+service artwork, project/article SVG covers and internal HTML asset references.
+Null values, blank published text, missing local assets, duplicate slugs,
+and malformed external URLs fail the build.
+
+**Public demonstrations are optional, not placeholders.** Some genuine client
+systems and repositories are private or unavailable for public linking.
+Their case-study pages provide an explanatory note and direct contact action
+rather than empty links. Unpublished testimonials and client logos are not
+rendered; never invent endorsements to fill unused data collections.
+
+If fetching the approved JSON snapshot fails at runtime, visitors see a
+retry/contact notice instead of an unexplained blank page.
+
 ## Content management
 
 - **Published baseline:** public/data/exported-portfolio.json; keep data/exported-portfolio.json identical.
