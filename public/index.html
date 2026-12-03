@@ -4,7 +4,14 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mohammed Rilan - Portfolio</title>
+    <title>Mohammed Rilan | Full-Stack & AI Developer in Dubai</title>
+    <meta name="description" content="Explore Mohammed Rilan's full-stack software, AI engineering, mobile applications and backend projects. Based in Dubai, UAE." />
+    <meta name="theme-color" content="#121212" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mohammed Rilan | Full-Stack & AI Developer" />
+    <meta property="og:description" content="Full-stack applications, AI assistants, RAG workflows and mobile software." />
+    <meta property="og:image" content="https://my-portfolio-rilan2025.web.app/assets/images/rilan-avator.png" />
+    <meta name="twitter:card" content="summary" />
 
     <!--
     - favicon
@@ -19,6 +26,7 @@
     - custom css link
   -->
     <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/style-enhancements.css" />
 
     <!--
     - google font link
@@ -32,6 +40,7 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!--
     - #MAIN
   -->
@@ -49,6 +58,8 @@
               alt="Mohammed Rilan"
               width="80"
               id="avatar-img"
+              decoding="async"
+              fetchpriority="high"
             />
           </figure>
 
@@ -60,14 +71,14 @@
             <p class="title" id="sidebar-title">Full Stack Developer</p>
           </div>
 
-          <button class="info_more-btn" data-sidebar-btn>
+          <button class="info_more-btn" data-sidebar-btn type="button" aria-expanded="false" aria-controls="sidebar-details">
             <span>Show Contacts</span>
 
             <ion-icon name="chevron-down"></ion-icon>
           </button>
         </div>
 
-        <div class="sidebar-info_more">
+        <div class="sidebar-info_more" id="sidebar-details">
           <div class="separator"></div>
 
           <ul class="contacts-list" id="contacts-list">
@@ -86,15 +97,15 @@
       - #main-content
     -->
 
-      <div class="main-content">
+      <div class="main-content" id="main-content" tabindex="-1">
         <!--
         - #NAVBAR
       -->
 
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Portfolio sections">
           <ul class="navbar-list">
             <li class="navbar-item">
-              <button class="navbar-link active" data-nav-link>About</button>
+              <button class="navbar-link active" data-nav-link aria-current="page">About</button>
             </li>
 
             <li class="navbar-item">
@@ -348,19 +359,9 @@
             <h2 class="h2 article-title">Contact</h2>
           </header>
 
-          <section class="mapbox" data-mapbox>
-            <figure>
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1958.524237429349!2d79.73617354411661!3d10.959710999241395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTDCsDU3JzM1LjAiTiA3OcKwNDQnMTIuNyJF!5e0!3m2!1sen!2sin!4v1757203876392!5m2!1sen!2sin"
-                width="600"
-                height="450"
-                style="border: 0"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </figure>
-          </section>
+          <p class="location-note">Based in Dubai, United Arab Emirates · Open to engineering collaborations and remote opportunities.</p>
+
+          
 
           <section class="contact-form">
             <h3 class="h3 form-title">Contact Form</h3>
