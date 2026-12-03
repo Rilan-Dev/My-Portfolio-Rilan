@@ -1,56 +1,69 @@
-# My-Portfolio-Rilan
+# Mohammed Rilan — Full-Stack & AI Developer
 
-This portfolio now loads all content from Firebase, making every section fully editable via a form-driven admin dashboard. The public site remains a static build served from the `public` directory, but the data that powers it comes from Firestore and Storage.
+A responsive, data-driven portfolio showcasing web applications, backend services, Flutter/mobile projects and AI engineering.
 
-## What Changed
+**Portfolio:** [Firebase Hosting](https://my-portfolio-rilan2025.web.app/) · [GitHub Pages mirror](https://rilan-dev.github.io/My-Portfolio-Rilan/)  
+**GitHub:** [Rilan-Dev](https://github.com/Rilan-Dev) · **Location:** Dubai, UAE
 
-- `public/assets/js/data.js` connects to Firestore, memoises the loaded document, and exposes helpers for fetching/merging portfolio updates.
-- `public/assets/js/script.js` is now an ES module that renders the site from Firestore data, keeps it in sync in real time, and records basic analytics events.
-- `public/admin.html` + `public/assets/js/admin.js` provide an authenticated dashboard with sidebar navigation, per-section forms, admin-user management, and Storage uploads.
-- `public/assets/js/firebase-config.js` holds the Firebase project configuration (placeholders by default).
-- Image fields across the admin forms now upload directly to Firebase Storage, so you no longer copy/paste URLs manually.
+## What this portfolio includes
 
-## Prerequisites
+- **About:** Background and services in full-stack and AI development.
+- **Experience & skills:** Technologies, engineering work and project history.
+- **Projects:** Web, mobile, and AI software with summaries and published links where available. Projects without a public demo use an internal detail page rather than a dead link.
+- **Blog & contact:** Technical notes and a Firebase-backed contact form.
 
-1. A Firebase project with the following products enabled:
-   - **Authentication** (Email/Password provider)
-   - **Firestore** (in production mode or test mode if developing locally)
-   - **Storage**
-2. A hosting environment for the static site (Firebase Hosting works out of the box).
+The public site uses semantic HTML, accessible keyboard focus, responsive mobile navigation, image fallbacks, reduced-motion preferences and a static content fallback if Firestore is unavailable.
 
-## Initial Setup
+## Technical overview
 
-1. **Update Firebase config**
+**Frontend:** HTML5, CSS3 and JavaScript ES modules  
+**Backend services:** Firebase Authentication, Firestore, Storage and Analytics  
+**Hosting:** Firebase Hosting + GitHub Pages repository mirror  
+**Illustrative project stacks:** Next.js, React, Django, Python, Flutter, PostgreSQL, Docker and AI/RAG services
 
-   Edit `public/assets/js/firebase-config.js` and replace the placeholder keys with the values from **Project Settings → General → Your apps** in the Firebase console.
+Public content is read from Firestore document `portfolio/default`. The admin interface at `/admin.html` manages the content. A bundled JSON export at `public/data/exported-portfolio.json` is used only when live content is absent or unavailable.
 
-2. **Create an admin user**
+## Local development
 
-   In the Firebase console (Authentication → Users) add at least one email/password user. You can also create additional admins from the dashboard after you sign in.
+No bundler, package installation or npm build step is required.
 
-3. **Deploy or serve locally**
+```bash
+python3 -m http.server 8080 --directory public
+# http://localhost:8080
+```
 
-   ```bash
-   firebase serve --only hosting
-   # or
-   firebase deploy
-   ```
+Validate the static deployment and portfolio backup with:
 
-   The public site will be available at the configured hosting URL, and the admin dashboard at `/admin.html`.
+```bash
+node scripts/validate-portfolio.mjs
+```
 
-## Using the Admin Dashboard
+ES modules require a local HTTP server; opening the HTML file directly from disk does not work reliably.
 
-1. Navigate to `https://<your-domain>/admin.html`.
-2. Sign in with a Firebase Authentication user (email/password).
-3. Pick a section from the sidebar to load an edit form or list view.
-4. Click on any list item to edit it, or use **Add new** to create additional entries. Save to persist the changes into Firestore.
-5. Create additional admin users via the **Manage Admin Users** panel if needed.
-6. Upload images or other assets through the **Upload Media** panel. Successful uploads return a Firebase Storage URL (copied to the clipboard when available).
+## Content editing
 
-All portfolio data lives under the Firestore document `portfolio/default`. Saving from any section updates only the relevant part of the document.
+1. Update published content through the Firebase-powered admin area.
+2. Export/sync the new data into both `data/exported-portfolio.json` and `public/data/exported-portfolio.json` for resilience.
+3. Check that project links work, local assets exist and professional claims are accurate.
+4. Submit changes in a PR; the preview workflow validates the static site and attempts a Firebase preview.
 
-## Notes
+**Important:** Updating the backup JSON alone will **not overwrite** existing data in Firestore. It is intentionally a fallback, not a migration mechanism.
 
-- The public UI will automatically reflect any updates saved through the admin dashboard thanks to Firestore's real-time listener.
-- Populate Firestore with your initial content through the admin dashboard before launching the public site.
-- Remember to configure appropriate Firebase Storage security rules (e.g. restrict uploads to authenticated admins).
+## Deployments
+
+The main-branch GitHub workflow validates the repository and deploys the `public/` directory to Firebase Hosting. The previous `npm ci && npm run build` step was invalid because this is a static site without `package.json`. See [DEPLOYMENT.md](DEPLOYMENT.md) for the Firebase CLI workflow and rollback.
+
+The Hosting project in `.firebaserc` is `my-portfolio-rilan2025`; the existing frontend Firebase configuration currently points to `love-3f982`. Do not change this cross-project setup until the hosting owner and Firestore content have been verified and migrated. Hosting-only deployments do not publish Firestore or Storage security rules.
+
+## Security & privacy
+
+- Do not commit Firebase service-account files, tokens or private account data. Browser Firebase configuration is not a server credential.
+- Protect Firestore/Storage **write** permissions with an explicit admin-role policy, not just `request.auth != null`. Roll out updated rules only after the intended admin accounts have the correct role.
+- Verify the rights to use any employer/client logo and testimonial before making it public.
+- Keep production contact information current; do not publish personal birthdates or private information unnecessarily.
+
+## Contact
+
+[GitHub](https://github.com/Rilan-Dev) · [Email](mailto:mohamedrilan.dev@gmail.com)
+
+License: MIT.
