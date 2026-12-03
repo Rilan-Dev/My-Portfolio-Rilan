@@ -178,7 +178,7 @@
         "slug": "clara-ai-platform",
         "category": "ai",
         "description": "Contributions to a multi-tenant AI assistant platform covering knowledge bases, document retrieval, agent workflows, organization access and deployment operations.",
-        "image": "./assets/images/optimized/rag-logo.webp",
+        "image": "./assets/images/covers/clara-ai-platform.svg",
         "technologies": [
           "Next.js",
           "TypeScript",
@@ -195,14 +195,15 @@
         ],
         "visibility": "case-study",
         "link": "https://clara.ai.amazetechclans.com",
-        "linkLabel": "View platform (sign-in may be required)"
+        "linkLabel": "View platform (sign-in may be required)",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "SMTS Digital Platforms & Content Management",
         "slug": "smts-cms",
         "category": "web development",
         "description": "Responsive business sites and a configurable content-management workflow for project portfolios and digital assets, with separate release environments.",
-        "image": "./assets/images/SMTS-logo.svg",
+        "image": "./assets/images/covers/smts-cms.svg",
         "technologies": [
           "Next.js",
           "TypeScript",
@@ -216,14 +217,15 @@
           "Responsive layouts and reusable UI",
           "UAT and production release processes"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "AI Comms Agent — Human-in-the-Loop Communications",
         "slug": "ai-comms-agent",
         "category": "ai",
         "description": "AI-assisted communication workflows spanning account-connected email, messaging and voice. Work includes safe drafting, approvals and integration reliability.",
-        "image": "./assets/images/logo.svg",
+        "image": "./assets/images/covers/ai-comms-agent.svg",
         "technologies": [
           "TypeScript",
           "AI Agents",
@@ -238,14 +240,15 @@
           "Approval-aware interactions",
           "Voice integration and diagnostics"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Nexa Android Assistant — Device Interaction Research",
         "slug": "nexa-personal-assistant",
         "category": "applications",
         "description": "Experimental Android-first assistant combining conversational AI, native device controls and explicit user approval for actions. Ongoing development, not presented as a finished consumer product.",
-        "image": "./assets/images/logo.svg",
+        "image": "./assets/images/covers/nexa-personal-assistant.svg",
         "technologies": [
           "React Native",
           "Expo",
@@ -260,14 +263,15 @@
           "User approvals and safe device operations"
         ],
         "visibility": "case-study",
-        "github": "https://github.com/Rilan-Dev/personal-ai-assistant"
+        "github": "https://github.com/Rilan-Dev/personal-ai-assistant",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "NexaHub — Omnichannel AI Workflows",
         "slug": "nexahub",
         "category": "ai",
         "description": "Messaging-platform architecture for AI-assisted workflows across email and chat channels, including provider configuration and backend integrations.",
-        "image": "./assets/images/logo.svg",
+        "image": "./assets/images/covers/nexahub.svg",
         "technologies": [
           "React",
           "TypeScript",
@@ -284,14 +288,15 @@
         ],
         "visibility": "case-study",
         "link": "https://nexahub.ostechnologies.in",
-        "linkLabel": "View platform (sign-in may be required)"
+        "linkLabel": "View platform (sign-in may be required)",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Enterprise Data Governance & Quality Suite",
         "slug": "enterprise-data-governance",
         "category": "backend",
         "description": "Enterprise discovery, catalog, profiling and governance workflows involving heterogeneous data sources, metadata, tenancy and operational dashboards.",
-        "image": "./assets/images/logo.svg",
+        "image": "./assets/images/covers/enterprise-data-governance.svg",
         "technologies": [
           "Django",
           "Python",
@@ -306,14 +311,15 @@
           "Tenant-aware enterprise operations",
           "API and data-quality integrations"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "EquiTenant — Multi-Tenant SaaS Platform",
         "slug": "equitenant",
         "category": "web development",
         "description": "A configurable multi-industry SaaS architecture for tenant onboarding, catalog and RFQ workflows, role-based access and service integration.",
-        "image": "./assets/images/logo.svg",
+        "image": "./assets/images/covers/equitenant.svg",
         "technologies": [
           "Django REST",
           "PostgreSQL",
@@ -327,14 +333,15 @@
           "Catalog and workflow configuration",
           "Role-based business interfaces"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Star City Interiors — Company Website",
         "slug": "star-city-interiors",
         "category": "web development",
         "description": "Company website and content presentation improvements with responsive user interfaces, SEO foundations and contact/lead capture flows.",
-        "image": "./assets/images/optimized/star-city-interiors-logo.webp",
+        "image": "./assets/images/covers/star-city-interiors.svg",
         "technologies": [
           "Next.js",
           "React",
@@ -350,14 +357,15 @@
         ],
         "visibility": "case-study",
         "link": "https://www.starcityinteriors.com",
-        "linkLabel": "Visit company website"
+        "linkLabel": "Visit company website",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "TWSL — Logistics & Delivery Operations",
         "slug": "twsl-logistics",
         "category": "applications",
         "description": "Customer/driver mobile workflows and administration surfaces for delivery operations, status management and backend communication.",
-        "image": "./assets/images/optimized/twsl-logo.webp",
+        "image": "./assets/images/covers/twsl-logistics.svg",
         "technologies": [
           "Flutter",
           "Next.js",
@@ -371,14 +379,15 @@
           "Tracking and order status integration",
           "Operational administration interfaces"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Matrimonial Platform — Web Application",
         "slug": "matrimonial-web",
         "category": "web development",
         "description": "Matrimonial platform functionality for member profiles, authentication, discovery, filters and accessible mobile-first experiences.",
-        "image": "./assets/images/optimized/matrimonial-logo.webp",
+        "image": "./assets/images/covers/matrimonial-web.svg",
         "technologies": [
           "Next.js",
           "React",
@@ -392,14 +401,15 @@
           "Responsive dashboard interfaces"
         ],
         "visibility": "case-study",
-        "github": "https://github.com/Rilan-Dev/Matrimonial-Web-App"
+        "github": "https://github.com/Rilan-Dev/Matrimonial-Web-App",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Cyberbullying Detection — Text & Image Analysis",
         "slug": "cyberbullying-ai",
         "category": "ai",
         "description": "Django-backed machine-learning project investigating text and image moderation workflows and API-based classification.",
-        "image": "./assets/images/optimized/cyberbullying-logo.webp",
+        "image": "./assets/images/covers/cyberbullying-ai.svg",
         "technologies": [
           "Python",
           "Django",
@@ -414,14 +424,15 @@
           "Model-serving workflows"
         ],
         "visibility": "case-study",
-        "github": "https://github.com/Rilan-Dev/AI-CyberBulling-Social-App-Backend-Django"
+        "github": "https://github.com/Rilan-Dev/AI-CyberBulling-Social-App-Backend-Django",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "School Management System",
         "slug": "school-management",
         "category": "web development",
         "description": "Web and application workflows for school operations, including role-based administration, student information and backend services.",
-        "image": "./assets/images/optimized/sm-system-logo.webp",
+        "image": "./assets/images/covers/school-management.svg",
         "technologies": [
           "Next.js",
           "TypeScript",
@@ -436,14 +447,15 @@
           "Role-based access"
         ],
         "visibility": "case-study",
-        "github": "https://github.com/Rilan-Dev/SM-System-Web"
+        "github": "https://github.com/Rilan-Dev/SM-System-Web",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Mtton — Student Learning Mobile App",
         "slug": "mtton-student-app",
         "category": "applications",
         "description": "Cross-platform educational mobile application with student-facing content and backend integration.",
-        "image": "./assets/images/optimized/mtton-logo.webp",
+        "image": "./assets/images/covers/mtton-student-app.svg",
         "technologies": [
           "Flutter",
           "Firebase",
@@ -457,14 +469,15 @@
         ],
         "visibility": "case-study",
         "link": "https://play.google.com/store/apps/details?id=com.unicode.mttonstudent",
-        "linkLabel": "Google Play listing"
+        "linkLabel": "Google Play listing",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Mtton — School Administration Interface",
         "slug": "mtton-erp",
         "category": "web development",
         "description": "School administration and education management interface built with TypeScript-based web technology.",
-        "image": "./assets/images/optimized/mtton-logo.webp",
+        "image": "./assets/images/covers/mtton-erp.svg",
         "technologies": [
           "Next.js",
           "TypeScript",
@@ -475,14 +488,15 @@
           "Administration workflows",
           "Responsive web interfaces"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "CarwaTaxi — Ride-Hailing Applications",
         "slug": "carwataxi",
         "category": "applications",
         "description": "Android ride-hailing workflows for drivers and passengers, including booking, location tracking and backend API integrations.",
-        "image": "./assets/images/optimized/carwataxi-logo.webp",
+        "image": "./assets/images/covers/carwataxi.svg",
         "technologies": [
           "Kotlin",
           "Java",
@@ -496,14 +510,15 @@
           "Location and API integrations",
           "Driver and passenger experiences"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Megzy — Admin Platform Maintenance",
         "slug": "megzy-admin",
         "category": "web development",
         "description": "Maintenance and integration of a Laravel-based e-commerce administration application.",
-        "image": "./assets/images/optimized/megzy-logo.webp",
+        "image": "./assets/images/covers/megzy-admin.svg",
         "technologies": [
           "Laravel",
           "PHP",
@@ -515,14 +530,15 @@
           "Administrative operations",
           "Bug fixes and integration support"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Megzy — Customer Web Experience",
         "slug": "megzy-customer",
         "category": "web development",
         "description": "Customer-facing e-commerce web application improvements and maintenance.",
-        "image": "./assets/images/optimized/megzy-user-logo.webp",
+        "image": "./assets/images/covers/megzy-customer.svg",
         "technologies": [
           "Flutter Web",
           "Laravel",
@@ -533,14 +549,15 @@
           "Cross-platform web experience",
           "API and content integration"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "EStore — Cross-Platform Commerce",
         "slug": "estore-commerce",
         "category": "applications",
         "description": "E-commerce web/mobile development with Flutter and Django-based backend workflows.",
-        "image": "./assets/images/optimized/e-store-logo.webp",
+        "image": "./assets/images/covers/estore-commerce.svg",
         "technologies": [
           "Flutter",
           "Django",
@@ -551,14 +568,15 @@
           "Product and order workflows",
           "API-driven interfaces"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Tamil Matrimonial — Mobile Experience",
         "slug": "matrimonial-mobile",
         "category": "applications",
         "description": "Flutter mobile experience for matrimonial profile and discovery workflows, integrated with Supabase.",
-        "image": "./assets/images/optimized/matrimonial-logo.webp",
+        "image": "./assets/images/covers/matrimonial-mobile.svg",
         "technologies": [
           "Flutter",
           "Supabase",
@@ -569,14 +587,15 @@
           "Member profiles",
           "Search and account flows"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Document Retrieval & Agentic AI Prototype",
         "slug": "rag-agentic-ai",
         "category": "ai",
         "description": "Experimentation with retrieval-augmented generation and agent-oriented automation using Python and full-stack web integration.",
-        "image": "./assets/images/optimized/rag-logo.webp",
+        "image": "./assets/images/covers/rag-agentic-ai.svg",
         "technologies": [
           "Python",
           "Next.js",
@@ -590,14 +609,15 @@
           "AI-assisted workflows",
           "Integration with application APIs"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Portfolio CMS — Firebase-Backed Editing",
         "slug": "portfolio-cms",
         "category": "web development",
         "description": "Personal portfolio content-management implementation with a responsive public site, authenticated editing and data recovery.",
-        "image": "./assets/images/logo.svg",
+        "image": "./assets/images/covers/portfolio-cms.svg",
         "technologies": [
           "JavaScript",
           "Firebase",
@@ -614,14 +634,15 @@
         "visibility": "case-study",
         "link": "https://my-portfolio-rilan2025.web.app/",
         "linkLabel": "View live portfolio",
-        "github": "https://github.com/Rilan-Dev/My-Portfolio-Rilan"
+        "github": "https://github.com/Rilan-Dev/My-Portfolio-Rilan",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "ShopCMS — E-Commerce SaaS",
         "slug": "shopcms",
         "category": "web development",
         "description": "Multi-tenant storefront and administration workflow with configurable catalogs and subscription-aware organization access.",
-        "image": "./assets/images/logo.svg",
+        "image": "./assets/images/covers/shopcms.svg",
         "technologies": [
           "React",
           "Supabase",
@@ -636,14 +657,15 @@
         ],
         "visibility": "case-study",
         "link": "https://bz.amazetechclans.com",
-        "linkLabel": "View platform (sign-in may be required)"
+        "linkLabel": "View platform (sign-in may be required)",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "Nadir — Property & Investment UI",
         "slug": "nadir-investment",
         "category": "applications",
         "description": "Flutter interfaces for property investment workflows including account views, portfolio summaries and GraphQL integrations.",
-        "image": "./assets/images/optimized/nadir-logo.webp",
+        "image": "./assets/images/covers/nadir-investment.svg",
         "technologies": [
           "Flutter",
           "GraphQL",
@@ -655,14 +677,15 @@
           "Portfolio summaries",
           "GraphQL data integrations"
         ],
-        "visibility": "case-study"
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
         "title": "UI-Driven Platform & CMS Tooling",
         "slug": "dynamic-ui-and-cms",
         "category": "web development",
         "description": "Work on server-driven interfaces and reusable CMS/editor patterns, including preview, publishing and content workflows.",
-        "image": "./assets/images/logo.svg",
+        "image": "./assets/images/covers/dynamic-ui-and-cms.svg",
         "technologies": [
           "Next.js",
           "TypeScript",
@@ -676,7 +699,8 @@
           "Content and versioning patterns"
         ],
         "visibility": "case-study",
-        "github": "https://github.com/Rilan-Dev/Dynamic-CMS-Editor-AI-Agents-Skill"
+        "github": "https://github.com/Rilan-Dev/Dynamic-CMS-Editor-AI-Agents-Skill",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       }
     ]
   },
@@ -687,7 +711,7 @@
         "slug": "reliable-retrieval-ai-applications",
         "category": "AI Engineering",
         "date": "2026-12-04",
-        "image": "./assets/images/optimized/rag-logo.webp",
+        "image": "./assets/images/covers/editorial-reliable-retrieval-ai-applications.svg",
         "excerpt": "A practical approach to building RAG features that can be evaluated and trusted.",
         "content": "# Designing AI retrieval for real applications\n\nIn applied AI engineering, a convincing answer is not enough. A retrieval system must return useful source material, make uncertainty visible and be testable against real questions.\n\n## Start with the source\n\nDefine ingestion boundaries, document ownership and access rules before tuning prompts. Use the same permission checks for retrieved knowledge that your application uses for other data.\n\n## Measure retrieval, not just presentation\n\nCreate a small set of realistic questions. Check source relevance, citation support, answer correctness and latency independently. A stylistically polished answer is not evidence that retrieval worked.\n\n## Make operations visible\n\nRecord the difference between provider time, retrieval time and application processing time. Protect credentials, bound document sizes and preserve error detail in secure logs.\n\nThis is the engineering approach I use when thinking about RAG-enabled product workflows."
       },
@@ -696,7 +720,7 @@
         "slug": "release-checklist-full-stack-teams",
         "category": "Engineering",
         "date": "2026-12-04",
-        "image": "./assets/images/optimized/urban-logo.webp",
+        "image": "./assets/images/covers/editorial-release-checklist-full-stack-teams.svg",
         "excerpt": "Production is a workflow, not just a green deployment badge.",
         "content": "# Shipping responsibly as a small team\n\nA successful build proves that code compiled. It does not prove that a user can complete the core journey.\n\n## Separate test and production configuration\n\nKeep environment variables, service access and database migrations explicit. Verify that preview, staging and production use the correct resources.\n\n## Test what matters to people\n\nCheck keyboard and mobile navigation, images, contact flows, authentication boundaries and realistic slow-network behavior. Use real error states, not only happy-path screenshots.\n\n## Keep a rollback path\n\nRecord the commit, validate the release, retain working artifacts and know how to revert. Public content and configuration deserve the same discipline as application code."
       },
@@ -705,7 +729,7 @@
         "slug": "responsive-ux-flexible-grids",
         "category": "UI / UX",
         "date": "2026-12-04",
-        "image": "./assets/images/optimized/megzy-logo.webp",
+        "image": "./assets/images/covers/editorial-responsive-ux-flexible-grids.svg",
         "excerpt": "Accessibility, resilience and content hierarchy are core parts of adaptive design.",
         "content": "# Building interfaces that adapt to real people\n\nResponsive layouts must handle text wrapping, keyboard focus, touch targets, unknown content length and slower devices—not just common screen widths.\n\nI start with content hierarchy and semantic HTML, then check mobile navigation and interaction patterns. The interface should work without hover, avoid unexpected motion and preserve visible focus when navigating by keyboard.\n\nI treat remote images as unreliable dependencies: descriptive alternatives, controlled dimensions and local fallbacks keep a page usable during external outages.\n\nFinally, I verify actual browser behavior. A CSS breakpoint is a hypothesis until it has been tested in the interface."
       }

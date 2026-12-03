@@ -624,6 +624,11 @@ function loadPortfolioSection(portfolio = {}) {
       li.className = "project-item active";
       li.setAttribute("data-filter-item", "");
       li.dataset.category = category;
+      li.dataset.search = [
+        project.title, project.description, project.role, category,
+        ...(Array.isArray(project.technologies) ? project.technologies : []),
+        ...(Array.isArray(project.features) ? project.features : [])
+      ].filter(Boolean).join(" ").toLocaleLowerCase();
 
       const anchor = document.createElement("a");
       const slug = (project.slug || project.title || `project-${index}`)
@@ -641,14 +646,18 @@ function loadPortfolioSection(portfolio = {}) {
       iconBox.appendChild(eyeIcon);
 
       const img = document.createElement("img");
-      img.alt = project.title || "Project";
-      img.loading = "lazy";
+      img.alt = "Original illustrative artwork for " + (project.title || "Project");
+      img.loading = index < 2 ? "eager" : "lazy";
       img.decoding = "async";
       setImageFallback(img, FALLBACKS.project);
       img.src = getProjectImage(project);
 
       figure.appendChild(iconBox);
       figure.appendChild(img);
+      const indexTag = document.createElement("span");
+      indexTag.className = "project-index";
+      indexTag.textContent = String(index + 1).padStart(2, "0") + " / 24";
+      figure.appendChild(indexTag);
 
       const title = document.createElement("h3");
       title.className = "project-title";
@@ -696,7 +705,7 @@ function loadBlogSection(blog = {}) {
     const media = document.createElement("div");
     media.className = "blog-card-media";
     const img = document.createElement("img");
-    img.alt = post.title || "Blog image";
+    img.alt = "Original illustration for article: " + (post.title || "Engineering notes");
     img.loading = "lazy";
     img.decoding = "async";
     setImageFallback(img, FALLBACKS.blog);
@@ -716,7 +725,10 @@ function loadBlogSection(blog = {}) {
     const date = document.createElement("time");
     if (post.date) {
       date.setAttribute("datetime", post.date);
-      date.textContent = post.date;
+      const parsed = new Date(post.date + "T12:00:00");
+      date.textContent = Number.isNaN(parsed.getTime())
+        ? post.date
+        : parsed.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" });
     } else {
       date.textContent = "";
     }
@@ -886,6 +898,12 @@ function bindPortfolioFilters() {
   const selectList = document.querySelector(".select-list");
   const selectValue = document.querySelector("[data-selecct-value]");
   const filterList = document.querySelector(".filter-list");
+  const search = document.getElementById("project-search");
+  const count = document.getElementById("project-results");
+  const empty = document.getElementById("project-empty");
+  const reset = document.getElementById("reset-projects");
+  const more = document.getElementById("project-more");
+  let visibleLimit = 8;
 
   if (!select || !selectList || !selectValue || !filterList) {
     return;
@@ -895,19 +913,35 @@ function bindPortfolioFilters() {
     const normalizedValue = value || "all";
     currentFilterValue = normalizedValue;
 
-    const filterItems = document.querySelectorAll("[data-filter-item]");
-    filterItems.forEach((item) => {
+    const query = (search?.value || "").trim().toLocaleLowerCase();
+    const filterItems = [...document.querySelectorAll("[data-filter-item]")];
+    const matches = filterItems.filter((item) => {
       const category = item.dataset.category || "all";
-      if (normalizedValue === "all" || normalizedValue === category) {
-        item.classList.add("active");
-      } else {
-        item.classList.remove("active");
-      }
+      return (normalizedValue === "all" || normalizedValue === category)
+        && (!query || (item.dataset.search || "").includes(query));
     });
-
+    const paginate = normalizedValue === "all" && !query;
+    const visible = paginate ? Math.min(visibleLimit, matches.length) : matches.length;
+    filterItems.forEach((item) => {
+      const show = matches.indexOf(item) >= 0 && matches.indexOf(item) < visible;
+      item.classList.toggle("active", show);
+      item.hidden = !show;
+    });
+    if (count) {
+      count.textContent = paginate && visible < matches.length
+        ? "Showing " + visible + " of " + matches.length + " case studies"
+        : matches.length + (matches.length === 1 ? " case study" : " case studies")
+          + (query ? " matching your search" : " to explore");
+    }
+    if (empty) empty.hidden = matches.length > 0;
+    if (more) {
+      more.hidden = !paginate || visible >= matches.length;
+      more.textContent = "Show more projects (" + Math.min(8, matches.length - visible) + " next) ↓";
+    }
     filterList.querySelectorAll("[data-filter-btn]").forEach((button) => {
       const isActive = button.dataset.category === normalizedValue;
       button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
     });
 
     selectValue.innerText =
@@ -917,6 +951,37 @@ function bindPortfolioFilters() {
   };
 
   if (!filterHandlersInitialized) {
+    if (search) {
+      search.addEventListener("input", () => applyFilter(currentFilterValue));
+      search.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && search.value) {
+          search.value = "";
+          applyFilter(currentFilterValue);
+        }
+      });
+    }
+    if (reset) {
+      reset.addEventListener("click", () => {
+        if (search) search.value = "";
+        visibleLimit = 8;
+        applyFilter("all");
+        search?.focus();
+      });
+    }
+    if (more) {
+      more.addEventListener("click", () => {
+        visibleLimit += 8;
+        applyFilter(currentFilterValue);
+      });
+    }
+    document.addEventListener("keydown", (event) => {
+      const activeTag = document.activeElement?.tagName || "";
+      if (event.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(activeTag)
+          && document.querySelector('[data-page="portfolio"]')?.classList.contains("active")) {
+        event.preventDefault();
+        search?.focus();
+      }
+    });
     select.addEventListener("click", () => {
       select.classList.toggle("active");
     });
@@ -961,30 +1026,7 @@ function bindBlogCards() {
     return;
   }
 
-  blogList.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-blog-open]");
-    if (!button) return;
-    const index = Number(button.dataset.blogOpen);
-    if (Number.isInteger(index)) {
-      openBlogModal(index);
-    }
-  });
-
-  if (blogList) {
-    blogList.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-blog-open]");
-      if (!button) {
-        return;
-      }
-      const index = Number(button.dataset.blogOpen);
-      const posts = Array.isArray(portfolioData?.blog?.posts) ? portfolioData.blog.posts : [];
-      const post = posts[index];
-      if (post) {
-        openBlogModal(post, index);
-      }
-    });
-  }
-
+  // Article cards use direct detail links; no duplicate modal handler.
   blogList.dataset.bound = "true";
 }
 
@@ -1083,17 +1125,22 @@ function initStaticFunctionality() {
       link.addEventListener("click", function () {
         const targetPage = this.textContent.toLowerCase().trim();
 
-        pages.forEach((page) => {
-          page.classList.toggle("active", page.dataset.page === targetPage);
-        });
-
-        navigationLinks.forEach((navLink) => {
-          navLink.classList.toggle("active", navLink === this);
-          if (navLink === this) navLink.setAttribute("aria-current", "page");
-          else navLink.removeAttribute("aria-current");
-        });
-        history.replaceState(null, "", `#${targetPage}`);
-        window.scrollTo(0, 0);
+        const updateView = () => {
+          pages.forEach((page) => {
+            page.classList.toggle("active", page.dataset.page === targetPage);
+          });
+          navigationLinks.forEach((navLink) => {
+            const active = navLink === this;
+            navLink.classList.toggle("active", active);
+            if (active) navLink.setAttribute("aria-current", "page");
+            else navLink.removeAttribute("aria-current");
+          });
+        };
+        // Avoid crossfaded page snapshots ghosting over text. The active tab
+        // uses a short, accessible CSS entrance instead.
+        updateView();
+        history.replaceState(null, "", "#" + targetPage);
+        window.scrollTo({top:0,behavior:"instant"});
       });
     });
   }
