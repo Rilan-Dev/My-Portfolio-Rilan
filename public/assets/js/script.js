@@ -23,7 +23,7 @@ const FALLBACKS = {
   service: "./assets/images/icon-dev.svg",
   testimonial: "./assets/images/avatar-1.png",
   client: "./assets/images/logo-1-color.png",
-  project: "./assets/images/project-1.jpg",
+  project: "./assets/images/logo.svg",
   blog: "./assets/images/blog-1.jpg",
 };
 
@@ -75,8 +75,65 @@ function getSafeImage(url, fallback) {
 
 function setImageFallback(image, fallback) {
   image.addEventListener("error", () => {
-    if (!image.src.endsWith(fallback.replace(/^\.\//, "/"))) image.src = fallback;
-  }, { once: true });
+    const fallbackUrl = new URL(fallback, location.href).href;
+    if (image.src !== fallbackUrl) image.src = fallbackUrl;
+  });
+}
+
+// Prefer project-specific local assets over expired Firebase Storage download tokens.
+// These files are committed alongside the site, so they work without Storage access.
+function getProjectImage(project = {}) {
+  const title = String(project.title || "").toLowerCase();
+  const thumbnails = [
+    ["mtton", "mtton-logo.png"],
+    ["gif play", "gifplay-logo.png"],
+    ["megzy admin", "megzy-logo.png"],
+    ["megzy user", "megzy-user-logo.png"],
+    ["estore", "e-store-logo.png"],
+    ["e-store", "e-store-logo.png"],
+    ["tamil matrimonial", "matrimonial-logo.png"],
+    ["ai rag", "rag-logo.jpg"],
+    ["cyberbullying", "cyberbullying-logo.jpg"]
+  ];
+  const found = thumbnails.find(([prefix]) => title.includes(prefix));
+  return found ? `./assets/images/${found[1]}` : getSafeImage(project.image, FALLBACKS.project);
+}
+
+// The legacy database still contains generic template material. Repair only the
+// recognized boilerplate in the public rendering; do not overwrite Firestore.
+function polishLegacyPortfolio(data) {
+  if (!hasPublicContent(data)) return data;
+  const text = data.about?.text || [];
+  const stockBiography = Array.isArray(text) && text.some((s) =>
+    /Creative Director and UI\/UX Designer from Sydney|famous brand companies/i.test(String(s))
+  );
+  if (!stockBiography) return data;
+  return {
+    ...data,
+    personalInfo: {
+      ...data.personalInfo,
+      title: "Full-Stack & AI Developer",
+      contacts: (data.personalInfo?.contacts || []).filter((item) =>
+        !["Birthday", "Phone", "Location"].includes(item.title)
+      ).concat([{title:"Location",value:"Dubai, United Arab Emirates",icon:"location-outline",type:"text"}]),
+      socialLinks: [{icon:"logo-github",link:"https://github.com/Rilan-Dev"}]
+    },
+    about: {
+      ...data.about,
+      text: [
+        "Dubai-based full-stack and AI-focused developer building practical web and mobile applications, backend APIs, and cloud services.",
+        "My recent work includes AI assistants, retrieval-augmented generation, multi-provider integrations and business software. I focus on maintainability, security, performance and thoughtful product design."
+      ],
+      services: [
+        {title:"Full-stack applications",description:"Modern web interfaces, backend APIs and database-driven business tools.",icon:"./assets/images/icon-dev.svg"},
+        {title:"AI engineering",description:"RAG knowledge retrieval, AI assistants and flexible LLM integrations.",icon:"./assets/images/icon-design.svg"},
+        {title:"Mobile development",description:"Flutter and Android applications with backend integrations.",icon:"./assets/images/icon-app.svg"},
+        {title:"Cloud deployment",description:"Containers, hosting, deployment workflows and performance diagnostics.",icon:"./assets/images/icon-photo.svg"}
+      ],
+      testimonials: [],
+      clients: []
+    }
+  };
 }
 function hasPublicContent(data) {
   return Boolean(data && typeof data === "object" && (data.personalInfo || data.about || data.portfolio));
@@ -179,7 +236,7 @@ async function initializeApplication() {
 async function loadInitialData() {
   try {
     const data = await fetchPortfolioData();
-    portfolioData = hasPublicContent(data) ? data : await loadBundledPortfolioData();
+    portfolioData = hasPublicContent(data) ? polishLegacyPortfolio(data) : await loadBundledPortfolioData();
   } catch (error) {
     console.warn("Live content unavailable; loading bundled portfolio:", error);
     portfolioData = await loadBundledPortfolioData();
@@ -194,7 +251,7 @@ function setupRealtimeUpdates() {
 
   unsubscribePortfolioListener = subscribeToPortfolioData((data) => {
     if (!hasPublicContent(data)) return;
-    portfolioData = data;
+    portfolioData = polishLegacyPortfolio(data);
     renderPortfolio(portfolioData);
     bindDynamicInteractions();
   }, {
@@ -653,11 +710,11 @@ function loadPortfolioSection(portfolio = {}) {
       iconBox.appendChild(eyeIcon);
 
       const img = document.createElement("img");
-      img.src = getSafeImage(project.image, FALLBACKS.project);
       img.alt = project.title || "Project";
       img.loading = "lazy";
       img.decoding = "async";
       setImageFallback(img, FALLBACKS.project);
+      img.src = getProjectImage(project);
 
       figure.appendChild(iconBox);
       figure.appendChild(img);
@@ -698,11 +755,11 @@ function loadBlogSection(blog = {}) {
     const media = document.createElement("div");
     media.className = "blog-card-media";
     const img = document.createElement("img");
-    img.src = getSafeImage(post.image, FALLBACKS.blog);
     img.alt = post.title || "Blog image";
     img.loading = "lazy";
     img.decoding = "async";
     setImageFallback(img, FALLBACKS.blog);
+    img.src = getSafeImage(post.image, FALLBACKS.blog);
     media.appendChild(img);
 
     const body = document.createElement("div");
