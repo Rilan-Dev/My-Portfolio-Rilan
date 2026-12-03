@@ -199,8 +199,12 @@ async function loadInitialData() {
     renderPortfolio(portfolioData);
   } catch (error) {
     console.error("Could not load public portfolio snapshot:", error);
+    // An explicit recovery state prevents empty sections when the snapshot is offline.
     const note = document.getElementById("content-loading-status");
-    if (note) note.textContent = "Content temporarily unavailable. Please use the email link to get in touch.";
+    if (note) {
+      note.hidden = false;
+      note.querySelector("#content-retry")?.addEventListener("click", () => location.reload(), {once:true});
+    }
   }
 }
 
