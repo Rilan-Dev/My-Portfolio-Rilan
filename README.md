@@ -22,12 +22,13 @@ HTML, CSS, JavaScript ES Modules, Firebase Authentication/Firestore/Storage/Anal
 
 ## Run locally
 
-This is a static site; it does not require npm install or an application build step.
+This is a static site; no bundler or application build is required. The optional npm build script runs validation only, including for Cloudflare Workers Builds.
 
 ```bash
 python3 -m http.server 8080 --directory public
 # http://localhost:8080/
 node scripts/validate-portfolio.mjs
+# Equivalent CI validation: npm run build
 ```
 
 The scripts are ES modules and need an HTTP origin.
@@ -47,7 +48,7 @@ The scripts are ES modules and need an HTTP origin.
 
 Pull requests run a static validation and Firebase preview. After merge, GitHub Actions validates and deploys the public directory to Firebase Hosting. GitHub Pages publishes the repository's public mirror. Check the Actions tab for the latest main commit.
 
-There is no npm build command; the previous CI failure was caused by executing one in this static repository.
+Cloudflare Workers Builds previously failed because npm run build had no package.json. A dependency-free build script now validates the static files, and wrangler.jsonc declares the existing portfolio worker with public/ static assets. Local Wrangler deploy dry-run passed. Cloudflare preview and production deployment remain managed by the connected Workers Builds integration.
 
 ## Privacy, content accuracy and backend access
 

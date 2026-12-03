@@ -1,0 +1,11 @@
+{
+  "name": "mohammed-rilan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static full-stack and AI engineer portfolio; no bundler is required",
+  "scripts": {
+    "build": "node scripts/validate-portfolio.mjs",
+    "test": "node scripts/validate-portfolio.mjs"
+  }
+}
