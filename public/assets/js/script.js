@@ -64,10 +64,33 @@ function sanitizeIconName(name, fallback = "link-outline") {
 
 function getSafeImage(url, fallback) {
   const safe = sanitizeUrl(url || "");
-  if (!safe || safe === "#") {
-    return fallback;
+  if (safe !== "#") return safe;
+  // The link sanitizer rejects relative paths; local portfolio images are safe.
+  if (typeof url === "string") {
+    const path = url.trim();
+    if (/^\.\/assets\/images\/[a-z0-9_.%-]+$/i.test(path) && !path.includes("..")) return path;
   }
-  return safe;
+  return fallback;
+}
+
+function setImageFallback(image, fallback) {
+  image.addEventListener("error", () => {
+    if (!image.src.endsWith(fallback.replace(/^\.\//, "/"))) image.src = fallback;
+  }, { once: true });
+}
+function hasPublicContent(data) {
+  return Boolean(data && typeof data === "object" && (data.personalInfo || data.about || data.portfolio));
+}
+async function loadBundledPortfolioData() {
+  try {
+    const response = await fetch("./data/exported-portfolio.json", { cache: "no-cache" });
+    if (!response.ok) throw Error("Bundled content unavailable");
+    const data = await response.json();
+    return hasPublicContent(data) ? data : {};
+  } catch (error) {
+    console.warn("Bundled portfolio content unavailable:", error);
+    return {};
+  }
 }
 
 function truncateText(text, maxLength = 200) {
@@ -155,12 +178,12 @@ async function initializeApplication() {
 
 async function loadInitialData() {
   try {
-    portfolioData = await fetchPortfolioData();
+    const data = await fetchPortfolioData();
+    portfolioData = hasPublicContent(data) ? data : await loadBundledPortfolioData();
   } catch (error) {
-    console.error("Failed to fetch portfolio data from Firebase:", error);
-    portfolioData = {};
+    console.warn("Live content unavailable; loading bundled portfolio:", error);
+    portfolioData = await loadBundledPortfolioData();
   }
-
   renderPortfolio(portfolioData);
 }
 
@@ -170,6 +193,7 @@ function setupRealtimeUpdates() {
   }
 
   unsubscribePortfolioListener = subscribeToPortfolioData((data) => {
+    if (!hasPublicContent(data)) return;
     portfolioData = data;
     renderPortfolio(portfolioData);
     bindDynamicInteractions();
@@ -219,6 +243,7 @@ function loadPersonalInfo(personalInfo = {}) {
   if (avatarImg) {
     avatarImg.src = getSafeImage(personalInfo.avatar, FALLBACKS.avatar);
     avatarImg.alt = personalInfo.name || "Profile avatar";
+    setImageFallback(avatarImg, FALLBACKS.avatar);
   }
 
   const contactsList = document.getElementById("contacts-list");
@@ -595,7 +620,7 @@ function loadPortfolioSection(portfolio = {}) {
       ? portfolio.projects
       : [];
 
-    projects.forEach((project) => {
+    projects.forEach((project, index) => {
       const category =
         typeof project.category === "string"
           ? project.category.toLowerCase()
@@ -607,9 +632,16 @@ function loadPortfolioSection(portfolio = {}) {
       li.dataset.category = category;
 
       const anchor = document.createElement("a");
-      anchor.href = sanitizeUrl(project.link || "#");
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
+      const externalUrl = sanitizeUrl(project.link);
+      if (externalUrl !== "#") {
+        anchor.href = externalUrl;
+        if (/^https?:\/\//i.test(externalUrl)) {
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+        }
+      } else {
+        anchor.href = `./project-detail.html?id=${index}`;
+      }
 
       const figure = document.createElement("figure");
       figure.className = "project-img";
@@ -624,6 +656,8 @@ function loadPortfolioSection(portfolio = {}) {
       img.src = getSafeImage(project.image, FALLBACKS.project);
       img.alt = project.title || "Project";
       img.loading = "lazy";
+      img.decoding = "async";
+      setImageFallback(img, FALLBACKS.project);
 
       figure.appendChild(iconBox);
       figure.appendChild(img);
@@ -667,6 +701,8 @@ function loadBlogSection(blog = {}) {
     img.src = getSafeImage(post.image, FALLBACKS.blog);
     img.alt = post.title || "Blog image";
     img.loading = "lazy";
+    img.decoding = "async";
+    setImageFallback(img, FALLBACKS.blog);
     media.appendChild(img);
 
     const body = document.createElement("div");
@@ -1030,6 +1066,7 @@ function initStaticFunctionality() {
   if (sidebar && sidebarBtn) {
     sidebarBtn.addEventListener("click", () => {
       elementToggleFunc(sidebar);
+      sidebarBtn.setAttribute("aria-expanded", String(sidebar.classList.contains("active")));
     });
   }
 
@@ -1053,7 +1090,7 @@ function initStaticFunctionality() {
   if (navigationLinks.length && pages.length) {
     navigationLinks.forEach((link) => {
       link.addEventListener("click", function () {
-        const targetPage = this.innerHTML.toLowerCase().trim();
+        const targetPage = this.textContent.toLowerCase().trim();
 
         pages.forEach((page) => {
           page.classList.toggle("active", page.dataset.page === targetPage);
@@ -1061,17 +1098,22 @@ function initStaticFunctionality() {
 
         navigationLinks.forEach((navLink) => {
           navLink.classList.toggle("active", navLink === this);
+          if (navLink === this) navLink.setAttribute("aria-current", "page");
+          else navLink.removeAttribute("aria-current");
         });
-
+        history.replaceState(null, "", `#${targetPage}`);
         window.scrollTo(0, 0);
       });
     });
   }
 
+  const initialPage = location.hash.replace("#", "").toLowerCase();
+  if (["about", "resume", "portfolio", "blog", "contact"].includes(initialPage)) {
+    const trigger = [...navigationLinks].find(el => el.textContent.trim().toLowerCase() === initialPage);
+    trigger?.click();
+  }
   bindBlogCards();
-
   initContactFormHandler();
-
   staticFeaturesInitialized = true;
 }
 

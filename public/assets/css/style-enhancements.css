@@ -1,0 +1,30 @@
+/* Progressive enhancements: responsiveness, accessibility and performance. */
+html { scroll-behavior: smooth; }
+body { min-width: 0; overflow-x: clip; }
+main, .main-content, .sidebar, article { min-width: 0; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid #f5cd79; outline-offset: 4px; }
+.skip-link { position: fixed; z-index: 9999; left: 12px; top: -80px; padding: 12px 18px; border-radius: 12px; background: #f5cd79; color: #111; font-weight: 600; }
+.skip-link:focus { top: 12px; }
+.navbar-list { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+.navbar-link, .filter-list button, .filter-select, .info_more-btn { min-height: 44px; }
+.project-list, .service-list, .blog-posts-list, .project-item, .blog-card { min-width: 0; }
+.project-item img, .blog-card img { aspect-ratio: 16 / 10; object-fit: cover; }
+.project-title, .blog-card-title, .timeline-text, .contact-link, .about-text { overflow-wrap: anywhere; }
+.location-note { color: var(--light-gray); line-height: 1.75; border: 1px solid var(--jet); border-radius: 14px; padding: 22px; margin: 12px 0 28px; background: var(--eerie-black-2); }
+.testimonials:has(.testimonials-list:empty), .clients:has(.clients-list:empty) { display: none; }
+@media (max-width: 580px) {
+  main { width: 100%; max-width: 100%; padding-inline: 10px; }
+  .sidebar, .main-content { width: 100%; max-width: 100%; }
+  .main-content { border-radius: 15px; }
+  .navbar { max-width: 100%; }
+  .navbar-list { justify-content: flex-start; gap: 2px; }
+  .navbar-link { padding: 12px 13px; font-size: 12px; }
+  .project-list, .blog-posts-list, .service-list { grid-template-columns: minmax(0,1fr); }
+  .location-note { padding: 16px; }
+}
+@media (max-width: 360px) { .navbar-link { padding: 12px 9px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

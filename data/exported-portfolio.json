@@ -1,7 +1,7 @@
 {
   "personalInfo": {
     "name": "Mohammed Rilan",
-    "title": "Full Stack Developer",
+    "title": "Full-Stack & AI Developer",
     "contacts": [
       {
         "title": "Email",
@@ -11,37 +11,16 @@
         "type": "link"
       },
       {
-        "type": "link",
-        "title": "Phone",
-        "value": "+91 9629534701",
-        "link": "tel:+919629534701",
-        "icon": "phone-portrait-outline"
-      },
-      {
-        "value": "March 03, 2002",
-        "icon": "calendar-outline",
-        "type": "text",
-        "title": "Birthday"
-      },
-      {
-        "type": "text",
+        "title": "Location",
+        "value": "Dubai, United Arab Emirates",
         "icon": "location-outline",
-        "value": "Karaikal, Puducherry, India",
-        "title": "Location"
+        "type": "text"
       }
     ],
     "socialLinks": [
       {
-        "icon": "logo-facebook",
-        "link": "https://optimhire.com/client/dp/4534103"
-      },
-      {
-        "link": "https://x.com/Mohamme52648903",
-        "icon": "logo-twitter"
-      },
-      {
-        "icon": "logo-instagram",
-        "link": "https://www.instagram.com/itzz_me_rilu/"
+        "icon": "logo-github",
+        "link": "https://github.com/Rilan-Dev"
       }
     ],
     "avatar": "./assets/images/rilan-avator.png"
@@ -74,67 +53,72 @@
         "category": "web design",
         "title": "Mtton – School ERP Dashboard (NextJS TypeScript)",
         "link": "https://admin.mttonapp.com/",
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1760871699875_mtton_new_icon.png?alt=media&token=712b1355-eb65-444f-badd-42204fd578c1"
+        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1760871699875_mtton_new_icon.png?alt=media&token=712b1355-eb65-444f-badd-42204fd578c1",
+        "description": "Mtton – School ERP Dashboard (NextJS TypeScript) — selected web or mobile engineering project."
       },
       {
         "link": "https://play.google.com/store/apps/details?id=com.unicode.mttonstudent",
         "title": "Mtton – Student App (Android & iOS) (Flutter)",
         "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1760871717945_mtton_new_icon.png?alt=media&token=8530ad93-664d-4b38-8a46-3fbd10aa26d6",
-        "category": "applications"
+        "category": "applications",
+        "description": "Mtton – Student App (Android & iOS) (Flutter) — selected web or mobile engineering project."
       },
       {
         "category": "applications",
-        "link": "",
         "title": "Gif Play – GIF Sharing Entertainment Mobile App (Flutter)",
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1765102431717_app_icon.png?alt=media&token=550a6cf4-652e-4547-9bcb-011daf9527bd"
+        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1765102431717_app_icon.png?alt=media&token=550a6cf4-652e-4547-9bcb-011daf9527bd",
+        "description": "Gif Play – GIF Sharing Entertainment Mobile App (Flutter) — selected web or mobile engineering project."
       },
       {
         "link": "https://admin.megzy.in/",
         "title": "Megzy Admin – Laravel PHP Web App (Maintenance)",
         "category": "web development",
-        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1760871536607_Megzy-base.png?alt=media&token=af601b04-1114-439d-a49b-59f6c958fadb"
+        "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1760871536607_Megzy-base.png?alt=media&token=af601b04-1114-439d-a49b-59f6c958fadb",
+        "description": "Megzy Admin – Laravel PHP Web App (Maintenance) — selected web or mobile engineering project."
       },
       {
         "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1760871559963_Megzy-base.png?alt=media&token=daad76f5-0b54-48ce-beb6-3f3468383a15",
         "title": "Megzy User – Flutter Web App (Maintenance)",
         "link": "https://megzy.in/",
-        "category": "web design"
+        "category": "web design",
+        "description": "Megzy User – Flutter Web App (Maintenance) — selected web or mobile engineering project."
       },
       {
         "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1765103585421_e-store-logo.png?alt=media&token=441c837d-737c-4971-80d0-8aa88703769e",
         "category": "web development",
         "title": "EStore – Mobile App (Flutter & Django)",
-        "link": ""
+        "description": "EStore – Mobile App (Flutter & Django) — selected web or mobile engineering project."
       },
       {
-        "link": "",
         "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/portfolio%2Fprojects%2F1765109163553_e-store-logo.png?alt=media&token=3f07d045-8740-434f-9245-22f38b699c0c",
         "category": "applications",
-        "title": "EStore – Web App (Flutter & Django)"
+        "title": "EStore – Web App (Flutter & Django)",
+        "description": "EStore – Web App (Flutter & Django) — selected web or mobile engineering project."
       },
       {
         "category": "web development",
         "title": "Tamil Matrimonial – Web App (Next.js & Supabase)",
         "image": "./assets/images/matrimonial-logo.png",
-        "link": "https://weddingnew.com/"
+        "link": "https://weddingnew.com/",
+        "description": "Tamil Matrimonial – Web App (Next.js & Supabase) — selected web or mobile engineering project."
       },
       {
         "title": "Tamil Matrimonial – Mobile App (Flutter & Supabase)",
         "image": "./assets/images/matrimonial-logo.png",
-        "link": "#",
-        "category": "applications"
+        "category": "applications",
+        "description": "Tamil Matrimonial – Mobile App (Flutter & Supabase) — selected web or mobile engineering project."
       },
       {
         "title": "AI Rag System & Agentic AI (Next.js & Django & Python Libraries)",
         "category": "ai",
-        "link": "#",
-        "image": "./assets/images/rag-logo.jpg"
+        "image": "./assets/images/rag-logo.jpg",
+        "description": "AI search and knowledge retrieval solution with Next.js, Django and Python."
       },
       {
         "title": "Cyberbullying Prediction (Text & Images) (Next.js & Django & Python Libraries)",
         "category": "ai",
-        "link": "#",
-        "image": "./assets/images/cyberbullying-logo.jpg"
+        "image": "./assets/images/cyberbullying-logo.jpg",
+        "description": "Text and image classification project using Python and web technologies."
       }
     ]
   },
@@ -195,14 +179,6 @@
   "blog": {
     "posts": [
       {
-        "image": "./assets/images/blog-1.jpg",
-        "link": "#",
-        "date": "Feb 23, 2022",
-        "title": "Design conferences in 2022",
-        "excerpt": "Veritatis et quasi architecto beatae vitae dicta sunt, explicabo.",
-        "category": "Design"
-      },
-      {
         "content": "Here you go, a blog-style writeup you can copy-paste and tweak as you like.\n\n---\n\n## How I Broke Internet for All My Docker Containers (With Fail2ban) — And Fixed It\n\nRecently I managed to cut off internet access for all my Docker containers while trying to harden a server with Fail2ban. What started as “let’s protect MSSQL from brute-force attacks” turned into “why does `apt update` hang forever inside my containers?”\n\nThis post is a walkthrough of:\n\n* What happened\n* How I debugged it step by step\n* The actual root cause\n* The fix\n* Concrete best practices to avoid doing this again\n\nIf you run Docker + iptables + Fail2ban on a Linux server, you’ll eventually hit something like this. Better to read about it than discover it at 2 AM on a production box.\n\n---\n\n## Background: The Setup\n\nEnvironment:\n\n* OS: Ubuntu (with `systemd-resolved`)\n* Containers: multiple apps + **SQL Server** (`mcr.microsoft.com/mssql/server:2022-latest`)\n* Security:\n\n  * `fail2ban` installed and configured\n  * iptables hardened a bit\n  * Docker daemon configured with a custom `daemon.json`\n\nAt some point in the past, Docker was configured like this:\n\n```json\n{\n  \"iptables\": false,\n  \"dns\": [\"8.8.8.8\", \"1.1.1.1\"]\n}\n```\n\nThat `\"iptables\": false` would later turn out to be crucial.\n\nThen I started adding Fail2ban jails, including one targeting MSSQL logs from inside a container, and I played with iptables rules and restarts.\n\nEverything seemed fine… until I jumped into a container to install some tools.\n\n---\n\n## The Symptom: Containers “Online But Offline”\n\nInside the SQL Server container, I ran:\n\n```bash\napt update\n```\n\nInstead of the usual `Hit:` and `Get:` lines, I got this:\n\n```text\n0% [Connecting to archive.ubuntu.com] [Connecting to security.ubuntu.com] [Connecting to packages.microsoft.com]\n```\n\nAnd it stayed there.\n\nEarlier in the journey, I had actually seen errors like:\n\n```text\nTemporary failure resolving 'archive.ubuntu.com'\nTemporary failure resolving 'security.ubuntu.com'\nTemporary failure resolving 'packages.microsoft.com'\n```\n\nSo at first it *was* DNS. But later, after some changes, DNS started resolving and the error changed: `apt` got stuck at “Connecting…”.\n\nThat gave me two distinct phases:\n\n1. **DNS broken** → `Temporary failure resolving ...`\n2. **Network path broken** → `Connecting to ...` but no progress\n\nInside the container, common tools weren’t even installed:\n\n```bash\nping -c3 8.8.8.8     # ping: command not found\ncurl -I http://archive.ubuntu.com  # curl: command not found\n```\n\nSo I couldn’t even use `ping` or `curl` from the container without fixing `apt` first. Catch-22.\n\n---\n\n## Step 1: Is It the Container or the Host?\n\nFirst important question: is this a **container-only problem**, or is the **host itself** offline?\n\nOn the host I checked:\n\n```bash\nping -c3 8.8.8.8\nping -c3 archive.ubuntu.com\ncurl -I http://archive.ubuntu.com || wget -S -O- http://archive.ubuntu.com 2>&1 | head -n 5\n```\n\nThis worked fine.\n\nSo:\n\n* Host had internet ✅\n* Host DNS was OK ✅\n* Only containers were broken ❌\n\nThat meant I was dealing with **Docker networking / firewall / NAT**.\n\n---\n\n## Step 2: Check DNS Inside the Container\n\nInside the container:\n\n```bash\ncat /etc/resolv.conf\n```\n\nI saw:\n\n```text\n# Generated by Docker Engine.\n\nnameserver 127.0.0.11\nsearch .\noptions edns0 trust-ad ndots:0\n\n# Based on host file: '/etc/resolv.conf' (internal resolver)\n# ExtServers: [8.8.8.8 1.1.1.1]\n```\n\nSo Docker’s built-in DNS (127.0.0.11) was configured and forwarding to `8.8.8.8` and `1.1.1.1`. That’s a normal, healthy Docker DNS config.\n\nGiven that `apt update` had advanced from “temporary failure resolving” to “connecting…”, DNS was no longer the real problem. The resolver was doing its job.\n\nSo the issue had moved from **“I can’t resolve names”** to **“I can’t establish outbound connections”**.\n\n---\n\n## Step 3: Check Routing and IP Forwarding\n\nOn the host:\n\n```bash\nip route\n```\n\nOutput (simplified):\n\n```text\ndefault via 103.180.237.1 dev ens160 proto static\n103.180.237.0/24 dev ens160 proto kernel scope link src 103.180.237.5\n172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown\n172.19.0.0/16 dev br-7004ca648f50 proto kernel scope link src 172.19.0.1\n...\n```\n\nDefault route looked fine.\n\nForwarding:\n\n```bash\nsysctl net.ipv4.ip_forward\n# net.ipv4.ip_forward = 1\n```\n\nSo Linux was configured to forward packets.\n\nAt this point, routing and forwarding looked OK.\n\n---\n\n## Step 4: Check iptables and NAT\n\nGiven Fail2ban and some firewall tweaks, iptables was a prime suspect.\n\nI checked the `nat` table:\n\n```bash\nsudo iptables -t nat -L -n -v\n```\n\nThe output was essentially empty:\n\n```text\nChain PREROUTING (policy ACCEPT 0 packets, 0 bytes)\nChain INPUT (policy ACCEPT 0 packets, 0 bytes)\nChain OUTPUT (policy ACCEPT 0 packets, 0 bytes)\nChain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)\n```\n\n**No MASQUERADE rules. No DOCKER chain. No NAT.**\n\nFor containers to reach the internet, Docker normally adds rules like:\n\n* A `DOCKER` chain in `nat`\n* A `MASQUERADE` rule in `POSTROUTING` for the bridge networks (e.g. `172.17.0.0/16`)\n\nThose were completely gone.\n\nWhy didn’t Docker recreate them when I restarted it?\n\n---\n\n## Step 5: The Missing Piece – Docker’s `iptables` Setting\n\nThe answer was in:\n\n```bash\ncat /etc/docker/daemon.json\n```\n\nIt contained:\n\n```json\n{\n  \"iptables\": false,\n  \"dns\": [\"8.8.8.8\", \"1.1.1.1\"]\n}\n```\n\nThis was the smoking gun.\n\n* `\"iptables\": false` tells Docker:\n  **“Do not touch iptables. Do not create NAT. Do not create DOCKER chains.”**\n* Earlier in the incident, I had **flushed iptables and nat tables** to clean up after Fail2ban experiments.\n* With `\"iptables\": false`, Docker did not recreate any of its usual rules.\n\nResult:\n\n* Containers had routes.\n* DNS worked.\n* But their packets were leaving with private IPs (172.x / 192.168.x) with **no NAT** and never coming back.\n\nThat’s exactly why `apt` was stuck on “Connecting…”: TCP SYN packets went out and died in the void.\n\n---\n\n## The Fix\n\n### 1. Let Docker Manage iptables Again\n\nI edited `/etc/docker/daemon.json` and removed the `iptables` flag:\n\nBefore:\n\n```json\n{\n  \"iptables\": false,\n  \"dns\": [\"8.8.8.8\", \"1.1.1.1\"]\n}\n```\n\nAfter:\n\n```json\n{\n  \"dns\": [\"8.8.8.8\", \"1.1.1.1\"]\n}\n```\n\n(Alternatively, you can set `\"iptables\": true` explicitly.)\n\nThen restarted Docker:\n\n```bash\nsudo systemctl restart docker\n```\n\n### 2. Restart the Containers\n\nFor safety I restarted the relevant stack:\n\n```bash\ncd ~/docker/sql-Server\ndocker compose down\ndocker compose up -d\n```\n\n### 3. Confirm NAT Rules Came Back\n\nAgain checked:\n\n```bash\nsudo iptables -t nat -L -n -v\n```\n\nThis time I saw the expected Docker rules:\n\n* `DOCKER` chain\n* `MASQUERADE` rules in `POSTROUTING` for Docker’s bridge networks\n\n### 4. Test Inside the Container\n\nBack inside the SQL container:\n\n```bash\napt update\n```\n\nNow it behaved normally:\n\n```text\nHit:1 http://archive.ubuntu.com/ubuntu jammy InRelease\nGet:2 http://security.ubuntu.com/ubuntu jammy-security InRelease [x kB]\n...\nFetched X kB in Ys (Z kB/s)\nReading package lists... Done\n```\n\nThen I installed some tools:\n\n```bash\napt install -y iputils-ping curl\n\nping -c3 8.8.8.8\nping -c3 archive.ubuntu.com\ncurl -I http://archive.ubuntu.com\n```\n\nEverything worked. Containers had internet again.\n\n---\n\n## Where Fail2ban Fits into This\n\nTo be fair, Fail2ban itself wasn’t the **direct** root cause, but it did participate in the chaos:\n\n* I added custom jails for Docker/MSSQL.\n* I restarted Fail2ban multiple times.\n* I played with iptables rules and flushes to “clean up” bans and chains.\n\nThat was all fine until it combined with `\"iptables\": false` and a full iptables flush. Once NAT rules were gone, Docker had no way to rebuild them.\n\nThe lesson: firewall + Fail2ban is not a toy on a server that also runs Docker, unless you’re methodical.\n\n---\n\n## Lessons Learned\n\n### 1. Docker Needs NAT (Unless You Really Know What You’re Doing)\n\nIf you tell Docker:\n\n```json\n\"iptables\": false\n```\n\nthen **you** are responsible for:\n\n* Creating MASQUERADE rules\n* Handling `DOCKER` equivalent functionality\n* Maintaining this across restarts\n\nIf you don’t explicitly want that complexity, just let Docker manage iptables:\n\n* Omit the `iptables` flag, or\n* Set `\"iptables\": true`\n\n### 2. Don’t Flush iptables Blindly on a Docker Host\n\nIf you do have to flush:\n\n1. **Backup first:**\n\n   ```bash\n   sudo sh -c 'iptables-save > /root/iptables.backup.$(date +%F-%T)'\n   sudo sh -c 'iptables-save -t nat > /root/iptables.nat.backup.$(date +%F-%T)'\n   ```\n\n2. **Flush and reset default policies carefully:**\n\n   ```bash\n   sudo iptables -F\n   sudo iptables -t nat -F\n   sudo iptables -X\n   sudo iptables -t nat -X\n\n   sudo iptables -P INPUT ACCEPT\n   sudo iptables -P FORWARD ACCEPT\n   sudo iptables -P OUTPUT ACCEPT\n   ```\n\n3. **Restart Docker to rebuild its chains:**\n\n   ```bash\n   sudo systemctl restart docker\n   ```\n\n4. Then restart your stacks (`docker compose down && docker compose up -d`).\n\n### 3. Fail2ban Jails for Dockerized Services Should Target INPUT\n\nFor Dockerized services like MSSQL:\n\n* The MSSQL container exposes a port on the host, e.g. `1450:1433`.\n* Fail2ban should monitor logs and ban IPs **on the host’s INPUT chain** for that port.\n* It should not touch FORWARD or DOCKER chains used for container egress.\n\nConceptually:\n\n```ini\n[mssqld-docker]\nenabled   = true\nport      = 1450\nfilter    = docker-mssql\nlogpath   = /var/lib/docker/containers/<container-id>/<container-id>-json.log\nbackend   = polling\nmaxretry  = 5\nfindtime  = 600\nbantime   = 3600\nbanaction = iptables-multiport\nchain     = INPUT\n```\n\nThis way:\n\n* Brute-force attempts on MSSQL are blocked.\n* Container outbound traffic (HTTP, HTTPS, DNS) remains unaffected.\n\n---\n\n## Practical Checklist for Next Time\n\nIf a Docker container suddenly can’t reach the internet, I now follow this mental checklist:\n\n1. **Host connectivity**\n\n   ```bash\n   ping -c3 8.8.8.8\n   ping -c3 archive.ubuntu.com\n   curl -I http://archive.ubuntu.com\n   ```\n\n2. **Container DNS**\n\n   ```bash\n   docker exec -it <container> cat /etc/resolv.conf\n   docker exec -it <container> apt update\n   ```\n\n3. **NAT & Docker iptables**\n\n   ```bash\n   sudo iptables -t nat -L -n -v\n   cat /etc/docker/daemon.json\n   ```\n\n   * NAT rules missing + `\"iptables\": false` = instant suspect.\n\n4. **Forwarding & ufw**\n\n   ```bash\n   sysctl net.ipv4.ip_forward\n   sudo ufw status verbose\n   ```\n\n5. **Fail2ban chains**\n\n   Inspect only if the above are good and you suspect bans on FORWARD or DOCKER paths.\n\n---\n\n## Closing Thoughts\n\nThe funny part is: nothing I did was *individually* crazy:\n\n* Installing Fail2ban ✅\n* Hardening iptables ✅\n* Setting Docker DNS ✅\n* Flushing iptables to clean up ❓\n\nBut all of that, combined with an old `\"iptables\": false` setting, created the perfect storm where:\n\n* The host was fine.\n* Docker containers were “half-alive”: DNS working, but no NAT.\n* Debug output (`apt` stuck at “Connecting…”) didn’t immediately scream “your NAT table is empty”.\n\nNow I treat Docker + iptables + Fail2ban as one integrated system:\n\n* Docker manages NAT.\n* Fail2ban bans on INPUT for published ports.\n* iptables is modified deliberately and backed up before major changes.\n\nAnd when `apt update` inside a container hangs at 0% again, I know exactly where to look first.",
         "excerpt": "Here you go, a blog-style writeup you can copy-paste and tweak as you like.",
         "image": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/blog%2Fposts%2F1765050469642_Screenshot-2025-12-06-154607.png?alt=media&token=ff0d8124-4d60-4e84-b2e7-a8c1a6ec12c1",
@@ -214,83 +190,33 @@
     ]
   },
   "about": {
-    "clients": [
-      "./assets/images/logo-1-color.png",
-      "./assets/images/logo-2-color.png",
-      "./assets/images/logo-3-color.png",
-      "./assets/images/logo-4-color.png",
-      "./assets/images/logo-5-color.png",
-      "./assets/images/logo-6-color.png"
-    ],
+    "clients": [],
     "services": [
       {
-        "title": "Web design",
-        "icon": "./assets/images/icon-design.svg",
-        "description": "The most modern and high-quality design made at a professional level."
-      },
-      {
-        "title": "Web development",
-        "description": "High-quality development of sites at the professional level.",
+        "title": "Full-stack applications",
+        "description": "Modern web interfaces, backend APIs, authentication and database-driven business tools.",
         "icon": "./assets/images/icon-dev.svg"
       },
       {
-        "title": "Mobile apps",
-        "icon": "./assets/images/icon-app.svg",
-        "description": "Professional development of applications for iOS and Android."
+        "title": "AI engineering",
+        "description": "Retrieval-augmented generation, AI assistants and multi-provider model integrations.",
+        "icon": "./assets/images/icon-design.svg"
       },
       {
-        "icon": "./assets/images/icon-photo.svg",
-        "title": "Photography",
-        "description": "I make high-quality photos of any category at a professional level."
+        "title": "Mobile development",
+        "description": "Flutter and Android applications integrated with robust backend services.",
+        "icon": "./assets/images/icon-app.svg"
+      },
+      {
+        "title": "Cloud deployment",
+        "description": "Docker-based deployment, CI/CD and performance diagnostics.",
+        "icon": "./assets/images/icon-photo.svg"
       }
     ],
-    "testimonials": [
-      {
-        "name": "Mohammed Irsath – API Developer",
-        "avatar": "./assets/images/avatar-1.png",
-        "date": "April 2024 - Dec 2025",
-        "text": "Delivered robust and well-documented APIs for our application. His integrations were reliable, efficient, and easy to maintain."
-      },
-      {
-        "avatar": "./assets/images/avatar-2.png",
-        "date": "August 2024 - Dec 2025",
-        "text": "Produced clean, user-friendly interfaces with great attention to UI consistency. Her frontend work improved the overall user experience.",
-        "name": "Sowmiya – Frontend Developer"
-      },
-      {
-        "avatar": "./assets/images/avatar-3.png",
-        "name": "Anbu Elakiya – Mobile App Developer",
-        "date": "Dec 2024 - Dec 2025",
-        "text": "Built stable and responsive mobile features that enhanced the app’s performance. Always ensured smooth functionality across devices."
-      },
-      {
-        "date": "05 September, 2021",
-        "avatar": "./assets/images/avatar-4.png",
-        "name": "Abu Thaagir – Frontend Developer",
-        "text": "Created visually appealing and responsive layouts. His work brought clarity, structure, and improved usability to the product."
-      },
-      {
-        "text": "Handled both frontend and backend tasks with strong technical maturity. Offered reliable end-to-end solutions for complex features.",
-        "avatar": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/testimonials%2Favatars%2F1764572350621_avatar-1.png?alt=media&token=fc5198b7-1159-4b57-8ec1-65be1e3b25a7",
-        "date": "April 2024 - Dec 2025",
-        "name": "Shakul Hameed – Full Stack Developer"
-      },
-      {
-        "avatar": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/testimonials%2Favatars%2F1764572370460_avatar-1.png?alt=media&token=e6e3f211-f41c-4a46-bebe-db3c1260a544",
-        "date": "April 2024 - Dec 2025",
-        "name": "Batcha Haja – Database Developer",
-        "text": "Designed optimized and secure database structures. His data models improved performance and reduced query overhead."
-      },
-      {
-        "date": "April 2024 - Dec 2025",
-        "name": "Saminaadhan – Linux & DevOps Developer",
-        "avatar": "https://firebasestorage.googleapis.com/v0/b/love-3f982.appspot.com/o/testimonials%2Favatars%2F1764572386449_avatar-1.png?alt=media&token=1fdfffac-a3c0-4258-96b5-d76cdff0707b",
-        "text": "Set up stable infrastructure, automated key processes, and improved deployment reliability. A strong contributor to system uptime and efficiency."
-      }
-    ],
+    "testimonials": [],
     "text": [
-      "I'm Creative Director and UI/UX Designer from Sydney, Australia, working in web development and print media. I enjoy turning complex problems into simple, beautiful and intuitive designs.",
-      "My job is to build your website so that it is functional and user-friendly but at the same time attractive. Moreover, I add personal touch to your product and make sure that is eye-catching and easy to use. My aim is to bring across your message and identity in the most creative way. I created web design for many famous brand companies."
+      "Dubai-based full-stack and AI-focused developer building web and mobile applications, backend APIs and cloud services with practical engineering and clean user experience.",
+      "Recent work includes AI assistants, retrieval-augmented generation, model integrations and business software. I focus on maintainability, security, performance and collaboration."
     ]
   }
 }
