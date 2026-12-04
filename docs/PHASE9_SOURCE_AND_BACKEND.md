@@ -1,0 +1,7 @@
+# Source retrieval closure and activation gate
+
+All four previous fresh-checkout retrieval failures were recovered. The local HEADs were compared with the corresponding current GitHub default-branch commit before processing. BridgeHead: 303 eligible files / 63,028 lines. Dynamic UI Render: 5,114 / 944,890 (two read errors). EquiTenant Platform Web: 415 / 94,788. Cyberbullying AI Backend: 25 / 4,397.
+
+Consolidated inventory: 78 repositories, 52 eligible source-content scans, 20 upstream forks, six empty/unavailable. 19,557 files, 3,557,613 lines, 1,740 documentation files, 2,714 test-related paths; 7,535 excluded paths and five file-reading errors. Counts are from the automated scan, not original code attribution, exhaustive manual review, or test execution. No raw private source or sensitive configuration was copied into this portfolio.
+
+The stable Vercel backend alias returned health 503 and unauthenticated probe/metrics 401. The project has zero configured environment variables, and no installed Neon integration was found. Credential transfer is not attempted. The owner-only GitHub draft workflow now points to the dedicated Vercel API with an explicit readiness gate before acquiring an OIDC credential. It supports protected aggregate readback once activated. No draft data or telemetry was sent. Remaining activation step: configure the restricted DATABASE_URL directly in the protected Vercel production environment and redeploy; verify health and real authenticated persistence before enabling telemetry.
