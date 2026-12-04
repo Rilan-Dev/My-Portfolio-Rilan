@@ -90,6 +90,9 @@ for (const [i,p] of nonEmptyList(data.portfolio?.projects,"portfolio.projects").
   localAsset(p.image,tag + ".image");
   for (const [j,t] of nonEmptyList(p.technologies,tag + ".technologies").entries()) present(t,tag + ".technologies[" + j + "]");
   for (const [j,f] of nonEmptyList(p.features,tag + ".features").entries()) present(f,tag + ".features[" + j + "]",15);
+  if (p.architecture) nonEmptyList(p.architecture,tag + ".architecture").forEach((step,j)=>present(step,tag + ".architecture[" + j + "]"));
+  if (p.gallery) nonEmptyList(p.gallery,tag + ".gallery").forEach((src,j)=>localAsset(src,tag + ".gallery[" + j + "]"));
+  if (p.demoVideo) localAsset(p.demoVideo,tag + ".demoVideo");
   // A private demo/source must be OMITTED, never replaced with a fake or dead URL.
   for (const field of ["link","github"]) {
     if (Object.hasOwn(p,field)) {
