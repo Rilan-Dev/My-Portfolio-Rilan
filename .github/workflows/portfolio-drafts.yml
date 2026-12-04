@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: "Probe storage, read a draft, or save public-only draft text"
+        description: "Probe storage, read/save public-only draft text, or read aggregate metrics"
         required: true
         type: choice
-        options: [probe, read, save]
+        options: [probe, read, save, metrics]
         default: probe
       collection:
         description: "Entry type"
@@ -41,26 +41,48 @@ jobs:
           DRAFT_JSON: ${{ inputs.draft_json }}
         run: |
           node --input-type=module <<'JS'
+          const endpoint="https://rilan-portfolio-backend.vercel.app/api/portfolio";
+          const op=process.env.OPERATION;
+          if(!["probe","read","save","metrics"].includes(op))throw Error("Invalid operation");
+          const url=new URL(endpoint);
+          url.searchParams.set("op",op);
+          let body;
+          if(op==="read"||op==="save"){
+            const collection=process.env.COLLECTION,slug=process.env.SLUG;
+            if(!["projects","posts"].includes(collection)||!/^[a-z0-9-]{1,100}$/.test(slug))throw Error("Invalid entry");
+            url.searchParams.set("collection",collection);url.searchParams.set("slug",slug);
+            if(op==="save"){
+              const revision=Number(process.env.EXPECTED_REVISION);
+              if(!Number.isSafeInteger(revision)||revision<0)throw Error("Invalid revision");
+              body=JSON.stringify({expectedRevision:revision,draft:JSON.parse(process.env.DRAFT_JSON)});
+              if(Buffer.byteLength(body)>20000)throw Error("Draft exceeds size limit");
+            }
+          }
+          const health=await fetch(endpoint+"?op=health",{redirect:"error",signal:AbortSignal.timeout(15000)});
+          if(!health.ok||(await health.json()).ready!==true)throw Error("Backend not ready: HTTP "+health.status+". Configure production DATABASE_URL and redeploy before running this workflow.");
           const requestUrl=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
           requestUrl.searchParams.set("audience","rilan-portfolio-cms");
-          const tokenResponse=await fetch(requestUrl,{headers:{Authorization:"Bearer "+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});
+          const tokenResponse=await fetch(requestUrl,{headers:{Authorization:"Bearer "+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN},redirect:"error",signal:AbortSignal.timeout(15000)});
           if(!tokenResponse.ok)throw Error("OIDC token request failed");
           const token=(await tokenResponse.json()).value;
-          const op=process.env.OPERATION;
-          const path=op==="probe"?"probe":process.env.COLLECTION+"/"+process.env.SLUG;
-          if(op!=="probe"&&!/^(projects|posts)\/[a-z0-9-]{1,100}$/.test(path))throw Error("Invalid entry");
-          let body;
-          if(op==="save")body=JSON.stringify({expectedRevision:Number(process.env.EXPECTED_REVISION),draft:JSON.parse(process.env.DRAFT_JSON)});
-          const res=await fetch("https://portfolio.mohammedrilan-ksa.workers.dev/api/cms/"+path,{method:op==="save"?"PUT":"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body,redirect:"error"});
+          if(typeof token!=="string"||!token)throw Error("OIDC token missing");
+          const res=await fetch(url,{method:op==="save"?"PUT":"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body,redirect:"error",signal:AbortSignal.timeout(30000)});
+          if(!res.ok)throw Error("CMS request failed: HTTP "+res.status);
           const data=await res.json();
-          if(!res.ok)throw Error("CMS request failed: HTTP "+res.status+" "+String(data.error||""));
-          if(op==="probe"){if(data.authenticated!==true||data.persistence!==true)throw Error("Persistence probe failed");console.log("Authenticated storage probe passed.");}
-          else {console.log("Draft revision: "+data.revision);await import("node:fs/promises").then(fs=>fs.writeFile("portfolio-draft-result.json",JSON.stringify(data,null,2)));}
+          if(op==="probe"){
+            if(data.authenticated!==true||data.persistence!==true)throw Error("Persistence probe failed");
+            console.log("Authenticated storage probe passed.");
+          }else{
+            if(op==="metrics"&&(!Array.isArray(data.categories)||data.days!==7))throw Error("Invalid aggregate response");
+            if(op!=="metrics"&&!Number.isInteger(data.revision))throw Error("Invalid draft response");
+            console.log(op==="metrics"?"Aggregate metrics readback passed.":"Draft revision: "+data.revision);
+            await import("node:fs/promises").then(fs=>fs.writeFile("portfolio-draft-result.json",JSON.stringify(data,null,2)));
+          }
           JS
       - name: Export draft result
         if: inputs.operation != 'probe'
         uses: actions/upload-artifact@v4
         with:
-          name: portfolio-public-draft
+          name: portfolio-owner-result
           path: portfolio-draft-result.json
           retention-days: 1
