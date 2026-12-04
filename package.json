@@ -3,10 +3,31 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Static full-stack and AI engineer portfolio; no bundler is required",
+  "description": "Vite React TypeScript bilingual engineering portfolio",
   "scripts": {
-    "build": "node scripts/validate-portfolio.mjs && node scripts/check-content-integrity.mjs && node scripts/generate-static-pages.mjs --check && node --test tests/*.test.mjs",
-    "test": "node scripts/validate-portfolio.mjs && node scripts/check-content-integrity.mjs && node scripts/generate-static-pages.mjs --check && node --test tests/*.test.mjs",
-    "generate:pages": "node scripts/generate-static-pages.mjs"
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/check-content-integrity.mjs && node --test tests/*.test.mjs",
+    "build": "npm run typecheck && npm test && vite build && vite build --ssr src/entry-server.tsx --outDir .vite-ssr && node scripts/prerender.mjs && vite build --config vite.sw.config.ts",
+    "preview": "vite preview",
+    "qa": "node scripts/qa-vite.cjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "axe-core": "4.14.1",
+    "playwright": "1.65.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

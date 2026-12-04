@@ -1,17 +1,12 @@
 {
   "hosting": {
-    "public": "public",
+    "public": "dist",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
     ],
-    "rewrites": [
-      {
-        "source": "/blog/**",
-        "destination": "/blog.html"
-      }
-    ],
+    "rewrites": [],
     "redirects": [],
     "headers": [
       {

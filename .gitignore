@@ -72,3 +72,6 @@ config.bat
 qa/
 
 .wrangler/
+
+/dist/
+/.vite-ssr/

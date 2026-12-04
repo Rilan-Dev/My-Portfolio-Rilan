@@ -6,9 +6,7 @@ const root = process.cwd();
 const failures = [];
 const check = (ok, message) => { if (!ok) failures.push(message); };
 const text = (file) => readFileSync(join(root, file), "utf8");
-const data = JSON.parse(text("public/data/exported-portfolio.json"));
-const backup = JSON.parse(text("data/exported-portfolio.json"));
-check(JSON.stringify(data) === JSON.stringify(backup), "Public and backup portfolio JSON must match exactly");
+const data = JSON.parse(text("data/exported-portfolio.json"));
 
 const present = (value, path, min = 1) =>
   check(typeof value === "string" && value.trim().length >= min &&
@@ -111,39 +109,13 @@ for (const [i,p] of nonEmptyList(data.blog?.posts,"blog.posts").entries()) {
   check(String(p.content || "").trim().split(/\s+/).length >= 150,tag + " must contain substantive technical guidance");
 }
 
-// Empty unpublished datasets (testimonials/clients) are allowed ONLY when there is
-// no visible UI slot. Publishing fake testimonials to eliminate empty data is wrong.
-const main = text("public/index.html");
-for (const [key,selector] of [["testimonials","testimonials-list"],["clients","clients-list"]]) {
-  if (!data.about[key]?.length) {
-    check(!main.includes('id="' + selector + '"'),
-      "Empty " + key + " collection must not render a visible placeholder section");
-  }
-}
-for (const name of ["about","resume","portfolio","blog","contact"]) {
-  check(main.includes('data-page="' + name + '"'),"Missing main navigation section: " + name);
-}
-for (const id of ["project-list","blog-list","experience-list","education-list","service-list","project-search","project-results","project-empty"]) {
-  check(main.includes('id="' + id + '"'),"Missing content container: #" + id);
-}
-
-// Catch stale references to local CSS, JS, images and other files in page markup.
-for (const page of ["index","project-detail","blog","resume","login","admin"]) {
-  const file = "public/" + page + ".html";
-  const markup = text(file);
-  const attr = /\b(?:href|src)=["']([^"']+)["']/g;
-  let match;
-  while ((match = attr.exec(markup)) !== null) {
-    const original = match[1];
-    if (!/^(?:\.\/|\.\.\/)/.test(original)) continue;
-    const clean = original.split(/[?#]/)[0];
-    const target = resolve(root,dirname(file),clean);
-    check(relative(join(root,"public"),target).startsWith("..") === false,
-      file + " references a file outside the published site: " + original);
-    check(existsSync(target), file + " references missing local file: " + original);
-    if (existsSync(target)) check(statSync(target).size > 0, file + " references empty local asset: " + original);
-  }
-}
+// Both languages must retain every documented technical field.
+const ar=JSON.parse(text("data/arabic-overviews.json"));
+const details=JSON.parse(text("data/arabic-project-details.json"));
+const articles=JSON.parse(text("data/arabic-articles.json"));
+for(const [keys,list] of [[ar.projects,data.portfolio.projects],[details,data.portfolio.projects],[ar.articles,data.blog.posts],[articles,data.blog.posts]])check(Object.keys(keys).sort().join()===list.map(x=>x.slug).sort().join(),"Locale coverage mismatch");
+for(const p of data.portfolio.projects){for(const k of ["features","architecture","engineeringNotes"])check(details[p.slug]?.[k]?.length===p[k].length,"Arabic project parity: "+p.slug+" "+k);check(Boolean(ar.projects[p.slug]?.title&&ar.projects[p.slug]?.summary&&details[p.slug]?.role&&details[p.slug]?.evidence),"Arabic project missing content "+p.slug)}
+for(const p of data.blog.posts){for(const prefix of ["## ","- "])check(articles[p.slug]?.split("\n").filter(x=>x.startsWith(prefix)).length===p.content.split("\n").filter(x=>x.startsWith(prefix)).length,"Arabic article parity: "+p.slug);check(Boolean(ar.articles[p.slug]?.title&&ar.articles[p.slug]?.summary&&articles[p.slug]?.length>500),"Arabic article missing content "+p.slug)}
 if (failures.length) {
   console.error("FAIL content and asset integrity (" + failures.length + " problems)");
   for (const failure of failures) console.error(" - " + failure);
