@@ -1,0 +1,194 @@
+[
+  {
+    "browser": "Chromium desktop",
+    "path": "/hire",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium desktop",
+    "path": "/work/",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium desktop",
+    "path": "/work/clara-ai-platform",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium desktop",
+    "path": "/notes/provider-adapters",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium desktop",
+    "path": "/cv/ai",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium desktop",
+    "path": "/ar/work/",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium desktop",
+    "path": "/ar/notes/provider-adapters",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium desktop",
+    "path": "/privacy",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium mobile viewport",
+    "path": "/hire",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium mobile viewport",
+    "path": "/work/",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium mobile viewport",
+    "path": "/work/clara-ai-platform",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium mobile viewport",
+    "path": "/notes/provider-adapters",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium mobile viewport",
+    "path": "/cv/ai",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium mobile viewport",
+    "path": "/ar/work/",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium mobile viewport",
+    "path": "/ar/notes/provider-adapters",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Chromium mobile viewport",
+    "path": "/privacy",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox desktop",
+    "path": "/hire",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox desktop",
+    "path": "/work/",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox desktop",
+    "path": "/work/clara-ai-platform",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox desktop",
+    "path": "/notes/provider-adapters",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox desktop",
+    "path": "/cv/ai",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox desktop",
+    "path": "/ar/work/",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox desktop",
+    "path": "/ar/notes/provider-adapters",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox desktop",
+    "path": "/privacy",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox narrow viewport",
+    "path": "/hire",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox narrow viewport",
+    "path": "/work/",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox narrow viewport",
+    "path": "/work/clara-ai-platform",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox narrow viewport",
+    "path": "/notes/provider-adapters",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox narrow viewport",
+    "path": "/cv/ai",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox narrow viewport",
+    "path": "/ar/work/",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox narrow viewport",
+    "path": "/ar/notes/provider-adapters",
+    "ok": true,
+    "overflow": 0
+  },
+  {
+    "browser": "Firefox narrow viewport",
+    "path": "/privacy",
+    "ok": true,
+    "overflow": 0
+  }
+]

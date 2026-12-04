@@ -1,0 +1,82 @@
+[
+  {
+    "file": "mohammed-rilan-ai-cv.pdf",
+    "pages": 1,
+    "tagged": true,
+    "word_coverage": 0.9724,
+    "sections": {
+      "Professional summary": true,
+      "Experience": true,
+      "Selected engineering work": true,
+      "Technical skills": true,
+      "Education": true
+    },
+    "section_order": true,
+    "replacement_characters": 0,
+    "ok": true
+  },
+  {
+    "file": "mohammed-rilan-cv.pdf",
+    "pages": 1,
+    "tagged": true,
+    "word_coverage": 0.9707,
+    "sections": {
+      "Professional summary": true,
+      "Experience": true,
+      "Selected engineering work": true,
+      "Technical skills": true,
+      "Education": true
+    },
+    "section_order": true,
+    "replacement_characters": 0,
+    "ok": true
+  },
+  {
+    "file": "mohammed-rilan-devops-cv.pdf",
+    "pages": 1,
+    "tagged": true,
+    "word_coverage": 0.9718,
+    "sections": {
+      "Professional summary": true,
+      "Experience": true,
+      "Selected engineering work": true,
+      "Technical skills": true,
+      "Education": true
+    },
+    "section_order": true,
+    "replacement_characters": 0,
+    "ok": true
+  },
+  {
+    "file": "mohammed-rilan-fullstack-cv.pdf",
+    "pages": 1,
+    "tagged": true,
+    "word_coverage": 0.9715,
+    "sections": {
+      "Professional summary": true,
+      "Experience": true,
+      "Selected engineering work": true,
+      "Technical skills": true,
+      "Education": true
+    },
+    "section_order": true,
+    "replacement_characters": 0,
+    "ok": true
+  },
+  {
+    "file": "mohammed-rilan-mobile-cv.pdf",
+    "pages": 1,
+    "tagged": true,
+    "word_coverage": 0.9755,
+    "sections": {
+      "Professional summary": true,
+      "Experience": true,
+      "Selected engineering work": true,
+      "Technical skills": true,
+      "Education": true
+    },
+    "section_order": true,
+    "replacement_characters": 0,
+    "ok": true
+  }
+]
