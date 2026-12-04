@@ -315,7 +315,13 @@
             "title": "Evidence boundary",
             "text": "Documented architecture and contributions; cross-tenant and load acceptance require release-specific tests."
           }
-        ]
+        ],
+        "gallery": [
+          "./assets/images/evidence/clara-ai-platform-public-home.jpg"
+        ],
+        "galleryCaption": "Actual browser capture of the public landing page, December 4, 2026. Marketing content does not independently verify backend capabilities or production metrics.",
+        "demoVideo": "./assets/media/clara-ai-platform-public-walkthrough.webm",
+        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown."
       },
       {
         "slug": "doable-ai-builder",
@@ -552,7 +558,21 @@
           "User approval",
           "Channel delivery"
         ],
-        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "A communication assistant must distinguish reading, drafting and sending."
+          },
+          {
+            "title": "Design approach",
+            "text": "Normalize connected-channel messages and keep drafting separate from delivery. Require explicit approval for external side effects."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Retry retrieval without repeating a send; test interrupted voice, account isolation and delivery receipts."
+          }
+        ]
       },
       {
         "title": "Enterprise Data Governance & Quality Suite",
@@ -634,7 +654,21 @@
           "TLS certificate",
           "Application workload"
         ],
-        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Nodes across networks must maintain service discovery and workload reachability."
+          },
+          {
+            "title": "Design approach",
+            "text": "Validate private node links, overlay routes, cluster DNS and ingress independently before deploying workloads."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Overlay MTU and route choices affect traffic; test cross-node DNS, certificates and recovery after node loss."
+          }
+        ]
       },
       {
         "slug": "cloudflare-home-server",
@@ -665,7 +699,21 @@
           "Reverse proxy",
           "Container application"
         ],
-        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Public routing must reach the intended service without exposing the origin directly."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate DNS, tunnel ingress, reverse proxy and container health; verify each hop independently."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "A public HTTP response is not proof of correct upstream routing. Check certificate, host header and application identity."
+          }
+        ]
       },
       {
         "title": "Nexa Android Assistant — Device Interaction Research",
@@ -696,7 +744,21 @@
           "Permission checks",
           "Device action"
         ],
-        "evidenceStatus": "Android research and development; physical-device and live voice acceptance remain separate."
+        "evidenceStatus": "Android research and development; physical-device and live voice acceptance remain separate.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Voice startup and Android actions must be reliable despite lifecycle and permission restrictions."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate wake-word capture, foreground interface, tool routing and permission checks; request confirmation for sensitive actions."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Background restrictions and microphone contention vary by device; test on actual hardware."
+          }
+        ]
       },
       {
         "title": "EquiTenant — Multi-Tenant SaaS Platform",
@@ -726,7 +788,21 @@
           "Business workflows",
           "Web interface"
         ],
-        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Configurable business workflows must remain scoped to the correct organization."
+          },
+          {
+            "title": "Design approach",
+            "text": "Associate catalogue and RFQ records with tenant identity; validate authorization at the API boundary rather than relying on UI filters."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Shared schemas reduce overhead but demand cross-tenant negative tests and migration discipline."
+          }
+        ]
       },
       {
         "title": "SMTS Digital Platforms & Content Management",
@@ -748,7 +824,29 @@
           "UAT and production release processes"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Content editor",
+          "Draft and asset validation",
+          "UAT preview",
+          "Release promotion",
+          "Public business site"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Nontechnical editing must not accidentally overwrite public business content."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate draft, UAT and production content; validate assets and keep version history before publication."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Preview parity and rollback need explicit testing; stale caches can hide a successful release."
+          }
+        ]
       },
       {
         "title": "NexaHub — Omnichannel AI Workflows",
@@ -773,7 +871,35 @@
         "visibility": "case-study",
         "link": "https://nexahub.ostechnologies.in",
         "linkLabel": "View platform (sign-in may be required)",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Connected channel",
+          "Message normalization",
+          "Agent configuration",
+          "Backend orchestration",
+          "Channel response"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Different messaging channels expose different identities and delivery semantics."
+          },
+          {
+            "title": "Design approach",
+            "text": "Normalize channel events, preserve external message IDs and route through configurable assistant workflows."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Provider failures and retries must not duplicate outbound actions; test account boundaries."
+          }
+        ],
+        "gallery": [
+          "./assets/images/evidence/nexahub-public-home.jpg"
+        ],
+        "galleryCaption": "Actual browser capture of the public landing page, December 4, 2026. Marketing content does not independently verify backend capabilities or production metrics.",
+        "demoVideo": "./assets/media/nexahub-public-walkthrough.webm",
+        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown."
       },
       {
         "title": "Star City Interiors — Company Website",
@@ -803,7 +929,29 @@
         ],
         "galleryCaption": "Actual capture of the publicly accessible Star City Interiors website, December 4, 2026. This demonstrates the public interface, not private CMS or admin functionality.",
         "demoVideo": "./assets/media/starcity-public-walkthrough.webm",
-        "demoVideoCaption": "Silent recording of the public Star City Interiors landing page and scrolling interaction."
+        "demoVideoCaption": "Silent recording of the public Star City Interiors landing page and scrolling interaction.",
+        "architecture": [
+          "Public visitor",
+          "Responsive page",
+          "Project content",
+          "Contact enquiry",
+          "Business follow-up"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "A business website needs coherent project presentation and accessible contact paths."
+          },
+          {
+            "title": "Design approach",
+            "text": "Organize project imagery and content into responsive pages; verify navigation and public contact links."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Image quality competes with mobile payload size; test layout and contact routing without submitting real enquiries."
+          }
+        ]
       },
       {
         "title": "TWSL — Logistics & Delivery Operations",
@@ -825,7 +973,29 @@
           "Operational administration interfaces"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Customer request",
+          "Order API",
+          "Driver assignment interface",
+          "Status updates",
+          "Operations dashboard"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Driver and customer views need consistent order status."
+          },
+          {
+            "title": "Design approach",
+            "text": "Model order transitions in the API and display server-confirmed status in each mobile workflow."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Delayed location updates and reconnection can cause stale views; test ordering and duplicate updates."
+          }
+        ]
       },
       {
         "title": "Matrimonial Platform — Web Application",
@@ -847,7 +1017,29 @@
         ],
         "visibility": "case-study",
         "github": "https://github.com/Rilan-Dev/Matrimonial-Web-App",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Account authentication",
+          "Member profile",
+          "Discovery filters",
+          "Profile results",
+          "Account controls"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Profile discovery needs useful filters without exposing private member information."
+          },
+          {
+            "title": "Design approach",
+            "text": "Keep authentication, profile editing and search permissions separate; limit response fields to allowed data."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Search convenience must respect visibility preferences; test unauthorized profile access."
+          }
+        ]
       },
       {
         "title": "Cyberbullying Detection — Text & Image Analysis",
@@ -870,7 +1062,29 @@
         ],
         "visibility": "case-study",
         "github": "https://github.com/Rilan-Dev/AI-CyberBulling-Social-App-Backend-Django",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Text or image input",
+          "Preprocessing",
+          "Model inference",
+          "Classification API",
+          "Review outcome"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Moderation models can misclassify ambiguous text and images."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate preprocessing, inference and API responses; retain confidence and route uncertain cases to review."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Accuracy depends on representative datasets; measure false positives and subgroup performance before deployment."
+          }
+        ]
       },
       {
         "title": "School Management System",
@@ -893,7 +1107,29 @@
         ],
         "visibility": "case-study",
         "github": "https://github.com/Rilan-Dev/SM-System-Web",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Authenticated role",
+          "School administration API",
+          "Student/staff records",
+          "Role-scoped workflow",
+          "Web/mobile interface"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Different school roles need distinct access to student records."
+          },
+          {
+            "title": "Design approach",
+            "text": "Model role-scoped administration and validate record ownership server-side."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Complex permissions require negative tests for cross-school and cross-role access."
+          }
+        ]
       },
       {
         "title": "Mtton — Student Learning Mobile App",
@@ -915,7 +1151,29 @@
         "visibility": "case-study",
         "link": "https://play.google.com/store/apps/details?id=com.unicode.mttonstudent",
         "linkLabel": "Google Play listing",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Student sign-in",
+          "Content API",
+          "Learning interface",
+          "Mobile state",
+          "Error/retry handling"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Student content must remain usable on variable mobile networks."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate content fetching and UI state, expose loading and retry paths, and avoid assuming every request succeeds."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Offline caching can expose stale content; verify session changes and retry behavior."
+          }
+        ]
       },
       {
         "title": "Mtton — School Administration Interface",
@@ -934,7 +1192,29 @@
           "Responsive web interfaces"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Administrative user",
+          "Web dashboard",
+          "Education workflow",
+          "Backend records",
+          "Status presentation"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Administrative workflows require clear status and consistent record updates."
+          },
+          {
+            "title": "Design approach",
+            "text": "Keep dashboard presentation separate from mutation requests; validate forms and reconcile updated records."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Optimistic updates need rollback or refresh on failure; test role-specific workflows."
+          }
+        ]
       },
       {
         "title": "CarwaTaxi — Ride-Hailing Applications",
@@ -956,7 +1236,29 @@
           "Driver and passenger experiences"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Passenger booking",
+          "Backend ride API",
+          "Driver workflow",
+          "Location/status updates",
+          "Ride completion"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Ride state and location updates may arrive out of order."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate booking requests, driver workflow and server-confirmed trip states; make location permission explicit."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Weak connectivity and duplicate events require reconciliation; real dispatch and device acceptance are separate."
+          }
+        ]
       },
       {
         "title": "Megzy — Admin Platform Maintenance",
@@ -976,7 +1278,29 @@
           "Bug fixes and integration support"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Admin sign-in",
+          "Laravel application",
+          "Catalog/order operations",
+          "Persistence",
+          "Operational feedback"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Commerce maintenance must preserve existing order and catalogue semantics."
+          },
+          {
+            "title": "Design approach",
+            "text": "Isolate administrative mutations, validate incoming data and regression-test affected Laravel workflows."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Changes to legacy integration contracts can break downstream pages; test on representative fixtures."
+          }
+        ]
       },
       {
         "title": "Megzy — Customer Web Experience",
@@ -995,7 +1319,29 @@
           "API and content integration"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Customer browser",
+          "Product listing",
+          "API integration",
+          "Commerce interaction",
+          "Status feedback"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Customer pages need consistent product information and resilient API loading."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate presentation from API mapping and handle unavailable records explicitly."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Browser compatibility and stale content need verification; no sales conversion claim."
+          }
+        ]
       },
       {
         "title": "EStore — Cross-Platform Commerce",
@@ -1014,7 +1360,29 @@
           "API-driven interfaces"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Flutter client",
+          "Django API",
+          "Product catalogue",
+          "Order request",
+          "Order status"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Mobile catalogue and order state must agree with the backend."
+          },
+          {
+            "title": "Design approach",
+            "text": "Keep product and order contracts in the Django API and map Flutter UI states to server responses."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Do not treat a local cart as a completed order; test rejected requests and retries."
+          }
+        ]
       },
       {
         "title": "Tamil Matrimonial — Mobile Experience",
@@ -1033,7 +1401,29 @@
           "Search and account flows"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Flutter client",
+          "Supabase authentication",
+          "Profile data",
+          "Search/filter",
+          "Member interface"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Mobile member discovery requires session and profile visibility controls."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate Supabase authentication from application profile access and handle search errors explicitly."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Client filters are not authorization; verify row-level access independently."
+          }
+        ]
       },
       {
         "title": "Document Retrieval & Agentic AI Prototype",
@@ -1055,7 +1445,29 @@
           "Integration with application APIs"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Document corpus",
+          "Extraction and indexing",
+          "Retrieval",
+          "Agent context",
+          "Grounded response"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Retrieval experiments need distinguishable search and answer failures."
+          },
+          {
+            "title": "Design approach",
+            "text": "Track corpus versions, retrieved evidence and model output separately; bound tool calls."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Additional search steps can improve coverage at latency cost; compare against a fixed baseline."
+          }
+        ]
       },
       {
         "title": "Portfolio CMS — Firebase-Backed Editing",
@@ -1088,7 +1500,29 @@
         ],
         "galleryCaption": "Actual browser captures of this portfolio release, not third-party product screens.",
         "demoVideo": "./assets/media/portfolio-walkthrough.webm",
-        "demoVideoCaption": "Silent browser recording: homepage, project search, and architecture case study."
+        "demoVideoCaption": "Silent browser recording: homepage, project search, and architecture case study.",
+        "architecture": [
+          "Reviewed content snapshot",
+          "Build validation",
+          "Static page generation",
+          "Git release",
+          "Cloudflare/Firebase hosting"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Public portfolio content needs repeatable publishing without exposing editor data."
+          },
+          {
+            "title": "Design approach",
+            "text": "Generate static HTML from validated JSON and publish reviewed Git releases; retain old URLs."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Static publication favors reliability over immediate live editing. Test generated consistency and rollback."
+          }
+        ]
       },
       {
         "title": "ShopCMS — E-Commerce SaaS",
@@ -1111,7 +1545,35 @@
         "visibility": "case-study",
         "link": "https://bz.amazetechclans.com",
         "linkLabel": "View platform (sign-in may be required)",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Tenant onboarding",
+          "Organization permissions",
+          "Storefront configuration",
+          "Catalog data",
+          "Published storefront"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Multiple storefronts need organization-specific catalogue and configuration."
+          },
+          {
+            "title": "Design approach",
+            "text": "Scope records and publish operations to tenant identity; separate storefront rendering from administrative access."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Cache keys must include tenant and release identity; test cross-tenant isolation."
+          }
+        ],
+        "gallery": [
+          "./assets/images/evidence/shopcms-public-home.jpg"
+        ],
+        "galleryCaption": "Actual browser capture of the public landing page, December 4, 2026. Marketing content does not independently verify backend capabilities or production metrics.",
+        "demoVideo": "./assets/media/shopcms-public-walkthrough.webm",
+        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown."
       },
       {
         "title": "Nadir — Property & Investment UI",
@@ -1131,7 +1593,29 @@
           "GraphQL data integrations"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Flutter interface",
+          "Account session",
+          "GraphQL query",
+          "Portfolio data",
+          "Account summary"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Investment account views must accurately present API-supplied data."
+          },
+          {
+            "title": "Design approach",
+            "text": "Map GraphQL responses into explicit loading, error and account-summary states."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Financial presentation requires correct units and dates; do not imply investment performance or transaction verification."
+          }
+        ]
       },
       {
         "title": "UI-Driven Platform & CMS Tooling",
@@ -1161,7 +1645,21 @@
           "Published content",
           "Rollback"
         ],
-        "evidenceStatus": "Reusable CMS guidance and selected source parity; installation and deployment are separate."
+        "evidenceStatus": "Reusable CMS guidance and selected source parity; installation and deployment are separate.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Content editor changes need controlled promotion and recovery."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate draft, preview and published versions; validate assets and preserve rollback history."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Reusable patterns still need target-specific migrations and access tests."
+          }
+        ]
       },
       {
         "slug": "jenkins-container-operations",
@@ -1185,7 +1683,29 @@
         ],
         "visibility": "case-study",
         "image": "./assets/images/covers/jenkins-container-operations.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Backup configuration",
+          "Upgrade controller",
+          "Plugin compatibility",
+          "Agent/workspace validation",
+          "Pipeline smoke test"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Controller upgrades can break plugin compatibility and agent permissions."
+          },
+          {
+            "title": "Design approach",
+            "text": "Back up state and configuration, check plugin dependencies and verify workspace and Docker access before promotion."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Rollback compatibility depends on persistent state; test a representative pipeline before declaring recovery."
+          }
+        ]
       },
       {
         "slug": "database-cdc-lab",
@@ -1217,7 +1737,21 @@
           "Consumer",
           "Target reconciliation"
         ],
-        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Snapshots and change streams need consistent ordering and recoverability."
+          },
+          {
+            "title": "Design approach",
+            "text": "Record connector configuration, source positions and target reconciliation; distinguish initial copy from incremental changes."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Delivery semantics and schema changes complicate recovery; verify counts and duplicate handling."
+          }
+        ]
       },
       {
         "slug": "database-migration-recovery",
@@ -1241,7 +1775,29 @@
         ],
         "visibility": "case-study",
         "image": "./assets/images/covers/database-migration-recovery.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Backup inventory",
+          "Target preparation",
+          "Restore or migration",
+          "Integrity checks",
+          "Application smoke test"
+        ],
+        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "A completed backup is not proof that an application can recover."
+          },
+          {
+            "title": "Design approach",
+            "text": "Inventory backups and target prerequisites, restore in an isolated environment and validate schema, data and application connectivity."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Recovery time and data loss depend on actual restore tests; do not infer them from backup success."
+          }
+        ]
       },
       {
         "slug": "local-llm-research",
@@ -1274,7 +1830,21 @@
           "Local model",
           "Evaluation"
         ],
-        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Local inference quality and latency depend on hardware, model and corpus."
+          },
+          {
+            "title": "Design approach",
+            "text": "Record model configuration, input documents and retrieval settings; measure each stage independently."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "CPU inference may trade throughput for local control; compare representative workloads before claiming improvement."
+          }
+        ]
       },
       {
         "slug": "ai-source-library",
@@ -1308,7 +1878,21 @@
           "Integration tests"
         ],
         "evidenceStatus": "Research workspace; source-pin reconciliation remains incomplete.",
-        "github": "https://github.com/Rilan-Dev/ai-reusable-libraries"
+        "github": "https://github.com/Rilan-Dev/ai-reusable-libraries",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Reusable components need clear provenance and dependency boundaries."
+          },
+          {
+            "title": "Design approach",
+            "text": "Pin source references, map capabilities and preserve license context while defining adapter contracts."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Extraction can retain hidden assumptions; verify dependency closure and integration tests."
+          }
+        ]
       },
       {
         "slug": "data-platform-stack",
@@ -1341,7 +1925,21 @@
           "Backup & health checks"
         ],
         "evidenceStatus": "Configuration reviewed; resilience needs environment-specific verification.",
-        "github": "https://github.com/Rilan-Dev/Data-Infrastructure-Stack"
+        "github": "https://github.com/Rilan-Dev/Data-Infrastructure-Stack",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Independent services need predictable storage, startup and recovery."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate service configuration, persistent volumes and health checks; document queue and cache dependencies."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Multiple stores increase operational overhead; test isolated restores and access boundaries."
+          }
+        ]
       },
       {
         "slug": "sql-server-backup-manager",
@@ -1374,7 +1972,21 @@
           "Restore & verify"
         ],
         "evidenceStatus": "Source reviewed; recovery guarantees require restore testing.",
-        "github": "https://github.com/Rilan-Dev/mssql-backup-manager"
+        "github": "https://github.com/Rilan-Dev/mssql-backup-manager",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Cross-server backup transfer must preserve integrity and permissions."
+          },
+          {
+            "title": "Design approach",
+            "text": "Track backup metadata, validate transfer results and verify restore on an authorized target."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "File transfer success does not imply database consistency; test restore compatibility and failure recovery."
+          }
+        ]
       },
       {
         "slug": "tiny-llm-training",
@@ -1407,7 +2019,21 @@
           "Evaluation"
         ],
         "evidenceStatus": "Educational research code; model quality not established.",
-        "github": "https://github.com/Rilan-Dev/Anaconda-LLM-Training"
+        "github": "https://github.com/Rilan-Dev/Anaconda-LLM-Training",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Training experiments require reproducible input data and evaluation."
+          },
+          {
+            "title": "Design approach",
+            "text": "Keep normalization, deduplication, tokenizer training and dataset split explicit; record model configuration."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Training loss alone is not a quality metric; check held-out evaluation and leakage."
+          }
+        ]
       },
       {
         "slug": "callflow-automation",
@@ -1440,7 +2066,21 @@
           "Delivery history"
         ],
         "evidenceStatus": "Repository test report documents 28 checks; simulation-based, not independently rerun.",
-        "github": "https://github.com/Rilan-Dev/whatsapp-call-automation"
+        "github": "https://github.com/Rilan-Dev/whatsapp-call-automation",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Payment state and scheduled messages must remain synchronized."
+          },
+          {
+            "title": "Design approach",
+            "text": "Use provider adapters and deterministic simulation to test schedules, status templates and retry behavior."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Simulation is not real delivery acceptance; require approved recipients and provider-specific verification."
+          }
+        ]
       },
       {
         "slug": "staro-modular-platform",
@@ -1476,7 +2116,21 @@
           "Ingress / monitoring"
         ],
         "evidenceStatus": "Configuration and source inspected; live tenant isolation and resilience are not certified.",
-        "github": "https://github.com/Rilan-Dev/Staro-k8s"
+        "github": "https://github.com/Rilan-Dev/Staro-k8s",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Multi-service SaaS deployments need independent rollout and monitoring boundaries."
+          },
+          {
+            "title": "Design approach",
+            "text": "Organize namespaces, workloads, database pooling, ingress and observability as reviewable manifests."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Namespace separation alone is not tenant isolation; test network policy, identity and data boundaries."
+          }
+        ]
       },
       {
         "slug": "clara-knowledge-assistant",
@@ -1508,7 +2162,21 @@
           "Source collection",
           "Retrieval & answer"
         ],
-        "evidenceStatus": "Private source and README inspected; production quality and voice acceptance not claimed."
+        "evidenceStatus": "Private source and README inspected; production quality and voice acceptance not claimed.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "A selected document must not accidentally retrieve unrelated sources."
+          },
+          {
+            "title": "Design approach",
+            "text": "Bind retrieval to the selected collection; separate parsing, embedding and answer assembly."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Per-document collections simplify source selection but increase lifecycle overhead; test removal and replacement."
+          }
+        ]
       },
       {
         "slug": "talentbridge-platform",
@@ -1538,7 +2206,21 @@
           "Messaging",
           "Provider adapters"
         ],
-        "evidenceStatus": "Private source paths and architecture notes inspected; release readiness not established."
+        "evidenceStatus": "Private source paths and architecture notes inspected; release readiness not established.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Project and contract workflows need reliable access and provider portability."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate authenticated business routes and provider contracts; preserve clear domain state transitions."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Provider swapping needs contract tests; documented interfaces do not establish deployed capability."
+          }
+        ]
       },
       {
         "slug": "visual-application-builder",
@@ -1569,7 +2251,21 @@
           "Project API"
         ],
         "evidenceStatus": "Public source paths inspected; full functionality not independently tested.",
-        "github": "https://github.com/Rilan-Dev/No-Code-Drag-Drop-Application-Builder"
+        "github": "https://github.com/Rilan-Dev/No-Code-Drag-Drop-Application-Builder",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Visual editing needs consistent component state and preview behavior."
+          },
+          {
+            "title": "Design approach",
+            "text": "Keep canvas configuration, component registry and project persistence separate; validate generated properties."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Preview success does not imply deployable output; test unsupported components and invalid project state."
+          }
+        ]
       },
       {
         "slug": "fabric-fusion-commerce",
@@ -1599,7 +2295,21 @@
           "Order workflow"
         ],
         "evidenceStatus": "Public source inspected; no transaction acceptance evidence.",
-        "github": "https://github.com/Rilan-Dev/Fabric-Fusion-Web-App"
+        "github": "https://github.com/Rilan-Dev/Fabric-Fusion-Web-App",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Commerce UI must balance product discovery and checkout clarity."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate catalogue components, filters, gallery and checkout state; treat showroom as optional presentation."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "3D rendering adds device cost; test fallback and accessibility. No real transaction acceptance asserted."
+          }
+        ]
       }
     ]
   },
@@ -1612,7 +2322,7 @@
         "date": "2026-12-04",
         "image": "./assets/images/covers/editorial-reliable-retrieval-ai-applications.svg",
         "excerpt": "A practical approach to building RAG features that can be evaluated and trusted.",
-        "content": "# Designing AI retrieval for real applications\n\nIn applied AI engineering, a convincing answer is not enough. A retrieval system must return useful source material, make uncertainty visible and be testable against real questions.\n\n## Start with the source\n\nDefine ingestion boundaries, document ownership and access rules before tuning prompts. Use the same permission checks for retrieved knowledge that your application uses for other data.\n\n## Measure retrieval, not just presentation\n\nCreate a small set of realistic questions. Check source relevance, citation support, answer correctness and latency independently. A stylistically polished answer is not evidence that retrieval worked.\n\n## Make operations visible\n\nRecord the difference between provider time, retrieval time and application processing time. Protect credentials, bound document sizes and preserve error detail in secure logs.\n\nThis is the engineering approach I use when thinking about RAG-enabled product workflows."
+        "content": "# Designing AI retrieval for real applications\n\nIn applied AI engineering, a convincing answer is not enough. A retrieval system must return useful source material, make uncertainty visible and be testable against real questions.\n\n## Start with the source\n\nDefine ingestion boundaries, document ownership and access rules before tuning prompts. Use the same permission checks for retrieved knowledge that your application uses for other data.\n\n## Measure retrieval, not just presentation\n\nCreate a small set of realistic questions. Check source relevance, citation support, answer correctness and latency independently. A stylistically polished answer is not evidence that retrieval worked.\n\n## Make operations visible\n\nRecord the difference between provider time, retrieval time and application processing time. Protect credentials, bound document sizes and preserve error detail in secure logs.\n\nThis is the engineering approach I use when thinking about RAG-enabled product workflows.\n\n## Define the corpus and evidence contract\nBefore indexing, record the document version, ownership and stable passage identifiers. Preserve page or section information during extraction. Keep access checks at query time even when indexing used an authorized identity.\n\n## Evaluate retrieval and generation separately\nCreate questions with known supporting passages, ambiguous questions and questions outside the corpus. Record recall, citation accuracy, unsupported answers and latency. Compare changes against the same corpus and fixtures.\n\n## Test failure and deletion\nExercise malformed files, duplicate uploads, unavailable embedding providers and document deletion. Verify that removed passages cannot be returned from caches. Release only after representative users can trace an answer back to its evidence."
       },
       {
         "title": "A release checklist for small full-stack teams",
@@ -1621,7 +2331,7 @@
         "date": "2026-12-04",
         "image": "./assets/images/covers/editorial-release-checklist-full-stack-teams.svg",
         "excerpt": "Production is a workflow, not just a green deployment badge.",
-        "content": "# Shipping responsibly as a small team\n\nA successful build proves that code compiled. It does not prove that a user can complete the core journey.\n\n## Separate test and production configuration\n\nKeep environment variables, service access and database migrations explicit. Verify that preview, staging and production use the correct resources.\n\n## Test what matters to people\n\nCheck keyboard and mobile navigation, images, contact flows, authentication boundaries and realistic slow-network behavior. Use real error states, not only happy-path screenshots.\n\n## Keep a rollback path\n\nRecord the commit, validate the release, retain working artifacts and know how to revert. Public content and configuration deserve the same discipline as application code."
+        "content": "# Shipping responsibly as a small team\n\nA successful build proves that code compiled. It does not prove that a user can complete the core journey.\n\n## Separate test and production configuration\n\nKeep environment variables, service access and database migrations explicit. Verify that preview, staging and production use the correct resources.\n\n## Test what matters to people\n\nCheck keyboard and mobile navigation, images, contact flows, authentication boundaries and realistic slow-network behavior. Use real error states, not only happy-path screenshots.\n\n## Keep a rollback path\n\nRecord the commit, validate the release, retain working artifacts and know how to revert. Public content and configuration deserve the same discipline as application code.\n\n## Prepare an artifact\nPin the source revision and dependencies, run unit and integration checks, and record required configuration names without secret values. Validate schema changes against representative data and decide how rollback will work before changing production.\n\n## Promote and observe\nDeploy the identical reviewed artifact to staging. Check authentication, key user flows, asset loading, readiness and error responses. Distinguish gateway connectivity from application behavior.\n\n## Recovery and handover\nRecord the deployed revision, smoke-test results and rollback owner. Rehearse restoration of compatible data and application versions. Treat a passing build as one gate, not as proof of operational readiness."
       },
       {
         "title": "Responsive UX is more than flexible grids",
@@ -1630,7 +2340,7 @@
         "date": "2026-12-04",
         "image": "./assets/images/covers/editorial-responsive-ux-flexible-grids.svg",
         "excerpt": "Accessibility, resilience and content hierarchy are core parts of adaptive design.",
-        "content": "# Building interfaces that adapt to real people\n\nResponsive layouts must handle text wrapping, keyboard focus, touch targets, unknown content length and slower devices—not just common screen widths.\n\nI start with content hierarchy and semantic HTML, then check mobile navigation and interaction patterns. The interface should work without hover, avoid unexpected motion and preserve visible focus when navigating by keyboard.\n\nI treat remote images as unreliable dependencies: descriptive alternatives, controlled dimensions and local fallbacks keep a page usable during external outages.\n\nFinally, I verify actual browser behavior. A CSS breakpoint is a hypothesis until it has been tested in the interface."
+        "content": "# Building interfaces that adapt to real people\n\nResponsive layouts must handle text wrapping, keyboard focus, touch targets, unknown content length and slower devices—not just common screen widths.\n\nI start with content hierarchy and semantic HTML, then check mobile navigation and interaction patterns. The interface should work without hover, avoid unexpected motion and preserve visible focus when navigating by keyboard.\n\nI treat remote images as unreliable dependencies: descriptive alternatives, controlled dimensions and local fallbacks keep a page usable during external outages.\n\nFinally, I verify actual browser behavior. A CSS breakpoint is a hypothesis until it has been tested in the interface.\n\n## Start with content\nUse semantic landmarks, headings and natural reading order before adding visual grids. Avoid fixed card heights when content varies. Reserve image space to prevent layout shifts, and let long labels wrap.\n\n## Test interactions\nAt narrow and wide widths, check keyboard tab order, visible focus, touch targets, zoom and overflow. Ensure filtering has a meaningful empty state and that back navigation restores the intended view.\n\n## Keep motion optional\nHonor reduced-motion settings and never hide content permanently while waiting for an animation. Test with JavaScript disabled where possible. Automated accessibility checks help identify problems but do not replace screen-reader testing."
       },
       {
         "slug": "graph-agentic-rag",
@@ -1647,7 +2357,7 @@
         "category": "Infrastructure",
         "date": "2026-12-04",
         "excerpt": "Containerized apps, reverse proxies and public HTTPS.",
-        "content": "## Architecture\nAn outbound tunnel forwards traffic from a public hostname to a reverse proxy and then the intended application.\n\n## Verify every hop\nCheck local health, proxy reachability, tunnel status and public HTTPS. Forwarded host and scheme matter for authentication redirects.\n\n## Operations\nRestrict admin endpoints, document rollback and avoid publishing private network details.",
+        "content": "## Architecture\nAn outbound tunnel forwards traffic from a public hostname to a reverse proxy and then the intended application.\n\n## Verify every hop\nCheck local health, proxy reachability, tunnel status and public HTTPS. Forwarded host and scheme matter for authentication redirects.\n\n## Operations\nRestrict admin endpoints, document rollback and avoid publishing private network details.\n\n## Trace the request path\nDocument the public hostname, tunnel ingress rule, reverse proxy and target service as distinct layers. Verify TLS and hostname routing independently. Avoid publishing a private service directly merely to make a failing tunnel appear healthy.\n\n## Diagnose by layer\nUse a known health endpoint and compare the origin response with the public response. Check that the response belongs to the intended application, not a default proxy page. Review logs without exposing credentials.\n\n## Release verification\nTest direct URLs, assets and application-specific routes. Verify access restrictions and confirm that unrelated hostnames continue to work. Keep a known-good routing configuration for rollback.",
         "image": "./assets/images/covers/editorial-cloudflare-tunnel-publishing.svg"
       },
       {
@@ -1656,7 +2366,7 @@
         "category": "DevOps",
         "date": "2026-12-04",
         "excerpt": "Lessons from diagnosing DNS, forwarding and NAT.",
-        "content": "## Diagnose in layers\nCompare host connectivity, container IP connectivity and DNS resolution. Inspect forwarding and NAT rules before changing applications.\n\n## Root cause pattern\nDocker bridge networks normally rely on forwarding and masquerading. Firewall changes can break outgoing connectivity.\n\n## Recovery\nBack up firewall rules, coordinate security tools with container networking and verify outbound access.",
+        "content": "## Diagnose in layers\nCompare host connectivity, container IP connectivity and DNS resolution. Inspect forwarding and NAT rules before changing applications.\n\n## Root cause pattern\nDocker bridge networks normally rely on forwarding and masquerading. Firewall changes can break outgoing connectivity.\n\n## Recovery\nBack up firewall rules, coordinate security tools with container networking and verify outbound access.\n\n## Identify the failing boundary\nDetermine whether name resolution, container-to-container connectivity, host forwarding or upstream access fails. Compare network membership and DNS configuration against a known-good service before changing firewall or routing rules.\n\n## Make changes reversible\nCapture relevant configuration and establish a recovery route before modifying networking. Avoid indiscriminately flushing firewall tables or restarting all containers on a shared host. Change one layer at a time and record the result.\n\n## Verify the service\nCheck application health, DNS resolution and representative outbound dependencies from the affected container. Confirm neighboring services still work. Distinguish a temporary recovery from a reproducible configuration fix.",
         "image": "./assets/images/covers/editorial-docker-network-recovery.svg"
       },
       {
@@ -1665,7 +2375,7 @@
         "category": "DevOps",
         "date": "2026-12-04",
         "excerpt": "Plugin compatibility, workspace permissions and recovery.",
-        "content": "## Before upgrade\nInventory the core, persistent volumes, plugins and configuration-as-code. Back up and confirm a restore path.\n\n## Diagnose failures\nCheck plugin constraints and logs. Verify workspace ownership and Docker socket permissions separately; socket access is privileged.\n\n## Acceptance\nTest login, job configuration, a controlled build and rollback readiness.",
+        "content": "## Before upgrade\nInventory the core, persistent volumes, plugins and configuration-as-code. Back up and confirm a restore path.\n\n## Diagnose failures\nCheck plugin constraints and logs. Verify workspace ownership and Docker socket permissions separately; socket access is privileged.\n\n## Acceptance\nTest login, job configuration, a controlled build and rollback readiness.\n\n## Plan the upgrade\nInventory the current controller version, installed plugins and persistent state. Back up the controller configuration and verify the backup can be read. Review plugin compatibility before selecting an upgrade path.\n\n## Validate a representative job\nCheck agent connectivity, workspace ownership and required build tools. Exercise a non-production job that uses the same source checkout and artifact steps as a real pipeline. Avoid granting unrestricted Docker access as a shortcut.\n\n## Recover and document\nKeep the previous image and compatible backup available. If an upgrade changes persistent state, confirm rollback compatibility before reverting. Record plugin and configuration changes alongside the tested pipeline result.",
         "image": "./assets/images/covers/editorial-jenkins-lts-upgrade.svg"
       },
       {
@@ -1674,7 +2384,7 @@
         "category": "Infrastructure",
         "date": "2026-12-04",
         "excerpt": "Node connectivity, overlay networking, ingress and TLS.",
-        "content": "## Network layers\nConfirm node connectivity and interface selection, then cross-node pod traffic, service discovery and DNS before ingress.\n\n## Hybrid networks\nWireGuard can provide private transport. Route selection, MTU and forwarding must agree with the CNI.\n\n## Acceptance\nVerify scheduling across nodes, service routing and certificate renewal. One request does not establish high availability.",
+        "content": "## Network layers\nConfirm node connectivity and interface selection, then cross-node pod traffic, service discovery and DNS before ingress.\n\n## Hybrid networks\nWireGuard can provide private transport. Route selection, MTU and forwarding must agree with the CNI.\n\n## Acceptance\nVerify scheduling across nodes, service routing and certificate renewal. One request does not establish high availability.\n\n## Separate node and overlay connectivity\nConfirm each node can reach its intended private peer and control-plane endpoint. Then check pod routes, service DNS and the CNI overlay. A successful node ping does not establish cross-node pod connectivity.\n\n## Validate ingress and policy\nUse a small test workload to check service routing and readiness. Confirm that ingress resolves the correct backend and TLS certificate. Review network policy and identity independently of connectivity.\n\n## Test recovery\nExercise pod restart and node interruption in a safe environment. Check MTU-sensitive traffic and DNS after recovery. Document observed results rather than assuming a healthy dashboard proves every application path.",
         "image": "./assets/images/covers/editorial-kubernetes-wireguard.svg"
       },
       {
@@ -1683,7 +2393,7 @@
         "category": "Data Engineering",
         "date": "2026-12-04",
         "excerpt": "Research on snapshots, change streams and connector recovery.",
-        "content": "## Design\nAn initial snapshot and ongoing log-based stream need a well-defined handover. Use stable event keys and durable offsets.\n\n## Recovery\nDesign idempotent consumers, schema evolution and replay. Group pipelines by domain where appropriate.\n\n## Validate\nCheck connector health, insert/update/delete behavior, restart recovery and reconciliation.",
+        "content": "## Design\nAn initial snapshot and ongoing log-based stream need a well-defined handover. Use stable event keys and durable offsets.\n\n## Recovery\nDesign idempotent consumers, schema evolution and replay. Group pipelines by domain where appropriate.\n\n## Validate\nCheck connector health, insert/update/delete behavior, restart recovery and reconciliation.\n\n## Define the initial state\nChoose the source tables and stable record keys, then decide how the initial snapshot relates to the ongoing change stream. Document schema compatibility and the target representation before enabling synchronization.\n\n## Handle duplicates and evolution\nConsumers should tolerate replay using stable keys and idempotent application logic. Track offsets and distinguish connector recovery from target recovery. Test updates, deletes and schema changes with disposable data.\n\n## Reconcile independently\nCompare source and target counts and representative record values at a known checkpoint. Interrupt the connector and verify recovery without losing or duplicating effects. Report measured lag only for the tested environment.",
         "image": "./assets/images/covers/editorial-kafka-debezium-cdc.svg"
       },
       {
@@ -1692,7 +2402,7 @@
         "category": "Data Engineering",
         "date": "2026-12-04",
         "excerpt": "A recovery-oriented approach to RMAN migration.",
-        "content": "## Plan first\nRecord versions, target compatibility, backup scope and recovery objectives. Choose physical or logical migration according to requirements.\n\n## Validate recovery\nRestore in isolation, check database startup, grants and representative data counts. A successful backup is not proof of recovery.\n\n## Operations\nProtect backups and repeat tests after significant changes.",
+        "content": "## Plan first\nRecord versions, target compatibility, backup scope and recovery objectives. Choose physical or logical migration according to requirements.\n\n## Validate recovery\nRestore in isolation, check database startup, grants and representative data counts. A successful backup is not proof of recovery.\n\n## Operations\nProtect backups and repeat tests after significant changes.\n\n## Define recovery requirements\nRecord the database version, backup inventory, recovery point and target prerequisites. Check that backups and archived logs are readable and retain the original backup until the migration has been validated.\n\n## Restore in isolation\nUse a separate target and verify that storage, permissions and database configuration are compatible. Follow the approved recovery procedure; do not overwrite the source or assume a backup copy is sufficient.\n\n## Accept the restored database\nVerify object counts, representative records, database consistency and application connectivity. Record the actual recovery point and elapsed recovery time. If a check fails, retain evidence and repeat from a known backup.",
         "image": "./assets/images/covers/editorial-oracle-recovery.svg"
       },
       {
@@ -1701,7 +2411,7 @@
         "category": "DevOps",
         "date": "2026-12-04",
         "excerpt": "A deployment rejection can reveal incorrect repository identity.",
-        "content": "## Identify the mismatch\nInspect the commit author and hosting project access configuration before assuming a build failure.\n\n## Prevent recurrence\nUse repository-specific Git identity for different organizations. Verify the author before pushing.\n\n## Correct safely\nPrefer an authorized new commit or an agreed correction process; avoid rewriting shared history without coordination.",
+        "content": "## Identify the mismatch\nInspect the commit author and hosting project access configuration before assuming a build failure.\n\n## Prevent recurrence\nUse repository-specific Git identity for different organizations. Verify the author before pushing.\n\n## Correct safely\nPrefer an authorized new commit or an agreed correction process; avoid rewriting shared history without coordination.\n\n## Separate identity from deployment authorization\nA Git author name and email describe a commit; they do not grant access to a deployment project. Check the repository connection, team membership and commit author association independently.\n\n## Correct the workflow\nUse the intended account and repository-scoped identity for new commits. Avoid rewriting shared history to repair a deployment unless the team explicitly approves it. Keep tokens out of repository configuration.\n\n## Verify the release\nCreate a reviewed commit or pull request, inspect its CI results and verify the resulting preview belongs to the intended project. Distinguish permission failures from build errors and document the actual deployment revision.",
         "image": "./assets/images/covers/editorial-vercel-git-identity.svg"
       },
       {
@@ -1719,7 +2429,7 @@
         "category": "DevOps",
         "date": "2026-12-04",
         "excerpt": "Lessons from designing browser-control interfaces and durable lifecycle state.",
-        "content": "## Separate responsibilities\nThe browser owns live tabs and runtime handles. A durable control plane owns session records and lifecycle decisions. Route REST, MCP and UI commands through one application layer.\n\n## Reconcile\nUse state transitions and durable events, then reconcile after interruptions. Test leases, expiry and reconnection without disrupting unrelated sessions.",
+        "content": "## Separate responsibilities\nThe browser owns live tabs and runtime handles. A durable control plane owns session records and lifecycle decisions. Route REST, MCP and UI commands through one application layer.\n\n## Reconcile\nUse state transitions and durable events, then reconcile after interruptions. Test leases, expiry and reconnection without disrupting unrelated sessions.\n\n## Define the session contract\nRepresent each browser session with a durable identifier and explicit lifecycle state. Live tabs and process handles are runtime observations, not permanent records. Separate control-plane authorization from the browser transport.\n\n## Design for interruption\nA command may succeed in the browser while its response is lost. Assign operation IDs, reconcile actual runtime state and avoid replaying submissions blindly. Use lease expiry and scoped cleanup without disrupting unrelated sessions.\n\n## Test real browser behavior\nExercise navigation, popup discovery, controlled inputs and reconnects. Compare command responses with DOM or screenshot evidence. Distinguish managed-browser results from local-browser results and keep physical-device acceptance separate.",
         "image": "./assets/images/covers/editorial-browser-control-plane.svg"
       },
       {
@@ -1737,7 +2447,7 @@
         "category": "AI Research",
         "date": "2026-12-04",
         "excerpt": "A research workflow for extracting useful capabilities without losing license and dependency context.",
-        "content": "## Research references\nOpenHands, OpenCode and DeepSeek harness prototypes are useful comparison subjects, not evidence of original authorship. Record upstream version and license before reuse.\n\n## Extraction\nMap capabilities, dependency closure and adapter contracts. Keep source-specific notes and tests alongside reusable interfaces. Recheck unresolved source pins before promotion.",
+        "content": "## Research references\nOpenHands, OpenCode and DeepSeek harness prototypes are useful comparison subjects, not evidence of original authorship. Record upstream version and license before reuse.\n\n## Extraction\nMap capabilities, dependency closure and adapter contracts. Keep source-specific notes and tests alongside reusable interfaces. Recheck unresolved source pins before promotion.\n\n## Create an evidence ledger\nRecord the upstream project, revision, license and capability being studied. Distinguish reference material, independently authored adapters and copied components. Do not assume a public repository grants unlimited redistribution rights.\n\n## Extract the smallest useful contract\nMap required inputs, outputs, dependencies and platform assumptions. Favor interfaces and tests over copying an entire subsystem. Check whether dependencies include native binaries or external services that change the deployment model.\n\n## Maintain the library\nPin reference versions and review updates before merging them into integration code. Test each adapter in isolation and in a representative application. Document unresolved source pins and license questions rather than claiming a complete reusable platform.",
         "image": "./assets/images/covers/editorial-source-library-provenance.svg"
       },
       {
@@ -1746,7 +2456,7 @@
         "category": "AI Research",
         "date": "2026-12-04",
         "excerpt": "Dataset hygiene, tokenization and evaluation before training claims.",
-        "content": "## Data\nNormalize and deduplicate text, split train and evaluation sets, and document sources. A tokenizer should be trained and evaluated separately.\n\n## Training\nRecord model configuration, seed and training environment. Evaluate on held-out data and report actual measurements rather than inferring quality from loss alone.",
+        "content": "## Data\nNormalize and deduplicate text, split train and evaluation sets, and document sources. A tokenizer should be trained and evaluated separately.\n\n## Training\nRecord model configuration, seed and training environment. Evaluate on held-out data and report actual measurements rather than inferring quality from loss alone.\n\n## Make data preparation reproducible\nRecord corpus origin and permitted use. Normalize and deduplicate before splitting data; keep evaluation material out of the training set. Save tokenizer settings and the dataset revision used by each run.\n\n## Track model and environment\nRecord architecture, seed, batch configuration and hardware. Separate tokenization issues from training failures and log resource usage. For a small educational model, choose experiments that the available hardware can complete reliably.\n\n## Evaluate beyond loss\nUse held-out examples and compare against a fixed baseline. Check for memorization, leakage and poor generalization. Report model size and actual measured results; do not infer production-level capability from a successful training script.",
         "image": "./assets/images/covers/editorial-llm-training-lab.svg"
       },
       {
@@ -1755,7 +2465,7 @@
         "category": "AI Engineering",
         "date": "2026-12-04",
         "excerpt": "Test scheduling and provider contracts before enabling real communications.",
-        "content": "## Keep tests isolated\nA scheduling system should exercise payment-state changes, reminder templates, time zones and retry behavior against deterministic fake providers. Avoid sending real messages or placing calls in automated tests.\n\n## Provider contract\nValidate input, idempotency keys, status normalization and failure paths. Real delivery is a separate acceptance gate with approved test recipients.\n\n## Evidence\nTrack test runs and record whether each result is simulated or live. A passing simulation does not establish production delivery.",
+        "content": "## Keep tests isolated\nA scheduling system should exercise payment-state changes, reminder templates, time zones and retry behavior against deterministic fake providers. Avoid sending real messages or placing calls in automated tests.\n\n## Provider contract\nValidate input, idempotency keys, status normalization and failure paths. Real delivery is a separate acceptance gate with approved test recipients.\n\n## Evidence\nTrack test runs and record whether each result is simulated or live. A passing simulation does not establish production delivery.\n\n## Design the fake provider\nA deterministic fake should reproduce request validation, stable message identifiers, success and selected failures without contacting real recipients. Keep its configuration separate from live credentials.\n\n## Exercise workflow boundaries\nTest scheduling across time zones, payment-state transitions, retries and cancellation. Verify that a repeated event does not produce duplicate delivery. Record simulated status separately from provider-confirmed status.\n\n## Promote deliberately\nUse approved test recipients and an isolated environment for real delivery checks. Verify provider authentication, webhook signatures and failure handling. A simulation report demonstrates workflow behavior, not real carrier or messaging availability.",
         "image": "./assets/images/covers/editorial-simulation-first-integrations.svg"
       },
       {
@@ -1764,7 +2474,7 @@
         "category": "Infrastructure",
         "date": "2026-12-04",
         "excerpt": "Namespaces, deployment manifests, policies, ingress and observability.",
-        "content": "## Separate infrastructure concerns\nKeep application workloads, database configuration, ingress and observability in independently reviewable manifests. Apply resource boundaries and workload identities deliberately.\n\n## Release workflow\nReview changes in Git, reconcile with a deployment controller and verify health after promotion. Test rollback with compatible database changes.\n\n## Tenant isolation\nA namespace by itself is not a hard security boundary. Test network policy, identity, data ownership and resource limits separately.",
+        "content": "## Separate infrastructure concerns\nKeep application workloads, database configuration, ingress and observability in independently reviewable manifests. Apply resource boundaries and workload identities deliberately.\n\n## Release workflow\nReview changes in Git, reconcile with a deployment controller and verify health after promotion. Test rollback with compatible database changes.\n\n## Tenant isolation\nA namespace by itself is not a hard security boundary. Test network policy, identity, data ownership and resource limits separately.\n\n## Structure manifests by responsibility\nKeep application workloads, database configuration, network policy and ingress independently reviewable. Associate each change with a versioned Git revision and a clear deployment target.\n\n## Reconcile and observe\nCompare declared state with running state. Monitor readiness, resource consumption and relevant application signals. Alert on drift and failed reconciliation; avoid assuming a healthy deployment controller proves business workflows work.\n\n## Validate isolation and rollback\nUse separate test tenants to check authorization, network access and data ownership. Rehearse rollback with compatible schemas and configuration. Record the observed result, not just the manifest status.",
         "image": "./assets/images/covers/editorial-tenant-gitops.svg"
       },
       {
@@ -1773,7 +2483,7 @@
         "category": "Full-stack Engineering",
         "date": "2026-12-04",
         "excerpt": "Design content editing around preview, publish and recovery.",
-        "content": "## Separate content states\nEditors need a draft and preview path distinct from the public release. Public visitors should consume a versioned, validated snapshot.\n\n## Publish deliberately\nRequire authorization, validate referenced assets and preserve version history. Promote the intended release atomically where possible.\n\n## Recovery\nRestore a known-good version without rewriting unrelated content. Verify cache invalidation, public access and the editor workflow after publication.",
+        "content": "## Separate content states\nEditors need a draft and preview path distinct from the public release. Public visitors should consume a versioned, validated snapshot.\n\n## Publish deliberately\nRequire authorization, validate referenced assets and preserve version history. Promote the intended release atomically where possible.\n\n## Recovery\nRestore a known-good version without rewriting unrelated content. Verify cache invalidation, public access and the editor workflow after publication.\n\n## Model content states\nRepresent drafts, validated releases and the currently published version separately. Attach asset references and editor identity to a revision. Prevent preview content from becoming public simply through an ordinary save.\n\n## Publish as an explicit operation\nValidate required fields, asset paths and authorization before promoting a release. Keep the public route tied to a specific version and avoid partially updating related content. Check that caches expose the intended revision.\n\n## Recover and audit\nKeep a history of published versions and verify restore against representative pages. A rollback should select a known-good version without deleting later drafts. Test unauthorized publication and concurrent editing in a safe environment.",
         "image": "./assets/images/covers/editorial-versioned-cms.svg"
       }
     ]

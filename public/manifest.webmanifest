@@ -1,0 +1,23 @@
+{
+  "name": "Mohammed Rilan J — Engineering portfolio",
+  "short_name": "Rilan Portfolio",
+  "start_url": "/hire.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101b27",
+  "theme_color": "#101b27",
+  "icons": [
+    {
+      "src": "/assets/images/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

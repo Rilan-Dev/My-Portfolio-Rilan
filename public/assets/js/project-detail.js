@@ -131,7 +131,11 @@ function renderCaseStudy(project, projects) {
     const flow = create("ol", "architecture-flow");
     for (const [i, step] of project.architecture.entries()) {
       const item = create("li", "architecture-step");
-      item.append(create("span", "architecture-number", String(i + 1).padStart(2, "0")), create("span", "", step));
+      const detail = create("details", "architecture-stage");
+      const summary = create("summary", "", step);
+      const relation = (i ? "Receives from " + project.architecture[i-1] + ". " : "Entry point. ") + (i+1 < project.architecture.length ? "Next stage: " + project.architecture[i+1] + "." : "Final stage.");
+      detail.append(summary, create("p", "architecture-caption", relation));
+      item.append(create("span", "architecture-number", String(i + 1).padStart(2, "0")), detail);
       flow.append(item);
     }
     section.append(flow);
@@ -181,7 +185,7 @@ function renderCaseStudy(project, projects) {
   }
   document.title = project.title + " | Mohammed Rilan J";
   const canonical = document.querySelector("link[rel=canonical]");
-  if (canonical) canonical.href = "https://portfolio.mohammedrilan-ksa.workers.dev/work/" + encodeURIComponent(project.slug) + ".html";
+  if (canonical) canonical.href = "https://portfolio.mohammedrilan-ksa.workers.dev/work/" + encodeURIComponent(project.slug);
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = project.description || "Engineering case study";
 }

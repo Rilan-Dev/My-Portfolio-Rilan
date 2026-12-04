@@ -1,0 +1,34 @@
+Mohammed Rilan J
+Full-Stack / SaaS Engineer
+mohammedrilan.ksa@gmail.com | +971 58 830 1156 | Dubai, United Arab Emirates
+https://portfolio.mohammedrilan-ksa.workers.dev
+https://github.com/Rilan-Dev
+
+PROFESSIONAL SUMMARY
+Full-stack engineering across React and Next.js applications, backend APIs, multi-tenant business systems, reusable interfaces and release operations.
+
+EXPERIENCE
+Full Stack & AI Engineer — SMTS Contracting LLC
+June 2026 — Present · UAE (remote)
+Full-stack web applications, configurable business CMS, UI enhancements, Next.js/Vercel migrations, separated UAT/production environments and deployment operations.
+
+Full Stack, Mobile & AI Developer — Amaze-Tech Clans Ltd
+Through June 2026 · India
+Client web/mobile applications and API integrations across SaaS, logistics, AI, e-commerce and enterprise systems using Flutter, React/Next.js, Django/Laravel/.NET and Docker-based operations.
+
+Freelance Mobile & Web Developer
+June 2022 — December 2023 · Contract
+Android Kotlin/Java, Flutter and web applications with Firebase/MySQL, authentication, API integrations and delivery support; overlaps with salaried work.
+
+SELECTED ENGINEERING WORK
+SMTS Digital Platforms & Content Management — Full-stack and deployment contributions. Content-management and portfolio workflows; Responsive layouts and reusable UI
+EquiTenant — Multi-Tenant SaaS Platform — Backend and web platform contributions. Tenant and organization separation; Catalog and workflow configuration
+TalentBridge — Business and Talent Workflows — Full-stack application architecture and research. Business dashboard and project workflows; Contract and messaging interfaces
+Dynamic UI Render — Application Runtime — Full-stack AI platform engineering. Runtime module loading and dependency registry; Provider discovery and model integration
+
+TECHNICAL SKILLS
+TypeScript, JavaScript, Python, React, Next.js, HTML, CSS
+Django REST Framework, Node.js, PostgreSQL, MySQL, REST, Docker, Git
+
+EDUCATION
+Karaikal Polytechnic College of Engineering | 2019 — 2022 | Diploma in Information Technology · Karaikal, Puducherry, India.

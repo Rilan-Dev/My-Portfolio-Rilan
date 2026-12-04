@@ -180,3 +180,5 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3,h4{font-family:var(--display);letter-spac
 .architecture-section{margin-top:30px;border-top:1px solid var(--border);padding-top:5px}.architecture-flow{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:17px}.architecture-step{position:relative;display:flex;gap:14px;align-items:center;padding:14px;border:1px solid #405467;border-radius:12px;background:#10202d;color:#f6f8fb;line-height:1.5;overflow-wrap:anywhere}.architecture-step:not(:last-child):after{content:"";position:absolute;left:25px;bottom:-18px;height:17px;border-left:2px solid #83ddc9}.architecture-number{color:#83ddc9;font-family:monospace;flex-shrink:0}.architecture-caption{font-size:13px!important;color:var(--muted)}
 
 .case-demo-video{display:block;width:100%;max-width:900px;margin:16px auto;border:1px solid var(--border);border-radius:14px;background:#0b111b}.case-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+
+.architecture-stage{width:100%}.architecture-stage summary{cursor:pointer;min-height:32px}.architecture-stage p{margin:8px 0 0}
