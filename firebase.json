@@ -8,29 +8,11 @@
     ],
     "rewrites": [
       {
-        "source": "/blog",
-        "destination": "/blog.html"
-      },
-      {
         "source": "/blog/**",
         "destination": "/blog.html"
-      },
-      {
-        "source": "/blog.html",
-        "destination": "/blog.html"
-      },
-      {
-        "source": "**",
-        "destination": "/index.html"
       }
     ],
-    "redirects": [
-      {
-        "source": "/admin",
-        "destination": "/admin.html",
-        "type": 301
-      }
-    ],
+    "redirects": [],
     "headers": [
       {
         "source": "**",
@@ -97,7 +79,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cleanUrls": true
   },
   "storage": {
     "rules": "storage.rules"

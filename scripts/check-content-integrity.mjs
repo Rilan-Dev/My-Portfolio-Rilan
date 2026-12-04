@@ -90,7 +90,8 @@ for (const [i,p] of nonEmptyList(data.portfolio?.projects,"portfolio.projects").
   localAsset(p.image,tag + ".image");
   for (const [j,t] of nonEmptyList(p.technologies,tag + ".technologies").entries()) present(t,tag + ".technologies[" + j + "]");
   for (const [j,f] of nonEmptyList(p.features,tag + ".features").entries()) present(f,tag + ".features[" + j + "]",15);
-  if (p.architecture) nonEmptyList(p.architecture,tag + ".architecture").forEach((step,j)=>present(step,tag + ".architecture[" + j + "]"));
+  nonEmptyList(p.architecture,tag + ".architecture").forEach((step,j)=>present(step,tag + ".architecture[" + j + "]"));
+  for (const n of nonEmptyList(p.engineeringNotes,tag + ".engineeringNotes")) {present(n.title,tag + ".engineeringNotes.title");present(n.text,tag + ".engineeringNotes.text",25);}
   if (p.gallery) nonEmptyList(p.gallery,tag + ".gallery").forEach((src,j)=>localAsset(src,tag + ".gallery[" + j + "]"));
   if (p.demoVideo) localAsset(p.demoVideo,tag + ".demoVideo");
   // A private demo/source must be OMITTED, never replaced with a fake or dead URL.
@@ -107,6 +108,7 @@ for (const [i,p] of nonEmptyList(data.blog?.posts,"blog.posts").entries()) {
   check(!blogSlugs.has(p.slug),tag + " duplicates a slug");blogSlugs.add(p.slug);
   check(!Number.isNaN(Date.parse(p.date)),tag + " has an invalid date");
   localAsset(p.image,tag + ".image");
+  check(String(p.content || "").trim().split(/\s+/).length >= 150,tag + " must contain substantive technical guidance");
 }
 
 // Empty unpublished datasets (testimonials/clients) are allowed ONLY when there is
