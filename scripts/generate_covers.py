@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape
 ROOT=Path(__file__).resolve().parents[1]
 P=ROOT/"public/assets/images/covers"
 P.mkdir(parents=True,exist_ok=True)
-DATA=ROOT/"public/data/exported-portfolio.json"
+DATA=ROOT/"data/exported-portfolio.json"
 data=json.loads(DATA.read_text())
 PAL={
 "platform":("#122636","#17404B","#83DDC9","#98BFE7"),

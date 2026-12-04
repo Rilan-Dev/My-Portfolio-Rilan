@@ -1,0 +1,735 @@
+[
+  {
+    "name": "Prerendered route /resume-ats",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /resume",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /hire",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /cv/ai",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /privacy",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /contact",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /cv/mobile",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /cv/fullstack",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /cv/devops",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/dynamic-ui-runtime",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/hybrid-kubernetes",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/nexahub",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/school-management",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/megzy-customer",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/shopcms",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/database-migration-recovery",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/camofox-control-center",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/tiny-llm-training",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/visual-application-builder",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/graph-agentic-rag",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/kafka-debezium-cdc",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/runtime-publishing",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/versioned-cms",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/cv/fullstack",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/dynamic-ui-runtime",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/hybrid-kubernetes",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/bridgehead-infrastructure",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/nexahub",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/school-management",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/doable-ai-builder",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/clara-ai-platform",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/megzy-customer",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/shopcms",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/database-migration-recovery",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/tiny-llm-training",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/nexa-personal-assistant",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/visual-application-builder",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/graph-agentic-rag",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/kafka-debezium-cdc",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/enterprise-data-governance",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/runtime-publishing",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/cloudflare-home-server",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/versioned-cms",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/smts-cms",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/cyberbullying-ai",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/megzy-admin",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/portfolio-cms",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/database-cdc-lab",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/sql-server-backup-manager",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/talentbridge-platform",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/responsive-ux-flexible-grids",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/kubernetes-wireguard",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/twsl-logistics",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/browser-control-plane",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/tenant-gitops",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/ai-comms-agent",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/resume-ats",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/cv/ai",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/doable-ai-builder",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/enterprise-data-governance",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/smts-cms",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/cyberbullying-ai",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/megzy-admin",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/portfolio-cms",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/mtton-erp",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/database-cdc-lab",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/sql-server-backup-manager",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/equitenant",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/star-city-interiors",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/talentbridge-platform",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/responsive-ux-flexible-grids",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/kubernetes-wireguard",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/browser-control-plane",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/tenant-gitops",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/matrimonial-web",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/carwataxi",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/rag-agentic-ai",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/jenkins-container-operations",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/matrimonial-mobile",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/data-platform-stack",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/clara-knowledge-assistant",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/mtton-student-app",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/release-checklist-full-stack-teams",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/jenkins-lts-upgrade",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/provider-adapters",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/simulation-first-integrations",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/resume",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/privacy",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/clara-ai-platform",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/ai-comms-agent",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/equitenant",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/matrimonial-web",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/dynamic-ui-and-cms",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/carwataxi",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/rag-agentic-ai",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/jenkins-container-operations",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/data-platform-stack",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/clara-knowledge-assistant",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/release-checklist-full-stack-teams",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/jenkins-lts-upgrade",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/provider-adapters",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/simulation-first-integrations",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/ai-source-library",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/staro-modular-platform",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/reliable-retrieval-ai-applications",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/docker-network-recovery",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/estore-commerce",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/vercel-git-identity",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/llm-training-lab",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/hire",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/contact",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/cv/mobile",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/bridgehead-infrastructure",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/nexa-personal-assistant",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/twsl-logistics",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/mtton-erp",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/nadir-investment",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/matrimonial-mobile",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/dynamic-ui-and-cms",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/ai-source-library",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/staro-modular-platform",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/reliable-retrieval-ai-applications",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/docker-network-recovery",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/vercel-git-identity",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/llm-training-lab",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/local-llm-research",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/callflow-automation",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /work/fabric-fusion-commerce",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/cloudflare-tunnel-publishing",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/oracle-recovery",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /notes/source-library-provenance",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/cv/devops",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/camofox-control-center",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/cloudflare-home-server",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/star-city-interiors",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/mtton-student-app",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/estore-commerce",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/nadir-investment",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/local-llm-research",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/callflow-automation",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/work/fabric-fusion-commerce",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/cloudflare-tunnel-publishing",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/oracle-recovery",
+    "ok": true
+  },
+  {
+    "name": "Prerendered route /ar/notes/source-library-provenance",
+    "ok": true
+  },
+  {
+    "name": "Project search and filters",
+    "ok": true
+  },
+  {
+    "name": "Same project bilingual switching and media",
+    "ok": true
+  },
+  {
+    "name": "Article search",
+    "ok": true
+  },
+  {
+    "name": "Legacy detail links",
+    "ok": true
+  },
+  {
+    "name": "Legacy section hash",
+    "ok": true
+  },
+  {
+    "name": "Local draft validation and export",
+    "ok": true
+  },
+  {
+    "name": "Contact validation without external send",
+    "ok": true
+  },
+  {
+    "name": "CV resume-ats",
+    "ok": true
+  },
+  {
+    "name": "CV cv/ai",
+    "ok": true
+  },
+  {
+    "name": "CV cv/fullstack",
+    "ok": true
+  },
+  {
+    "name": "CV cv/devops",
+    "ok": true
+  },
+  {
+    "name": "CV cv/mobile",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /work/",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /work/clara-ai-platform",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /notes/provider-adapters",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /ar/",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /ar/work/",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /ar/work/clara-ai-platform",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /ar/notes/provider-adapters",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /contact",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /privacy",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /admin",
+    "ok": true
+  },
+  {
+    "name": "Accessibility /resume-ats",
+    "ok": true
+  },
+  {
+    "name": "No page/hydration errors",
+    "ok": true
+  },
+  {
+    "name": "Offline bilingual navigation and cache clearing",
+    "ok": true,
+    "entries": 221
+  },
+  {
+    "name": "Firefox /",
+    "ok": true
+  },
+  {
+    "name": "Firefox /ar/",
+    "ok": true
+  },
+  {
+    "name": "Firefox /work/",
+    "ok": true
+  },
+  {
+    "name": "Firefox /ar/work/clara-ai-platform",
+    "ok": true
+  },
+  {
+    "name": "Firefox /notes/provider-adapters",
+    "ok": true
+  },
+  {
+    "name": "Firefox /cv/ai",
+    "ok": true
+  },
+  {
+    "name": "Unknown URL returns 404",
+    "ok": true
+  }
+]

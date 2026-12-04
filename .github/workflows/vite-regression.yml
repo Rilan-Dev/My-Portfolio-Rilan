@@ -1,0 +1,26 @@
+name: Vite browser regression
+on:
+  pull_request:
+    paths: ["src/**", "data/**", "public/**", "scripts/**", "tests/**", "package*.json", "vite*.ts", "tsconfig.json", "index.html", ".github/workflows/vite-regression.yml"]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox
+      - run: npm run qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vite-browser-qa
+          path: qa/vite-migration.json
+          retention-days: 7
