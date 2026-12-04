@@ -279,7 +279,149 @@
         "visibility": "case-study",
         "link": "https://clara.ai.amazetechclans.com",
         "linkLabel": "View platform (sign-in may be required)",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Document ingestion",
+          "Parse & chunk",
+          "Embedding / vector retrieval",
+          "Context assembly",
+          "Cited answer"
+        ],
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
+      },
+      {
+        "slug": "doable-ai-builder",
+        "title": "Doable — AI Application Builder & Runtime",
+        "category": "ai",
+        "description": "Fork-based engineering and research on a self-hosted AI app builder, covering provider configuration, workspace collaboration, application preview and publishing. Upstream features are not claimed as original authorship.",
+        "role": "Fork-based integration and research",
+        "technologies": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Hono",
+          "PostgreSQL",
+          "Yjs",
+          "MCP",
+          "Docker"
+        ],
+        "features": [
+          "Provider setup and model selection",
+          "Isolated runtime preview and generated application workflows",
+          "Workspace boundaries and collaboration",
+          "Release validation and deployment troubleshooting"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/doable-ai-builder.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Workspace editor",
+          "API / agent runtime",
+          "Provider & tool adapters",
+          "Isolated preview",
+          "Publish & release"
+        ],
+        "evidenceStatus": "Fork and source review; full production acceptance remains separate.",
+        "github": "https://github.com/Rilan-Dev/Doable"
+      },
+      {
+        "slug": "dynamic-ui-runtime",
+        "title": "Dynamic UI Render — Application Runtime",
+        "category": "ai",
+        "description": "Development work on dynamic application rendering, source transformation, dependency resolution, live preview and release publishing. Source includes release-safety tests and runtime routing components.",
+        "role": "Full-stack AI platform engineering",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "React",
+          "Babel",
+          "MCP",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "features": [
+          "Runtime module loading and dependency registry",
+          "Provider discovery and model integration",
+          "Versioned releases and runtime health checks",
+          "Sandbox boundaries and release-safety testing"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/dynamic-ui-runtime.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Project source",
+          "Transform & resolve",
+          "Runtime registry",
+          "Isolated preview",
+          "Versioned release"
+        ],
+        "evidenceStatus": "Source-backed development; live acceptance varies."
+      },
+      {
+        "slug": "camofox-control-center",
+        "title": "CamoFox — Browser Automation Control Plane",
+        "category": "platform",
+        "description": "Browser management work spanning hosted and local sessions, shared application services, MCP and REST adapters, durable state and realtime reconciliation. Live browser state is separate from control-plane records.",
+        "role": "Browser platform integration and QA",
+        "technologies": [
+          "TypeScript",
+          "Next.js",
+          "PostgreSQL",
+          "Playwright",
+          "Chromium",
+          "Firefox",
+          "MCP"
+        ],
+        "features": [
+          "Session and tab lifecycle via shared commands",
+          "Local and managed browser integration",
+          "Durable state and event outbox",
+          "Browser health and regression testing"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/camofox-control-center.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Manager / MCP / REST",
+          "Application command layer",
+          "Browser runtime",
+          "Durable state & outbox",
+          "Realtime reconciliation"
+        ],
+        "evidenceStatus": "Architecture reviewed; feature-level acceptance varies."
+      },
+      {
+        "slug": "bridgehead-infrastructure",
+        "title": "BridgeHead — Authorized Infrastructure Control",
+        "category": "platform",
+        "description": "Infrastructure management tooling connecting authorized clients to remote hosts through scoped access, SSH services and execution tracking. Source includes grants, approvals, sessions and execution history.",
+        "role": "Infrastructure control-plane engineering",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "SSH",
+          "Tailscale",
+          "Docker",
+          "MCP",
+          "OAuth"
+        ],
+        "features": [
+          "Server-scoped grants and approval workflows",
+          "Remote terminal and container integration",
+          "Execution records and session lifecycle",
+          "Private network connectivity"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/bridgehead-infrastructure.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Authorized client",
+          "Grant & approval checks",
+          "SSH / tailnet bridge",
+          "Remote operation",
+          "Execution history"
+        ],
+        "evidenceStatus": "Source-backed scope; not an independent security certification."
       },
       {
         "title": "AI Comms Agent — Human-in-the-Loop Communications",
@@ -302,7 +444,15 @@
           "Voice integration and diagnostics"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Connected account",
+          "Message retrieval",
+          "Agent / draft",
+          "User approval",
+          "Channel delivery"
+        ],
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
       },
       {
         "title": "Enterprise Data Governance & Quality Suite",
@@ -325,7 +475,15 @@
           "API and data-quality integrations"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Database connector",
+          "Metadata discovery",
+          "Catalog & classification",
+          "Quality rules",
+          "Reporting"
+        ],
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
       },
       {
         "slug": "hybrid-kubernetes",
@@ -350,7 +508,15 @@
         ],
         "visibility": "case-study",
         "image": "./assets/images/covers/hybrid-kubernetes.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Private node network",
+          "CNI & service routing",
+          "Ingress controller",
+          "TLS certificate",
+          "Application workload"
+        ],
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
       },
       {
         "slug": "cloudflare-home-server",
@@ -374,7 +540,14 @@
         ],
         "visibility": "case-study",
         "image": "./assets/images/covers/cloudflare-home-server.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Public HTTPS",
+          "Cloudflare Tunnel",
+          "Reverse proxy",
+          "Container application"
+        ],
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
       },
       {
         "title": "Nexa Android Assistant — Device Interaction Research",
@@ -419,7 +592,15 @@
           "Role-based business interfaces"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Tenant onboarding",
+          "Authenticated API",
+          "Tenant-scoped storage",
+          "Business workflows",
+          "Web interface"
+        ],
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
       },
       {
         "title": "SMTS Digital Platforms & Content Management",
@@ -764,10 +945,17 @@
           "Static release and backup workflows"
         ],
         "visibility": "case-study",
-        "link": "https://my-portfolio-rilan2025.web.app/",
+        "link": "https://portfolio.mohammedrilan-ksa.workers.dev",
         "linkLabel": "View live portfolio",
         "github": "https://github.com/Rilan-Dev/My-Portfolio-Rilan",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "gallery": [
+          "./assets/images/evidence/portfolio-home.jpg",
+          "./assets/images/evidence/portfolio-projects.jpg",
+          "./assets/images/evidence/portfolio-architecture.jpg"
+        ],
+        "galleryCaption": "Actual browser captures of this portfolio release, not third-party product screens.",
+        "demoVideo": "./assets/media/portfolio-walkthrough.webm"
       },
       {
         "title": "ShopCMS — E-Commerce SaaS",
@@ -880,7 +1068,15 @@
         ],
         "visibility": "case-study",
         "image": "./assets/images/covers/database-cdc-lab.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Source database",
+          "CDC connector",
+          "Kafka topics",
+          "Consumer",
+          "Target reconciliation"
+        ],
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
       },
       {
         "slug": "database-migration-recovery",
@@ -929,7 +1125,148 @@
         ],
         "visibility": "case-study",
         "image": "./assets/images/covers/local-llm-research.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Documents",
+          "Parsing & embeddings",
+          "Vector index",
+          "Local model",
+          "Evaluation"
+        ],
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
+      },
+      {
+        "slug": "ai-source-library",
+        "title": "Reusable AI Engineering — Source Library & Adapters",
+        "category": "research",
+        "description": "An engineering workspace for studying and extracting reusable AI platform capabilities with provider/runtime contracts, implementation playbooks and dependency coverage. Source references are distinguished from licensed reuse.",
+        "role": "Research and reusable integration design",
+        "technologies": [
+          "TypeScript",
+          "Python",
+          "MCP",
+          "LLM adapters",
+          "RAG",
+          "Agent runtime",
+          "Licensing"
+        ],
+        "features": [
+          "Provider and runtime adapter contracts",
+          "Dependency closure and capability mapping",
+          "Source identity and provenance review",
+          "Retrieval and voice integration patterns"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/ai-source-library.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Reference source",
+          "Provenance & pin review",
+          "Capability map",
+          "Adapter contracts",
+          "Integration tests"
+        ],
+        "evidenceStatus": "Research workspace; source-pin reconciliation remains incomplete.",
+        "github": "https://github.com/Rilan-Dev/ai-reusable-libraries"
+      },
+      {
+        "slug": "data-platform-stack",
+        "title": "Self-Hosted Data Infrastructure Stack",
+        "category": "platform",
+        "description": "Docker Compose collection for independently managed relational, graph and vector databases, a broker and a cache. Documentation includes backup and service-specific operations.",
+        "role": "Data infrastructure engineering",
+        "technologies": [
+          "PostgreSQL",
+          "pgvector",
+          "Neo4j",
+          "Qdrant",
+          "RabbitMQ",
+          "Redis",
+          "Docker Compose"
+        ],
+        "features": [
+          "Independent service lifecycle and configuration",
+          "Relational graph and vector storage separation",
+          "Message broker and cache integration",
+          "Backup and health checks"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/data-platform-stack.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Application services",
+          "Relational / graph / vector stores",
+          "Queue & cache",
+          "Backup & health checks"
+        ],
+        "evidenceStatus": "Configuration reviewed; resilience needs environment-specific verification.",
+        "github": "https://github.com/Rilan-Dev/Data-Infrastructure-Stack"
+      },
+      {
+        "slug": "sql-server-backup-manager",
+        "title": "SQL Server Backup Manager",
+        "category": "backend",
+        "description": "Python and React application for SQL Server backup and restore including remote and containerized instances, transfer and backup history. Source documents cross-server recovery workflows.",
+        "role": "Backend tooling and database operations",
+        "technologies": [
+          "Python",
+          "React",
+          "SQL Server",
+          "Docker",
+          "SSH",
+          "SFTP"
+        ],
+        "features": [
+          "Full backup and restore workflows",
+          "Cross-server recovery and file transfer",
+          "Database and backup history inspection",
+          "Containerized database support"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/sql-server-backup-manager.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Operator UI",
+          "Python backend",
+          "SQL Server backup",
+          "Authorized transfer",
+          "Restore & verify"
+        ],
+        "evidenceStatus": "Source reviewed; recovery guarantees require restore testing.",
+        "github": "https://github.com/Rilan-Dev/mssql-backup-manager"
+      },
+      {
+        "slug": "tiny-llm-training",
+        "title": "TinyLLM — Tokenization & Training Lab",
+        "category": "research",
+        "description": "Educational workspace for local language-model experiments with dataset cleaning, deduplication, tokenization and training components. No benchmark or production-model claim is made.",
+        "role": "Machine learning research and experimentation",
+        "technologies": [
+          "Python",
+          "Anaconda",
+          "Jupyter",
+          "BPE",
+          "Dataset pipelines",
+          "Docker"
+        ],
+        "features": [
+          "Dataset normalization and deduplication",
+          "Byte-pair encoding experiments",
+          "Local training components",
+          "Reproducibility and evaluation research"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/tiny-llm-training.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Raw dataset",
+          "Clean & deduplicate",
+          "Tokenizer",
+          "Training pipeline",
+          "Evaluation"
+        ],
+        "evidenceStatus": "Educational research code; model quality not established.",
+        "github": "https://github.com/Rilan-Dev/Anaconda-LLM-Training"
       }
     ]
   },
@@ -1033,6 +1370,51 @@
         "excerpt": "A deployment rejection can reveal incorrect repository identity.",
         "content": "## Identify the mismatch\nInspect the commit author and hosting project access configuration before assuming a build failure.\n\n## Prevent recurrence\nUse repository-specific Git identity for different organizations. Verify the author before pushing.\n\n## Correct safely\nPrefer an authorized new commit or an agreed correction process; avoid rewriting shared history without coordination.",
         "image": "./assets/images/covers/editorial-vercel-git-identity.svg"
+      },
+      {
+        "slug": "provider-adapters",
+        "title": "Designing provider-neutral AI agents",
+        "category": "AI Engineering",
+        "date": "2026-12-04",
+        "excerpt": "Model adapters should be separated from tool orchestration and application state.",
+        "content": "## Contracts\nNormalize message, streaming and tool-call events at the provider boundary. Keep provider-specific capabilities explicit instead of assuming identical behavior.\n\n## Orchestration\nSeparate the agent loop, tool registry, authorization and state. Add limits, cancellation and error normalization.\n\n## Evaluation\nTest equivalent requests across providers and compare latency, tool correctness and output quality. Failover must not duplicate side effects.",
+        "image": "./assets/images/covers/editorial-provider-adapters.svg"
+      },
+      {
+        "slug": "browser-control-plane",
+        "title": "Durable state and live browser sessions",
+        "category": "DevOps",
+        "date": "2026-12-04",
+        "excerpt": "Lessons from designing browser-control interfaces and durable lifecycle state.",
+        "content": "## Separate responsibilities\nThe browser owns live tabs and runtime handles. A durable control plane owns session records and lifecycle decisions. Route REST, MCP and UI commands through one application layer.\n\n## Reconcile\nUse state transitions and durable events, then reconcile after interruptions. Test leases, expiry and reconnection without disrupting unrelated sessions.",
+        "image": "./assets/images/covers/editorial-browser-control-plane.svg"
+      },
+      {
+        "slug": "runtime-publishing",
+        "title": "From generated code to a versioned application release",
+        "category": "AI Engineering",
+        "date": "2026-12-04",
+        "excerpt": "Runtime rendering, dependencies and publishing boundaries.",
+        "content": "## Preview\nResolve imports and transform source in an isolated runtime. Explicitly register permitted dependencies and reject unsupported modules.\n\n## Release\nValidate a versioned artifact before publishing. Separate preview from production, preserve rollback and verify runtime health after promotion. Never assume a rendered preview proves tenant isolation.",
+        "image": "./assets/images/covers/editorial-runtime-publishing.svg"
+      },
+      {
+        "slug": "source-library-provenance",
+        "title": "Building reusable AI components with source provenance",
+        "category": "AI Research",
+        "date": "2026-12-04",
+        "excerpt": "A research workflow for extracting useful capabilities without losing license and dependency context.",
+        "content": "## Research references\nOpenHands, OpenCode and DeepSeek harness prototypes are useful comparison subjects, not evidence of original authorship. Record upstream version and license before reuse.\n\n## Extraction\nMap capabilities, dependency closure and adapter contracts. Keep source-specific notes and tests alongside reusable interfaces. Recheck unresolved source pins before promotion.",
+        "image": "./assets/images/covers/editorial-source-library-provenance.svg"
+      },
+      {
+        "slug": "llm-training-lab",
+        "title": "A reproducible small-language-model training lab",
+        "category": "AI Research",
+        "date": "2026-12-04",
+        "excerpt": "Dataset hygiene, tokenization and evaluation before training claims.",
+        "content": "## Data\nNormalize and deduplicate text, split train and evaluation sets, and document sources. A tokenizer should be trained and evaluated separately.\n\n## Training\nRecord model configuration, seed and training environment. Evaluate on held-out data and report actual measurements rather than inferring quality from loss alone.",
+        "image": "./assets/images/covers/editorial-llm-training-lab.svg"
       }
     ]
   }

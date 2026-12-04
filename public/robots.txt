@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://my-portfolio-rilan2025.web.app/sitemap.xml
+Sitemap: https://portfolio.mohammedrilan-ksa.workers.dev/sitemap.xml

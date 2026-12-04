@@ -93,6 +93,7 @@ function renderGallery(project) {
     if (section) section.hidden = true;
     return;
   }
+  section.hidden = false;
   const grid = create("div", "case-gallery");
   for (const src of list) {
     const image = create("img", "case-gallery-img");
@@ -101,12 +102,20 @@ function renderGallery(project) {
     grid.append(image);
   }
   section.append(grid);
+  if (project.galleryCaption) section.append(create("p", "architecture-caption", project.galleryCaption));
+  if (typeof project.demoVideo === "string" && /^\.\/assets\/media\/[a-z0-9-]+\.webm$/.test(project.demoVideo)) {
+    const video = create("video", "case-demo-video");
+    video.src = project.demoVideo; video.controls = true; video.preload = "metadata"; video.playsInline = true;
+    video.setAttribute("aria-label", "Screen recording of portfolio navigation and case study architecture");
+    section.append(create("h3", "h4", "Recorded walkthrough"), video);
+    section.append(create("p", "architecture-caption", "Silent browser recording: homepage, project search, and architecture case study."));
+  }
 }
 function renderCaseStudy(project, projects) {
   $("project-title").textContent = project.title;
   $("project-category").textContent = project.category === "ai" ? "AI & Agent Workflows" :
     project.category === "applications" ? "Mobile Development" :
-    project.category === "backend" ? "Backend & Data" : "Full-stack / SaaS";
+    project.category === "backend" ? "Backend & Data" : project.category === "platform" ? "Platform & DevOps" : project.category === "research" ? "Research & labs" : "Full-stack / SaaS";
   setImage($("project-hero-image"), project.image, "Original illustrative cover for " + project.title);
   const overview = $("project-description");
   overview.replaceChildren();
@@ -114,6 +123,20 @@ function renderCaseStudy(project, projects) {
   if (project.role) {
     overview.append(create("h3", "h4", "Contribution"));
     overview.append(create("p", "", project.role));
+  }
+  if (Array.isArray(project.architecture) && project.architecture.length) {
+    const section = create("section", "architecture-section");
+    section.append(create("h3", "h4", "Conceptual architecture"));
+    section.append(create("p", "architecture-caption", "A simplified engineering flow, not a live topology or security audit."));
+    const flow = create("ol", "architecture-flow");
+    for (const [i, step] of project.architecture.entries()) {
+      const item = create("li", "architecture-step");
+      item.append(create("span", "architecture-number", String(i + 1).padStart(2, "0")), create("span", "", step));
+      flow.append(item);
+    }
+    section.append(flow);
+    if (project.evidenceStatus) section.append(create("p", "architecture-caption", project.evidenceStatus));
+    overview.append(section);
   }
   // No unsupported completion percentages, satisfaction metrics or invented timelines.
   const stats = $("project-stats");
@@ -150,7 +173,7 @@ function renderCaseStudy(project, projects) {
   }
   document.title = project.title + " | Mohammed Rilan J";
   const canonical = document.querySelector("link[rel=canonical]");
-  if (canonical) canonical.href = "https://my-portfolio-rilan2025.web.app/project-detail.html?slug=" + encodeURIComponent(project.slug);
+  if (canonical) canonical.href = "https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=" + encodeURIComponent(project.slug);
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = project.description || "Engineering case study";
 }

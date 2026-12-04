@@ -221,6 +221,8 @@ function renderPortfolio(data) {
   loadResumeSection(data.resume);
   loadPortfolioSection(data.portfolio);
   loadBlogSection(data.blog);
+  document.getElementById("hero-project-count").textContent = String(data.portfolio.projects.length);
+  document.getElementById("hero-article-count").textContent = String(data.blog.posts.length);
 
   const analytics = getAnalyticsInstance();
   if (analytics) {
@@ -660,7 +662,7 @@ function loadPortfolioSection(portfolio = {}) {
       figure.appendChild(img);
       const indexTag = document.createElement("span");
       indexTag.className = "project-index";
-      indexTag.textContent = String(index + 1).padStart(2, "0") + " / 24";
+      indexTag.textContent = String(index + 1).padStart(2, "0") + " / " + projects.length;
       figure.appendChild(indexTag);
 
       const title = document.createElement("h3");
