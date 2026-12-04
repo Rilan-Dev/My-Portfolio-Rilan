@@ -17,8 +17,8 @@ assert.equal(config.hosting.public, "public", "Firebase must publish the public 
 assert.equal(json.personalInfo.name, "Mohammed Rilan J");
 assert.equal(json.personalInfo.title, "Full-Stack & AI Engineer");
 assert.ok(json.contentVersion >= 20261204);
-assert.equal(json.portfolio.projects.length, 24, "24 sourced project case studies");
-assert.equal(json.blog.posts.length, 3, "Three editorial articles");
+assert.ok(json.portfolio.projects.length >= 30, "At least 30 sourced project case studies");
+assert.ok(json.blog.posts.length >= 11, "At least eleven editorial articles");
 assert.match(html, /name="description"/);
 assert.match(html, /class="skip-link"/);
 assert.match(html, /href=".\/resume.html"/);

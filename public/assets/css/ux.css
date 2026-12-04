@@ -427,3 +427,5 @@ main{max-width:1400px;width:min(100%,1400px);margin:0 auto 58px;padding-inline:c
 .content-load-error a{color:#ffe3a5;text-decoration:underline;text-underline-offset:3px}
 .content-load-error button{min-height:44px;padding:10px 17px;border-radius:10px;background:#f3cb83;color:#20180e;font-size:13px;font-weight:700}
 .content-load-error button:hover{background:#ffe1aa}
+
+.field-notes-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 24px;color:#c4ced9;font-size:14px}.field-notes-filter select{background:#151f2d;color:#f6f8fb;border:1px solid #526073;border-radius:10px;padding:10px 14px;min-height:44px}.field-notes-filter select:focus-visible{outline:2px solid #f3cb83;outline-offset:3px}.blog-card[hidden]{display:none!important}.contact-direct-actions{flex-wrap:wrap}.hero-cta ion-icon{font-size:19px}
