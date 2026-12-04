@@ -701,6 +701,22 @@ function loadBlogSection(blog = {}) {
   blogList.innerHTML = "";
   const posts = Array.isArray(blog.posts) ? blog.posts : [];
 
+  const filter = document.getElementById("blog-filter");
+  const results = document.getElementById("blog-results");
+  if (results) results.textContent = posts.length + " articles";
+  if (filter) {
+    filter.replaceChildren(new Option("All topics", "all"));
+    [...new Set(posts.map(post => post.category || "Blog"))].sort().forEach(category => filter.add(new Option(category, category)));
+    filter.onchange = () => {
+      let count = 0;
+      [...blogList.children].forEach((card, index) => {
+        const show = filter.value === "all" || (posts[index].category || "Blog") === filter.value;
+        card.hidden = !show;
+        if (show) count++;
+      });
+      if (results) results.textContent = count + " articles";
+    };
+  }
   posts.forEach((post, index) => {
     const li = document.createElement("li");
     li.className = "blog-card";

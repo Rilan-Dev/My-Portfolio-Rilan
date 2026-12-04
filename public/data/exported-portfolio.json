@@ -36,6 +36,11 @@
         "icon": "logo-github",
         "link": "https://github.com/Rilan-Dev",
         "label": "GitHub projects"
+      },
+      {
+        "icon": "logo-whatsapp",
+        "link": "https://wa.me/971588301156",
+        "label": "Message on WhatsApp"
       }
     ]
   },
@@ -43,7 +48,8 @@
     "text": [
       "I’m Mohammed Rilan J, a Dubai-based full-stack and AI engineer. I build and maintain web and mobile products, backend APIs and multi-tenant applications—from design and integration through deployment and support.",
       "My background spans Flutter and Android, React/Next.js, Python/Django and enterprise APIs. More recent work focuses on AI applications: retrieval-augmented generation, knowledge-based assistants, model integrations and voice workflows.",
-      "I approach software as a product and an engineering system: accessible interfaces, clear API contracts, secure data boundaries, dependable deployments and honest measurement matter more than impressive-sounding metrics."
+      "I approach software as a product and an engineering system: accessible interfaces, clear API contracts, secure data boundaries, dependable deployments and honest measurement matter more than impressive-sounding metrics.",
+      "Beyond application delivery, my engineering notes cover hybrid Kubernetes networking, container and CI/CD incident recovery, secure application publishing, database migration and change-data capture. My research explores local LLMs, graph and agentic retrieval, streaming voice interfaces and model evaluation; I distinguish experiments and runbooks from production releases."
     ],
     "services": [
       {
@@ -103,48 +109,117 @@
           "Next.js",
           "TypeScript",
           "JavaScript",
+          "HTML/CSS",
           "Flutter",
           "Dart",
           "Kotlin",
-          "Android"
+          "Java",
+          "Android",
+          "Responsive UI"
         ]
       },
       {
-        "name": "Backend & APIs",
+        "name": "Backend & integrations",
         "items": [
           "Python",
           "Django REST Framework",
+          "Node.js",
+          "Express",
           "Laravel",
           "ASP.NET Core",
           "REST",
           "GraphQL",
-          "WebSockets"
+          "WebSockets",
+          "Celery"
         ]
       },
       {
-        "name": "AI & data",
+        "name": "Applied AI & agents",
         "items": [
-          "LLM integrations",
+          "LLM API integration",
           "RAG",
-          "AI agents",
+          "Agent workflows",
+          "Tool calling",
+          "MCP",
           "Voice AI",
+          "OpenAI",
+          "Gemini",
+          "ElevenLabs",
           "Qdrant",
+          "FAISS"
+        ]
+      },
+      {
+        "name": "Database & data engineering",
+        "items": [
           "PostgreSQL",
           "MySQL",
-          "Redis"
+          "SQL Server",
+          "Oracle",
+          "Firestore",
+          "Redis",
+          "Data discovery",
+          "Schema migration",
+          "Database backup/restore"
         ]
       },
       {
-        "name": "Platform & security",
+        "name": "Cloud & DevOps",
         "items": [
           "Docker",
-          "Linux",
+          "Docker Compose",
+          "Linux / AlmaLinux",
+          "Kubernetes",
+          "containerd",
           "Nginx",
-          "GitHub Actions",
-          "CI/CD",
+          "Cloudflare Tunnel",
           "Vercel",
-          "Multi-tenancy",
-          "RBAC"
+          "Jenkins",
+          "GitHub Actions",
+          "CI/CD"
+        ]
+      },
+      {
+        "name": "Networking & identity",
+        "items": [
+          "WireGuard",
+          "Tailscale",
+          "Flannel",
+          "Ingress",
+          "cert-manager",
+          "DNS / TLS",
+          "JWT",
+          "OAuth",
+          "LDAP / Active Directory",
+          "RBAC",
+          "Tenant isolation"
+        ]
+      },
+      {
+        "name": "Research & engineering labs",
+        "items": [
+          "Graph RAG",
+          "Agentic RAG",
+          "Kafka / Debezium CDC",
+          "Oracle RMAN / GoldenGate",
+          "Cloudera / Hadoop",
+          "Local LLMs",
+          "TensorFlow / Keras",
+          "Anaconda",
+          "Model evaluation"
+        ]
+      },
+      {
+        "name": "Engineering practice",
+        "items": [
+          "Git",
+          "GitOps concepts",
+          "API contracts",
+          "Incident diagnosis",
+          "Runbook authoring",
+          "Regression testing",
+          "Release validation",
+          "Technical documentation"
         ]
       }
     ]
@@ -170,6 +245,14 @@
       {
         "label": "Backend & Data",
         "value": "backend"
+      },
+      {
+        "label": "Platform & DevOps",
+        "value": "platform"
+      },
+      {
+        "label": "Research & labs",
+        "value": "research"
       }
     ],
     "projects": [
@@ -199,28 +282,6 @@
         "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
-        "title": "SMTS Digital Platforms & Content Management",
-        "slug": "smts-cms",
-        "category": "web development",
-        "description": "Responsive business sites and a configurable content-management workflow for project portfolios and digital assets, with separate release environments.",
-        "image": "./assets/images/covers/smts-cms.svg",
-        "technologies": [
-          "Next.js",
-          "TypeScript",
-          "Vercel",
-          "CMS",
-          "CI/CD"
-        ],
-        "role": "Full-stack and deployment contributions",
-        "features": [
-          "Content-management and portfolio workflows",
-          "Responsive layouts and reusable UI",
-          "UAT and production release processes"
-        ],
-        "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
-      },
-      {
         "title": "AI Comms Agent — Human-in-the-Loop Communications",
         "slug": "ai-comms-agent",
         "category": "ai",
@@ -241,54 +302,6 @@
           "Voice integration and diagnostics"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
-      },
-      {
-        "title": "Nexa Android Assistant — Device Interaction Research",
-        "slug": "nexa-personal-assistant",
-        "category": "applications",
-        "description": "Experimental Android-first assistant combining conversational AI, native device controls and explicit user approval for actions. Ongoing development, not presented as a finished consumer product.",
-        "image": "./assets/images/covers/nexa-personal-assistant.svg",
-        "technologies": [
-          "React Native",
-          "Expo",
-          "TypeScript",
-          "Kotlin",
-          "Android APIs"
-        ],
-        "role": "Mobile application and agent-tool development",
-        "features": [
-          "Android interface and accessibility actions",
-          "Voice and wake-word experimentation",
-          "User approvals and safe device operations"
-        ],
-        "visibility": "case-study",
-        "github": "https://github.com/Rilan-Dev/personal-ai-assistant",
-        "imageDescription": "Original illustrative artwork; not a product screenshot"
-      },
-      {
-        "title": "NexaHub — Omnichannel AI Workflows",
-        "slug": "nexahub",
-        "category": "ai",
-        "description": "Messaging-platform architecture for AI-assisted workflows across email and chat channels, including provider configuration and backend integrations.",
-        "image": "./assets/images/covers/nexahub.svg",
-        "technologies": [
-          "React",
-          "TypeScript",
-          "Express",
-          "Socket.IO",
-          "Prisma",
-          "PostgreSQL"
-        ],
-        "role": "Full-stack and AI workflow contributions",
-        "features": [
-          "Omnichannel integration design",
-          "Configurable agent workflows",
-          "Realtime app and backend orchestration"
-        ],
-        "visibility": "case-study",
-        "link": "https://nexahub.ostechnologies.in",
-        "linkLabel": "View platform (sign-in may be required)",
         "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
@@ -315,6 +328,78 @@
         "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
+        "slug": "hybrid-kubernetes",
+        "title": "Hybrid Kubernetes — Network & Application Operations",
+        "category": "platform",
+        "description": "Engineering runbooks and troubleshooting records cover multi-node cluster setup, WireGuard connectivity, ingress, certificate provisioning and workload scaling. This case describes documented operations and labs, not an independently audited production SLA.",
+        "role": "Infrastructure engineering and operations",
+        "technologies": [
+          "Kubernetes",
+          "AlmaLinux",
+          "containerd",
+          "Flannel",
+          "WireGuard",
+          "Ingress",
+          "cert-manager"
+        ],
+        "features": [
+          "Cluster installation and node join validation",
+          "Cross-node DNS, forwarding and VXLAN troubleshooting",
+          "Ingress routing, TLS and workload rollout procedures",
+          "Scaling, health checks and operations runbooks"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/hybrid-kubernetes.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
+      },
+      {
+        "slug": "cloudflare-home-server",
+        "title": "Secure HTTPS Publishing — Home Server Infrastructure",
+        "category": "platform",
+        "description": "Documented architecture for publishing containerized applications through Cloudflare Tunnel and Nginx Proxy Manager while keeping origin services behind the proxy. Includes routing verification and common failure scenarios.",
+        "role": "Self-hosted platform operations",
+        "technologies": [
+          "Cloudflare Tunnel",
+          "Docker",
+          "Nginx Proxy Manager",
+          "DNS",
+          "TLS",
+          "Tailscale"
+        ],
+        "features": [
+          "Public hostname to reverse-proxy routing",
+          "Container health and upstream reachability checks",
+          "Private versus public hostname separation",
+          "Repeatable publishing checklist"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/cloudflare-home-server.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
+      },
+      {
+        "title": "Nexa Android Assistant — Device Interaction Research",
+        "slug": "nexa-personal-assistant",
+        "category": "applications",
+        "description": "Experimental Android-first assistant combining conversational AI, native device controls and explicit user approval for actions. Ongoing development, not presented as a finished consumer product.",
+        "image": "./assets/images/covers/nexa-personal-assistant.svg",
+        "technologies": [
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "Kotlin",
+          "Android APIs"
+        ],
+        "role": "Mobile application and agent-tool development",
+        "features": [
+          "Android interface and accessibility actions",
+          "Voice and wake-word experimentation",
+          "User approvals and safe device operations"
+        ],
+        "visibility": "case-study",
+        "github": "https://github.com/Rilan-Dev/personal-ai-assistant",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
+      },
+      {
         "title": "EquiTenant — Multi-Tenant SaaS Platform",
         "slug": "equitenant",
         "category": "web development",
@@ -334,6 +419,53 @@
           "Role-based business interfaces"
         ],
         "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
+      },
+      {
+        "title": "SMTS Digital Platforms & Content Management",
+        "slug": "smts-cms",
+        "category": "web development",
+        "description": "Responsive business sites and a configurable content-management workflow for project portfolios and digital assets, with separate release environments.",
+        "image": "./assets/images/covers/smts-cms.svg",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Vercel",
+          "CMS",
+          "CI/CD"
+        ],
+        "role": "Full-stack and deployment contributions",
+        "features": [
+          "Content-management and portfolio workflows",
+          "Responsive layouts and reusable UI",
+          "UAT and production release processes"
+        ],
+        "visibility": "case-study",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
+      },
+      {
+        "title": "NexaHub — Omnichannel AI Workflows",
+        "slug": "nexahub",
+        "category": "ai",
+        "description": "Messaging-platform architecture for AI-assisted workflows across email and chat channels, including provider configuration and backend integrations.",
+        "image": "./assets/images/covers/nexahub.svg",
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Express",
+          "Socket.IO",
+          "Prisma",
+          "PostgreSQL"
+        ],
+        "role": "Full-stack and AI workflow contributions",
+        "features": [
+          "Omnichannel integration design",
+          "Configurable agent workflows",
+          "Realtime app and backend orchestration"
+        ],
+        "visibility": "case-study",
+        "link": "https://nexahub.ostechnologies.in",
+        "linkLabel": "View platform (sign-in may be required)",
         "imageDescription": "Original illustrative artwork; not a product screenshot"
       },
       {
@@ -701,6 +833,103 @@
         "visibility": "case-study",
         "github": "https://github.com/Rilan-Dev/Dynamic-CMS-Editor-AI-Agents-Skill",
         "imageDescription": "Original illustrative artwork; not a product screenshot"
+      },
+      {
+        "slug": "jenkins-container-operations",
+        "title": "Jenkins — Containerized CI/CD & Recovery",
+        "category": "platform",
+        "description": "A documented Jenkins LTS upgrade and troubleshooting exercise covering persistent plugin compatibility, Docker socket access, workspace permissions and configuration-as-code recovery.",
+        "role": "CI/CD engineering and incident remediation",
+        "technologies": [
+          "Jenkins",
+          "Docker",
+          "Docker Compose",
+          "JCasC",
+          "GitHub",
+          "Linux"
+        ],
+        "features": [
+          "Backup and rollback planning before upgrade",
+          "Plugin dependency and permissions remediation",
+          "Docker connectivity and workspace validation",
+          "Configuration-as-code and pipeline troubleshooting"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/jenkins-container-operations.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
+      },
+      {
+        "slug": "database-cdc-lab",
+        "title": "Database CDC — Kafka & Debezium Lab",
+        "category": "research",
+        "description": "Research and runnable examples for change-data capture between relational databases, including Kafka connector setup and domain-oriented synchronization architecture. Production throughput and completeness are not asserted.",
+        "role": "Data engineering research and implementation labs",
+        "technologies": [
+          "Kafka",
+          "Debezium",
+          "PostgreSQL",
+          "Docker",
+          "CDC",
+          "SQL"
+        ],
+        "features": [
+          "Connector configuration and status validation",
+          "Initial snapshot and ongoing change stream concepts",
+          "Domain-based synchronization design",
+          "Failure recovery and offset management research"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/database-cdc-lab.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
+      },
+      {
+        "slug": "database-migration-recovery",
+        "title": "Relational Database — Migration & Recovery",
+        "category": "platform",
+        "description": "Database runbooks cover Oracle RMAN backup and restore, SQL Server container backups and Django multi-database setup. The focus is repeatable recovery and verification rather than unsupported uptime claims.",
+        "role": "Database operations and backend integration",
+        "technologies": [
+          "Oracle",
+          "RMAN",
+          "SQL Server",
+          "PostgreSQL",
+          "Django",
+          "Docker"
+        ],
+        "features": [
+          "Server-to-server backup and restore workflow",
+          "Database connectivity and permission diagnostics",
+          "Multi-database routing and schema migration",
+          "Recovery and post-restore validation"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/database-migration-recovery.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
+      },
+      {
+        "slug": "local-llm-research",
+        "title": "Local LLM & Retrieval — Engineering Research",
+        "category": "research",
+        "description": "Documented experiments and setup notes explore CPU-based model streaming, local inference environments, PDF ingestion and retrieval, as well as graph and agentic RAG architecture comparisons.",
+        "role": "Applied AI research and prototyping",
+        "technologies": [
+          "Python",
+          "Anaconda",
+          "Gemma",
+          "Llama",
+          "FAISS",
+          "Qdrant",
+          "TensorFlow"
+        ],
+        "features": [
+          "Local inference and dependency troubleshooting",
+          "PDF extraction, chunking and embedding experiments",
+          "Graph and agentic RAG comparison",
+          "Voice and streaming interface research"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/local-llm-research.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot"
       }
     ]
   },
@@ -732,6 +961,78 @@
         "image": "./assets/images/covers/editorial-responsive-ux-flexible-grids.svg",
         "excerpt": "Accessibility, resilience and content hierarchy are core parts of adaptive design.",
         "content": "# Building interfaces that adapt to real people\n\nResponsive layouts must handle text wrapping, keyboard focus, touch targets, unknown content length and slower devices—not just common screen widths.\n\nI start with content hierarchy and semantic HTML, then check mobile navigation and interaction patterns. The interface should work without hover, avoid unexpected motion and preserve visible focus when navigating by keyboard.\n\nI treat remote images as unreliable dependencies: descriptive alternatives, controlled dimensions and local fallbacks keep a page usable during external outages.\n\nFinally, I verify actual browser behavior. A CSS breakpoint is a hypothesis until it has been tested in the interface."
+      },
+      {
+        "slug": "graph-agentic-rag",
+        "title": "Graph RAG and agentic RAG: choosing a retrieval design",
+        "category": "AI Research",
+        "date": "2026-12-04",
+        "excerpt": "Research on graph relationships and iterative retrieval.",
+        "content": "## Baseline\nParse, chunk, embed, retrieve and assemble cited answers. Evaluate retrieval separately from answer fluency.\n\n## Graph and agents\nGraph retrieval represents entity relationships for multi-hop questions. Agentic retrieval introduces bounded query decomposition and tool selection.\n\n## Acceptance\nCompare against a simple baseline using fixed questions, source coverage, latency and error cases.",
+        "image": "./assets/images/covers/editorial-graph-agentic-rag.svg"
+      },
+      {
+        "slug": "cloudflare-tunnel-publishing",
+        "title": "Publishing self-hosted apps with Cloudflare Tunnel",
+        "category": "Infrastructure",
+        "date": "2026-12-04",
+        "excerpt": "Containerized apps, reverse proxies and public HTTPS.",
+        "content": "## Architecture\nAn outbound tunnel forwards traffic from a public hostname to a reverse proxy and then the intended application.\n\n## Verify every hop\nCheck local health, proxy reachability, tunnel status and public HTTPS. Forwarded host and scheme matter for authentication redirects.\n\n## Operations\nRestrict admin endpoints, document rollback and avoid publishing private network details.",
+        "image": "./assets/images/covers/editorial-cloudflare-tunnel-publishing.svg"
+      },
+      {
+        "slug": "docker-network-recovery",
+        "title": "When containers run but cannot reach the internet",
+        "category": "DevOps",
+        "date": "2026-12-04",
+        "excerpt": "Lessons from diagnosing DNS, forwarding and NAT.",
+        "content": "## Diagnose in layers\nCompare host connectivity, container IP connectivity and DNS resolution. Inspect forwarding and NAT rules before changing applications.\n\n## Root cause pattern\nDocker bridge networks normally rely on forwarding and masquerading. Firewall changes can break outgoing connectivity.\n\n## Recovery\nBack up firewall rules, coordinate security tools with container networking and verify outbound access.",
+        "image": "./assets/images/covers/editorial-docker-network-recovery.svg"
+      },
+      {
+        "slug": "jenkins-lts-upgrade",
+        "title": "Upgrading containerized Jenkins safely",
+        "category": "DevOps",
+        "date": "2026-12-04",
+        "excerpt": "Plugin compatibility, workspace permissions and recovery.",
+        "content": "## Before upgrade\nInventory the core, persistent volumes, plugins and configuration-as-code. Back up and confirm a restore path.\n\n## Diagnose failures\nCheck plugin constraints and logs. Verify workspace ownership and Docker socket permissions separately; socket access is privileged.\n\n## Acceptance\nTest login, job configuration, a controlled build and rollback readiness.",
+        "image": "./assets/images/covers/editorial-jenkins-lts-upgrade.svg"
+      },
+      {
+        "slug": "kubernetes-wireguard",
+        "title": "Hybrid Kubernetes: separating network and app failures",
+        "category": "Infrastructure",
+        "date": "2026-12-04",
+        "excerpt": "Node connectivity, overlay networking, ingress and TLS.",
+        "content": "## Network layers\nConfirm node connectivity and interface selection, then cross-node pod traffic, service discovery and DNS before ingress.\n\n## Hybrid networks\nWireGuard can provide private transport. Route selection, MTU and forwarding must agree with the CNI.\n\n## Acceptance\nVerify scheduling across nodes, service routing and certificate renewal. One request does not establish high availability.",
+        "image": "./assets/images/covers/editorial-kubernetes-wireguard.svg"
+      },
+      {
+        "slug": "kafka-debezium-cdc",
+        "title": "Database synchronization with Kafka and Debezium",
+        "category": "Data Engineering",
+        "date": "2026-12-04",
+        "excerpt": "Research on snapshots, change streams and connector recovery.",
+        "content": "## Design\nAn initial snapshot and ongoing log-based stream need a well-defined handover. Use stable event keys and durable offsets.\n\n## Recovery\nDesign idempotent consumers, schema evolution and replay. Group pipelines by domain where appropriate.\n\n## Validate\nCheck connector health, insert/update/delete behavior, restart recovery and reconciliation.",
+        "image": "./assets/images/covers/editorial-kafka-debezium-cdc.svg"
+      },
+      {
+        "slug": "oracle-recovery",
+        "title": "Oracle backup and restore: engineering for recoverability",
+        "category": "Data Engineering",
+        "date": "2026-12-04",
+        "excerpt": "A recovery-oriented approach to RMAN migration.",
+        "content": "## Plan first\nRecord versions, target compatibility, backup scope and recovery objectives. Choose physical or logical migration according to requirements.\n\n## Validate recovery\nRestore in isolation, check database startup, grants and representative data counts. A successful backup is not proof of recovery.\n\n## Operations\nProtect backups and repeat tests after significant changes.",
+        "image": "./assets/images/covers/editorial-oracle-recovery.svg"
+      },
+      {
+        "slug": "vercel-git-identity",
+        "title": "Git identity and deployment authorization",
+        "category": "DevOps",
+        "date": "2026-12-04",
+        "excerpt": "A deployment rejection can reveal incorrect repository identity.",
+        "content": "## Identify the mismatch\nInspect the commit author and hosting project access configuration before assuming a build failure.\n\n## Prevent recurrence\nUse repository-specific Git identity for different organizations. Verify the author before pushing.\n\n## Correct safely\nPrefer an authorized new commit or an agreed correction process; avoid rewriting shared history without coordination.",
+        "image": "./assets/images/covers/editorial-vercel-git-identity.svg"
       }
     ]
   }

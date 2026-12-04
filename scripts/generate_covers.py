@@ -10,6 +10,8 @@ P.mkdir(parents=True,exist_ok=True)
 DATA=ROOT/"public/data/exported-portfolio.json"
 data=json.loads(DATA.read_text())
 PAL={
+"platform":("#122636","#17404B","#83DDC9","#98BFE7"),
+"research":("#24233D","#35345A","#C4B7FF","#83DDC9"),
 "ai":("#111D32","#13283C","#62E5C3","#A7C3FF"),
 "web development":("#1E1A30","#332847","#B6A0FF","#F0BA81"),
 "applications":("#1B2442","#252955","#9CC4FF","#C9A9FF"),
@@ -58,12 +60,12 @@ def build(title,slug,category,index,eyebrow):
 <g font-family="Arial, sans-serif">{texts}</g>
 <path d="M54 340H310" stroke="#FFFFFF" opacity=".22"/>
 <text x="54" y="366" font-family="Arial, sans-serif" fill="#FFFFFF" opacity=".66" font-size="12" letter-spacing="1">RILAN / PORTFOLIO</text>
-<text x="587" y="365" font-family="Arial, sans-serif" text-anchor="end" fill="{c}" opacity=".84" font-size="13" font-weight="700">{index:02d} / 24</text>
+<text x="587" y="365" font-family="Arial, sans-serif" text-anchor="end" fill="{c}" opacity=".84" font-size="13" font-weight="700">{index:02d}</text>
 </g></svg>'''
  f=P/(slug+".svg");f.write_text(svg)
  return "./assets/images/covers/"+slug+".svg"
 for ix,p in enumerate(data["portfolio"]["projects"],1):
- p["image"]=build(p["title"],p["slug"],p["category"],ix,{"ai":"Applied AI","applications":"Mobile systems","backend":"Backend & data"}.get(p["category"],"Full-stack"))
+ p["image"]=build(p["title"],p["slug"],p["category"],ix,{"ai":"Applied AI","applications":"Mobile systems","backend":"Backend & data","platform":"Platform & DevOps","research":"Research & labs"}.get(p["category"],"Full-stack"))
  p["imageDescription"]="Original illustrative artwork; not a product screenshot"
 for ix,p in enumerate(data["blog"]["posts"],1):
  p["image"]=build(p["title"],"editorial-"+p["slug"],"ai" if ix==1 else "web development",ix,"Field notes")
