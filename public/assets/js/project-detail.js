@@ -106,9 +106,9 @@ function renderGallery(project) {
   if (typeof project.demoVideo === "string" && /^\.\/assets\/media\/[a-z0-9-]+\.webm$/.test(project.demoVideo)) {
     const video = create("video", "case-demo-video");
     video.src = project.demoVideo; video.controls = true; video.preload = "metadata"; video.playsInline = true;
-    video.setAttribute("aria-label", "Screen recording of portfolio navigation and case study architecture");
+    video.setAttribute("aria-label", "Recorded demonstration of " + project.title);
     section.append(create("h3", "h4", "Recorded walkthrough"), video);
-    section.append(create("p", "architecture-caption", "Silent browser recording: homepage, project search, and architecture case study."));
+    section.append(create("p", "architecture-caption", project.demoVideoCaption || "Recorded public demonstration."));
   }
 }
 function renderCaseStudy(project, projects) {
