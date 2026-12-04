@@ -28,3 +28,6 @@ Direct Cloudflare API KV/D1 listing returned authentication/membership errors; G
 
 ## External acceptance
 LinkedIn direct compose resolved the intended profile in the owner's authenticated local browser; independent visitor eligibility and message delivery unverified. No messages sent. Search Console signed in but Add a website did not register click delivery; property ownership/sitemap submission not verified. Physical Android/iOS and independent ATS vendor testing remain outstanding. 38 cases lack actual project media; private demonstrations require approved sanitized environments. Full Arabic translations, comprehensive source/manual review and aggregate analytics observation are not claimed complete.
+
+## Deployment correction
+The initial Cloudflare preview failed with the combined new bindings. The SQLite Durable Object migration has been separated into wrangler.cms.jsonc and worker/full.mjs to preserve production. The default deployment excludes PORTFOLIO_DRAFTS; the authenticated CMS returns unavailable after authorization until an authorized production migration is applied. The full configuration passed local dry-run; remote migration and authenticated persistence remain unverified.

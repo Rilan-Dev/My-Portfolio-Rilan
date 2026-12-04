@@ -15,21 +15,5 @@
       "binding": "PORTFOLIO_ANALYTICS",
       "dataset": "rilan_portfolio_rum_v1"
     }
-  ],
-  "durable_objects": {
-    "bindings": [
-      {
-        "name": "PORTFOLIO_DRAFTS",
-        "class_name": "PortfolioDrafts"
-      }
-    ]
-  },
-  "migrations": [
-    {
-      "tag": "portfolio-drafts-v1",
-      "new_sqlite_classes": [
-        "PortfolioDrafts"
-      ]
-    }
   ]
 }
