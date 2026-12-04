@@ -1,0 +1,66 @@
+name: Portfolio CMS drafts
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Probe storage, read a draft, or save public-only draft text"
+        required: true
+        type: choice
+        options: [probe, read, save]
+        default: probe
+      collection:
+        description: "Entry type"
+        type: choice
+        options: [projects, posts]
+        default: projects
+      slug:
+        description: "Existing entry slug"
+        type: string
+      expected_revision:
+        description: "Current draft revision (zero for new)"
+        default: "0"
+        type: string
+      draft_json:
+        description: "PUBLIC content only. Workflow inputs may be visible; never enter credentials or private data."
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  draft:
+    if: github.actor_id == '65199603' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Authenticate and operate on isolated drafts
+        env:
+          OPERATION: ${{ inputs.operation }}
+          COLLECTION: ${{ inputs.collection }}
+          SLUG: ${{ inputs.slug }}
+          EXPECTED_REVISION: ${{ inputs.expected_revision }}
+          DRAFT_JSON: ${{ inputs.draft_json }}
+        run: |
+          node --input-type=module <<'JS'
+          const requestUrl=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+          requestUrl.searchParams.set("audience","rilan-portfolio-cms");
+          const tokenResponse=await fetch(requestUrl,{headers:{Authorization:"Bearer "+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});
+          if(!tokenResponse.ok)throw Error("OIDC token request failed");
+          const token=(await tokenResponse.json()).value;
+          const op=process.env.OPERATION;
+          const path=op==="probe"?"probe":process.env.COLLECTION+"/"+process.env.SLUG;
+          if(op!=="probe"&&!/^(projects|posts)\/[a-z0-9-]{1,100}$/.test(path))throw Error("Invalid entry");
+          let body;
+          if(op==="save")body=JSON.stringify({expectedRevision:Number(process.env.EXPECTED_REVISION),draft:JSON.parse(process.env.DRAFT_JSON)});
+          const res=await fetch("https://portfolio.mohammedrilan-ksa.workers.dev/api/cms/"+path,{method:op==="save"?"PUT":"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body,redirect:"error"});
+          const data=await res.json();
+          if(!res.ok)throw Error("CMS request failed: HTTP "+res.status+" "+String(data.error||""));
+          if(op==="probe"){if(data.authenticated!==true||data.persistence!==true)throw Error("Persistence probe failed");console.log("Authenticated storage probe passed.");}
+          else {console.log("Draft revision: "+data.revision);await import("node:fs/promises").then(fs=>fs.writeFile("portfolio-draft-result.json",JSON.stringify(data,null,2)));}
+          JS
+      - name: Export draft result
+        if: inputs.operation != 'probe'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-public-draft
+          path: portfolio-draft-result.json
+          retention-days: 1

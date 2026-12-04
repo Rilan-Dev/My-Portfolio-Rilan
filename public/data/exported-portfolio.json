@@ -1070,7 +1070,7 @@
           "Classification API",
           "Review outcome"
         ],
-        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "evidenceStatus": "Public web deployment reached its sign-in screen on December 4, 2026; classification and authenticated functionality were not verified.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -1115,7 +1115,7 @@
           "Role-scoped workflow",
           "Web/mobile interface"
         ],
-        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "evidenceStatus": "Documented scope and source reference; the repository's public deployment returned HTTP 404 on December 4, 2026. No live demo is claimed.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -1159,7 +1159,7 @@
           "Mobile state",
           "Error/retry handling"
         ],
-        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "evidenceStatus": "Public Google Play listing verified on December 4, 2026. The listing is not a physical-device installation or functional acceptance test.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -1470,10 +1470,10 @@
         ]
       },
       {
-        "title": "Portfolio CMS — Firebase-Backed Editing",
+        "title": "Portfolio CMS — Versioned Publishing",
         "slug": "portfolio-cms",
         "category": "web development",
-        "description": "Personal portfolio content-management implementation with a responsive public site, authenticated editing and data recovery.",
+        "description": "Personal portfolio with a responsive public site, generated static pages, local draft editing and Git-reviewed publication. The legacy shared Firebase editor has been retired.",
         "image": "./assets/images/covers/portfolio-cms.svg",
         "technologies": [
           "JavaScript",
@@ -1485,8 +1485,8 @@
         "role": "Portfolio owner and development",
         "features": [
           "Public content and case-study pages",
-          "Admin dashboard",
-          "Static release and backup workflows"
+          "Local draft editing and validated export",
+          "Static release and Git-reviewed publication"
         ],
         "visibility": "case-study",
         "link": "https://portfolio.mohammedrilan-ksa.workers.dev",
@@ -2309,7 +2309,14 @@
             "title": "Trade-offs & validation",
             "text": "3D rendering adds device cost; test fallback and accessibility. No real transaction acceptance asserted."
           }
-        ]
+        ],
+        "link": "https://fabric-fusion-web-app.vercel.app",
+        "gallery": [
+          "./assets/images/evidence/fabric-fusion-commerce-public-home.jpg"
+        ],
+        "galleryCaption": "Actual browser capture of the public TextTiles commerce prototype, December 4, 2026. No completed purchase or payment is claimed.",
+        "demoVideo": "./assets/media/fabric-fusion-commerce-public-walkthrough.webm",
+        "demoVideoCaption": "Silent recording of the public landing page and scrolling interaction."
       }
     ]
   },
