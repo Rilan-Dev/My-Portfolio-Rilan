@@ -112,7 +112,7 @@ assert.match(read("public/assets/css/ux.css"),/prefers-reduced-motion:reduce/);
 assert.match(read("public/assets/css/ux-pages.css"),/@media print/);
 assert.ok(!read("public/assets/js/project-detail.js").includes("document.querySelector(link[rel=canonical])"),
   "Project details must not fail on the canonical selector");
-assert.match(read("public/sitemap.xml"),/project-detail\.html\?slug=/);
+assert.match(read("public/sitemap.xml"),/work\/clara-ai-platform\.html/);
 
 console.log("PASS portfolio:", json.portfolio.projects.length, "projects,", json.blog.posts.length,
   "articles,", optimized, "optimized images /", Math.round(optimizedTotalBytes / 1024), "KiB total");

@@ -297,7 +297,25 @@
           "Context assembly",
           "Cited answer"
         ],
-        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "A knowledge assistant must retrieve evidence from the intended knowledge base, not merely produce a fluent answer."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate ingestion, retrieval, context assembly and generation. Measure grounding separately from provider latency and test multilingual queries, document replacement and access boundaries."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Shared indexes simplify operations but require reliable tenant filters. Per-collection isolation increases operational complexity."
+          },
+          {
+            "title": "Evidence boundary",
+            "text": "Documented architecture and contributions; cross-tenant and load acceptance require release-specific tests."
+          }
+        ]
       },
       {
         "slug": "doable-ai-builder",
@@ -332,7 +350,25 @@
           "Publish & release"
         ],
         "evidenceStatus": "Fork and source review; full production acceptance remains separate.",
-        "github": "https://github.com/Rilan-Dev/Doable"
+        "github": "https://github.com/Rilan-Dev/Doable",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "A generated application builder must accommodate model variation and isolate untrusted preview output."
+          },
+          {
+            "title": "Design approach",
+            "text": "Separate provider adapters from workspace identity and tool authorization. Resolve permitted preview dependencies in an isolated runtime and gate publishing on validation."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Provider-neutral contracts improve portability but must preserve capability differences. Preview success does not prove safe production deployment."
+          },
+          {
+            "title": "Evidence boundary",
+            "text": "Fork-based integration and research; upstream features are not original authorship."
+          }
+        ]
       },
       {
         "slug": "dynamic-ui-runtime",
@@ -365,7 +401,25 @@
           "Isolated preview",
           "Versioned release"
         ],
-        "evidenceStatus": "Source-backed development; live acceptance varies."
+        "evidenceStatus": "Source-backed development; live acceptance varies.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Editor, runtime and public release must agree on dependencies and the exact version rendered."
+          },
+          {
+            "title": "Design approach",
+            "text": "Track a versioned artifact, resolve permitted dependencies, validate before publishing and retain a rollback target. Distinguish gateway failures from rendering errors."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Flexible rendering increases compatibility and isolation requirements; explicit dependency registration constrains the runtime."
+          },
+          {
+            "title": "Evidence boundary",
+            "text": "Release-safety tests exist in reviewed source; production isolation and browser acceptance remain separate."
+          }
+        ]
       },
       {
         "slug": "camofox-control-center",
@@ -398,7 +452,25 @@
           "Durable state & outbox",
           "Realtime reconciliation"
         ],
-        "evidenceStatus": "Architecture reviewed; feature-level acceptance varies."
+        "evidenceStatus": "Architecture reviewed; feature-level acceptance varies.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "A browser control plane must track real tabs without treating browser runtime handles as durable records."
+          },
+          {
+            "title": "Design approach",
+            "text": "Route UI, REST and MCP commands through shared services. Persist lifecycle state and reconcile expired leases and disconnected browsers."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Browser operations can fail between durable state transitions. Recovery must be idempotent and avoid disrupting unrelated sessions."
+          },
+          {
+            "title": "Evidence boundary",
+            "text": "Architecture and test modules reviewed; individual native-browser features require physical-device verification."
+          }
+        ]
       },
       {
         "slug": "bridgehead-infrastructure",
@@ -431,7 +503,25 @@
           "Remote operation",
           "Execution history"
         ],
-        "evidenceStatus": "Source-backed scope; not an independent security certification."
+        "evidenceStatus": "Source-backed scope; not an independent security certification.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Remote administration requires predictable authorization, approval boundaries and execution evidence."
+          },
+          {
+            "title": "Design approach",
+            "text": "Check client grants against server identity, scope operations, use private connectivity and record execution status. Diagnose unreachable peers independently of command failures."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Remote convenience must not bypass least privilege; approval and audit need to survive network failures."
+          },
+          {
+            "title": "Evidence boundary",
+            "text": "Source routes and authorized connector execution reviewed; not an independent security certification."
+          }
+        ]
       },
       {
         "title": "AI Comms Agent — Human-in-the-Loop Communications",
@@ -493,7 +583,25 @@
           "Quality rules",
           "Reporting"
         ],
-        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness."
+        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness.",
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Heterogeneous database metadata needs consistent identity and operational tracking."
+          },
+          {
+            "title": "Design approach",
+            "text": "Use connector-specific extraction with a normalized catalogue; retain source identifiers and scan receipts. Test retries, paging and recovery."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Common contracts reduce UI complexity but must preserve database-specific semantics. Large catalogues need bounded pagination."
+          },
+          {
+            "title": "Evidence boundary",
+            "text": "Documented engineering scope; full native-engine acceptance and production benchmarks remain separate."
+          }
+        ]
       },
       {
         "slug": "hybrid-kubernetes",
@@ -1530,7 +1638,7 @@
         "category": "AI Research",
         "date": "2026-12-04",
         "excerpt": "Research on graph relationships and iterative retrieval.",
-        "content": "## Baseline\nParse, chunk, embed, retrieve and assemble cited answers. Evaluate retrieval separately from answer fluency.\n\n## Graph and agents\nGraph retrieval represents entity relationships for multi-hop questions. Agentic retrieval introduces bounded query decomposition and tool selection.\n\n## Acceptance\nCompare against a simple baseline using fixed questions, source coverage, latency and error cases.",
+        "content": "## Baseline\nParse, chunk, embed, retrieve and assemble cited answers. Evaluate retrieval separately from answer fluency.\n\n## Graph and agents\nGraph retrieval represents entity relationships for multi-hop questions. Agentic retrieval introduces bounded query decomposition and tool selection.\n\n## Acceptance\nCompare against a simple baseline using fixed questions, source coverage, latency and error cases.\n\n## Establish a baseline\nUse representative answerable, ambiguous and unanswerable questions. Include document-specific lookups, cross-document relationships and multilingual queries. Preserve source identifiers so retrieval errors can be traced to a corpus version.\n\n## Separate retrieval layers\nVector search finds semantically similar text. Structured metadata enforces document and tenant boundaries. Graph traversal can help answer explicit relationships, but edges require maintenance. Preserve source references across candidate paths.\n\n## Measure outcomes\nCompare recall of supporting passages, ranking, answer grounding and citation precision. A reranker can improve certain questions and hurt others. Separate retrieval and generation latency. Compare changes to chunking against a fixed evaluation corpus.\n\n## Handle incomplete evidence\nDistinguish absent evidence from a failed search. Agentic retrieval needs a stopping condition and bounded tool budget. When no retrieved passage supports the answer, explain the limitation instead of generating details.\n\n## Release criteria\n- Stable source identifiers and tested tenant boundaries.\n- Representative multilingual queries.\n- Reproducible quality and latency baseline.\n- Promotion only when measured improvement justifies the operational cost.",
         "image": "./assets/images/covers/editorial-graph-agentic-rag.svg"
       },
       {
@@ -1602,7 +1710,7 @@
         "category": "AI Engineering",
         "date": "2026-12-04",
         "excerpt": "Model adapters should be separated from tool orchestration and application state.",
-        "content": "## Contracts\nNormalize message, streaming and tool-call events at the provider boundary. Keep provider-specific capabilities explicit instead of assuming identical behavior.\n\n## Orchestration\nSeparate the agent loop, tool registry, authorization and state. Add limits, cancellation and error normalization.\n\n## Evaluation\nTest equivalent requests across providers and compare latency, tool correctness and output quality. Failover must not duplicate side effects.",
+        "content": "## Contracts\nNormalize message, streaming and tool-call events at the provider boundary. Keep provider-specific capabilities explicit instead of assuming identical behavior.\n\n## Orchestration\nSeparate the agent loop, tool registry, authorization and state. Add limits, cancellation and error normalization.\n\n## Evaluation\nTest equivalent requests across providers and compare latency, tool correctness and output quality. Failover must not duplicate side effects.\n\n## Design around capabilities\nStreaming text, tool calls, structured output, embeddings, realtime audio and cancellation are separate capabilities. A provider registry should identify which operations a model supports before a run starts. Unsupported operations must fail explicitly rather than silently change behavior.\n\n## Normalize events, not provider semantics\nDistinguish text deltas, tool call identifiers, arguments, completion, usage and terminal errors. Retain provider request identifiers for diagnosis. Validate arguments against tool schemas and authorize side effects independently of the model.\n\n## Bound execution and recovery\nSet per-run time limits, tool budgets and context limits. Retrying a model request must not replay a completed external operation. Use stable operation identifiers for reconciliation; propagate cancellation upstream and record incomplete actions for review.\n\n## Evaluation\nCompare providers using identical prompt fixtures and supported capabilities. Record quality, tool correctness, time to first token and total duration separately. Include malformed tool arguments, partial streams, timeouts and rate limits. Fallback must preserve data and tool permissions.\n\n## Acceptance checklist\n- Model discovery reports supported capabilities.\n- Streaming failures terminate visibly.\n- Tool authorization is independent of model output.\n- Retries avoid duplicate external effects.\n- Benchmarks identify their workload and environment.",
         "image": "./assets/images/covers/editorial-provider-adapters.svg"
       },
       {
@@ -1620,7 +1728,7 @@
         "category": "AI Engineering",
         "date": "2026-12-04",
         "excerpt": "Runtime rendering, dependencies and publishing boundaries.",
-        "content": "## Preview\nResolve imports and transform source in an isolated runtime. Explicitly register permitted dependencies and reject unsupported modules.\n\n## Release\nValidate a versioned artifact before publishing. Separate preview from production, preserve rollback and verify runtime health after promotion. Never assume a rendered preview proves tenant isolation.",
+        "content": "## Preview\nResolve imports and transform source in an isolated runtime. Explicitly register permitted dependencies and reject unsupported modules.\n\n## Release\nValidate a versioned artifact before publishing. Separate preview from production, preserve rollback and verify runtime health after promotion. Never assume a rendered preview proves tenant isolation.\n\n## Preview and publish are different trust domains\nA preview is designed for iteration; a public release needs stable delivery. Generated source may contain invalid imports or incompatible runtime APIs. Isolate previews from editor credentials and production data. Resolve dependencies through explicitly supported paths.\n\n## Validate the release artifact\nCapture project revision, entry point, runtime configuration and resolved dependency versions. Validate before publication rather than rebuilding mutable workspace state. A rendered preview does not establish production routing, authentication or tenant isolation.\n\n## Promote deliberately\nA release record identifies the artifact served by the public route. Check both gateway and runtime health; distinguish configuration, transform and execution errors. Promotion and rollback should have traceable results. Never expose unpublished source or secrets in public routes.\n\n## Exercise failure paths\nTest missing imports, incompatible components, failed health checks, interrupted publication and rollback. Include direct public navigation, assets, invalid project identifiers and concurrent projects. Record the exact tested version.\n\n## Trade-offs\nFlexible runtimes reduce separate deployment infrastructure but increase compatibility and isolation responsibilities. Cache transformations only when cache keys include the correct revision and configuration. Treat tenant separation and execution authorization as independent requirements.",
         "image": "./assets/images/covers/editorial-runtime-publishing.svg"
       },
       {

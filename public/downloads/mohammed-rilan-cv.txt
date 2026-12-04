@@ -1,0 +1,37 @@
+Mohammed Rilan J
+Full-Stack & AI Engineer
+mohammedrilan.ksa@gmail.com | +971 58 830 1156 | Dubai, United Arab Emirates
+https://portfolio.mohammedrilan-ksa.workers.dev
+https://github.com/Rilan-Dev
+
+PROFESSIONAL SUMMARY
+Full-stack and AI engineer based in Dubai, UAE. Experience in web and mobile applications, backend APIs, applied AI and retrieval, enterprise data workflows and container-based deployment.
+
+EXPERIENCE
+Full Stack & AI Engineer — SMTS Contracting LLC
+June 2026 — Present · UAE (remote)
+Full-stack web applications, configurable business CMS, UI enhancements, Next.js/Vercel migrations, separated UAT/production environments and deployment operations.
+
+Full Stack, Mobile & AI Developer — Amaze-Tech Clans Ltd
+Through June 2026 · India
+Client web/mobile applications and API integrations across SaaS, logistics, AI, e-commerce and enterprise systems using Flutter, React/Next.js, Django/Laravel/.NET and Docker-based operations.
+
+Freelance Mobile & Web Developer
+June 2022 — December 2023 · Contract
+Android Kotlin/Java, Flutter and web applications with Firebase/MySQL, authentication, API integrations and delivery support; overlaps with salaried work.
+
+SELECTED ENGINEERING WORK
+Clara AI Platform — Multi-Tenant AI Assistants — AI, full-stack and platform contributions. Knowledge-base ingestion and RAG workflows; Organizational roles and assistant configuration
+AI Comms Agent — Human-in-the-Loop Communications — Product engineering and integrations. Email summaries and draft workflows; Approval-aware interactions
+SMTS Digital Platforms & Content Management — Full-stack and deployment contributions. Content-management and portfolio workflows; Responsive layouts and reusable UI
+Enterprise Data Governance & Quality Suite — Backend API, data workflows and product contributions. Data discovery and metadata management; Tenant-aware enterprise operations
+Staro Modular — Kubernetes SaaS Deployment — Infrastructure engineering and deployment configuration. Namespace and resource policy organization; Django API and worker deployments
+
+TECHNICAL SKILLS
+Languages / frontend: TypeScript, JavaScript, Python, Dart, Kotlin, Java, React, Next.js, Flutter
+Backend / data: Django REST Framework, Node.js, REST, PostgreSQL, MySQL, SQL Server, Redis, Qdrant
+AI / integration: RAG, LLM APIs, model providers, MCP, tool calling, voice integration
+Infrastructure: Docker, Linux, Kubernetes, Git, CI/CD, Cloudflare, Jenkins, GitHub Actions
+
+EDUCATION
+Karaikal Polytechnic College of Engineering | 2019 — 2022 | Diploma in Information Technology · Karaikal, Puducherry, India.

@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Static full-stack and AI engineer portfolio; no bundler is required",
   "scripts": {
-    "build": "node scripts/validate-portfolio.mjs && node scripts/check-content-integrity.mjs",
-    "test": "node scripts/validate-portfolio.mjs && node scripts/check-content-integrity.mjs"
+    "build": "node scripts/validate-portfolio.mjs && node scripts/check-content-integrity.mjs && node scripts/generate-static-pages.mjs --check",
+    "test": "node scripts/validate-portfolio.mjs && node scripts/check-content-integrity.mjs && node scripts/generate-static-pages.mjs --check",
+    "generate:pages": "node scripts/generate-static-pages.mjs"
   }
 }
