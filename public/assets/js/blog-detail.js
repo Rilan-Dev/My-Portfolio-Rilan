@@ -74,7 +74,7 @@ async function loadArticle() {
     }
     document.title = post.title + " | Mohammed Rilan J";
     const canonical = document.querySelector("link[rel=canonical]");
-    if (canonical) canonical.href = "https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=" + encodeURIComponent(slugFor(post));
+    if (canonical) canonical.href = "https://portfolio.mohammedrilan-ksa.workers.dev/notes/" + encodeURIComponent(slugFor(post)) + ".html";
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = post.excerpt || "Engineering notes";
     const copyButton = el("copy-article-link");

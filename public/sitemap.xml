@@ -1,68 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/resume.html</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=clara-ai-platform</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=doable-ai-builder</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=dynamic-ui-runtime</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=camofox-control-center</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=bridgehead-infrastructure</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=ai-comms-agent</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=enterprise-data-governance</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=hybrid-kubernetes</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=cloudflare-home-server</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=nexa-personal-assistant</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=equitenant</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=smts-cms</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=nexahub</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=star-city-interiors</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=twsl-logistics</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=matrimonial-web</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=cyberbullying-ai</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=school-management</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=mtton-student-app</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=mtton-erp</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=carwataxi</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=megzy-admin</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=megzy-customer</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=estore-commerce</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=matrimonial-mobile</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=rag-agentic-ai</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=portfolio-cms</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=shopcms</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=nadir-investment</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=dynamic-ui-and-cms</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=jenkins-container-operations</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=database-cdc-lab</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=database-migration-recovery</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=local-llm-research</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=ai-source-library</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=data-platform-stack</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=sql-server-backup-manager</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=tiny-llm-training</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=callflow-automation</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=staro-modular-platform</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=clara-knowledge-assistant</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=talentbridge-platform</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=visual-application-builder</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=fabric-fusion-commerce</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=reliable-retrieval-ai-applications</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=release-checklist-full-stack-teams</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=responsive-ux-flexible-grids</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=graph-agentic-rag</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=cloudflare-tunnel-publishing</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=docker-network-recovery</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=jenkins-lts-upgrade</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=kubernetes-wireguard</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=kafka-debezium-cdc</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=oracle-recovery</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=vercel-git-identity</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=provider-adapters</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=browser-control-plane</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=runtime-publishing</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=source-library-provenance</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=llm-training-lab</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=simulation-first-integrations</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=tenant-gitops</loc></url>
-  <url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/blog.html?slug=versioned-cms</loc></url>
-</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/hire.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/resume.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/resume-ats.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/index.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/index.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/clara-ai-platform.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/doable-ai-builder.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/dynamic-ui-runtime.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/camofox-control-center.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/bridgehead-infrastructure.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/ai-comms-agent.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/enterprise-data-governance.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/hybrid-kubernetes.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/cloudflare-home-server.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/nexa-personal-assistant.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/equitenant.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/smts-cms.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/nexahub.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/star-city-interiors.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/twsl-logistics.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/matrimonial-web.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/cyberbullying-ai.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/school-management.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/mtton-student-app.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/mtton-erp.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/carwataxi.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/megzy-admin.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/megzy-customer.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/estore-commerce.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/matrimonial-mobile.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/rag-agentic-ai.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/portfolio-cms.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/shopcms.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/nadir-investment.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/dynamic-ui-and-cms.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/jenkins-container-operations.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/database-cdc-lab.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/database-migration-recovery.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/local-llm-research.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/ai-source-library.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/data-platform-stack.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/sql-server-backup-manager.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/tiny-llm-training.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/callflow-automation.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/staro-modular-platform.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/clara-knowledge-assistant.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/talentbridge-platform.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/visual-application-builder.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/work/fabric-fusion-commerce.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/reliable-retrieval-ai-applications.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/release-checklist-full-stack-teams.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/responsive-ux-flexible-grids.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/graph-agentic-rag.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/cloudflare-tunnel-publishing.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/docker-network-recovery.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/jenkins-lts-upgrade.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/kubernetes-wireguard.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/kafka-debezium-cdc.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/oracle-recovery.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/vercel-git-identity.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/provider-adapters.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/browser-control-plane.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/runtime-publishing.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/source-library-provenance.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/llm-training-lab.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/simulation-first-integrations.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/tenant-gitops.html</loc></url>
+<url><loc>https://portfolio.mohammedrilan-ksa.workers.dev/notes/versioned-cms.html</loc></url></urlset>

@@ -138,6 +138,14 @@ function renderCaseStudy(project, projects) {
     if (project.evidenceStatus) section.append(create("p", "architecture-caption", project.evidenceStatus));
     overview.append(section);
   }
+  if (Array.isArray(project.engineeringNotes)) {
+    const details = create("section", "architecture-section");
+    details.append(create("h3", "h4", "Engineering decisions"));
+    for (const item of project.engineeringNotes) {
+      details.append(create("h4", "", item.title), create("p", "", item.text));
+    }
+    overview.append(details);
+  }
   // No unsupported completion percentages, satisfaction metrics or invented timelines.
   const stats = $("project-stats");
   stats.replaceChildren();
@@ -173,7 +181,7 @@ function renderCaseStudy(project, projects) {
   }
   document.title = project.title + " | Mohammed Rilan J";
   const canonical = document.querySelector("link[rel=canonical]");
-  if (canonical) canonical.href = "https://portfolio.mohammedrilan-ksa.workers.dev/project-detail.html?slug=" + encodeURIComponent(project.slug);
+  if (canonical) canonical.href = "https://portfolio.mohammedrilan-ksa.workers.dev/work/" + encodeURIComponent(project.slug) + ".html";
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = project.description || "Engineering case study";
 }

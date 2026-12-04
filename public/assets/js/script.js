@@ -187,8 +187,8 @@ async function initializeApplication() {
 
   // Article parsing is deferred to the dedicated detail page.
 
-  await loadInitialData();
   initStaticFunctionality();
+  await loadInitialData();
   bindDynamicInteractions();
   // Public content is a deterministic, reviewed release.
 }
@@ -1140,45 +1140,37 @@ function initStaticFunctionality() {
     });
   }
 
-  const navigationLinks = document.querySelectorAll("[data-nav-link]");
-  const pages = document.querySelectorAll("[data-page]");
-  if (navigationLinks.length && pages.length) {
-    navigationLinks.forEach((link) => {
-      link.addEventListener("click", function () {
-        const targetPage = this.textContent.toLowerCase().trim();
-
-        const updateView = () => {
-          pages.forEach((page) => {
-            page.classList.toggle("active", page.dataset.page === targetPage);
-          });
-          navigationLinks.forEach((navLink) => {
-            const active = navLink === this;
-            navLink.classList.toggle("active", active);
-            if (active) navLink.setAttribute("aria-current", "page");
-            else navLink.removeAttribute("aria-current");
-          });
-        };
-        // Avoid crossfaded page snapshots ghosting over text. The active tab
-        // uses a short, accessible CSS entrance instead.
-        updateView();
-        history.replaceState(null, "", "#" + targetPage);
-        window.scrollTo({top:0,behavior:"instant"});
-      });
+  const navigationLinks = [...document.querySelectorAll("[data-nav-link]")];
+  const pages = [...document.querySelectorAll("[data-page]")];
+  const sections = new Set(pages.map(page => page.dataset.page));
+  function activate(section, options = {}) {
+    if (!sections.has(section)) return;
+    const target = pages.find(page => page.dataset.page === section);
+    pages.forEach(page => { const active = page === target; page.classList.toggle("active", active); page.hidden = !active; });
+    navigationLinks.forEach(link => {
+      const active = link.textContent.trim().toLowerCase() === section;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
     });
+    if (options.history && location.hash !== "#" + section) history.pushState(null, "", "#" + section);
+    if (options.focus) {
+      const heading = target.querySelector("h2");
+      if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
+    }
+    if (options.scroll) window.scrollTo({top:0,behavior:"instant"});
   }
-
-  const initialPage = location.hash.replace("#", "").toLowerCase();
-  if (["about", "resume", "portfolio", "blog", "contact"].includes(initialPage)) {
-    const trigger = [...navigationLinks].find(el => el.textContent.trim().toLowerCase() === initialPage);
-    trigger?.click();
-  }
-  document.querySelectorAll("[data-section-link]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const section = link.dataset.sectionLink;
-      const nav = [...navigationLinks].find((button) => button.textContent.trim().toLowerCase() === section);
-      if (nav) { event.preventDefault(); nav.click(); }
-    });
-  });
+  const fromLocation = () => {
+    const section = location.hash.slice(1).toLowerCase();
+    if (!section || sections.has(section)) activate(section || "about");
+  };
+  navigationLinks.forEach(link => link.addEventListener("click", () => activate(link.textContent.trim().toLowerCase(), {history:true,focus:true,scroll:true})));
+  addEventListener("hashchange", fromLocation);
+  addEventListener("popstate", fromLocation);
+  fromLocation();
+  document.querySelectorAll("[data-section-link]").forEach(link => link.addEventListener("click", event => {
+    if (!sections.has(link.dataset.sectionLink)) return;
+    event.preventDefault(); activate(link.dataset.sectionLink,{history:true,focus:true,scroll:true});
+  }));
   bindBlogCards();
   initContactFormHandler();
   staticFeaturesInitialized = true;
