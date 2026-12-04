@@ -31,3 +31,5 @@ LinkedIn direct compose resolved the intended profile in the owner's authenticat
 
 ## Deployment correction
 The initial Cloudflare preview failed with the combined new bindings. The SQLite Durable Object migration has been separated into wrangler.cms.jsonc and worker/full.mjs to preserve production. The default deployment excludes PORTFOLIO_DRAFTS; the authenticated CMS returns unavailable after authorization until an authorized production migration is applied. The full configuration passed local dry-run; remote migration and authenticated persistence remain unverified.
+
+The second Cloudflare preview also failed with only the Analytics Engine binding. Both optional backend configurations are preserved (wrangler.analytics.jsonc and wrangler.cms.jsonc); the default deployment has been restored to the known-good static asset configuration and the public analytics controls are disabled. Production backend activation remains blocked by Cloudflare deployment permissions/configuration. No analytics collection is claimed.

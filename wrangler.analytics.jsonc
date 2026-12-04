@@ -1,0 +1,19 @@
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "main": "worker/index.mjs",
+  "analytics_engine_datasets": [
+    {
+      "binding": "PORTFOLIO_ANALYTICS",
+      "dataset": "rilan_portfolio_rum_v1"
+    }
+  ]
+}

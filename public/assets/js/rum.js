@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const PREF="portfolio-performance-opt-in";
-const supported=location.hostname==="portfolio.mohammedrilan-ksa.workers.dev"||location.hostname.endsWith("-portfolio.mohammedrilan-ksa.workers.dev");
+const supported=false; // Enable only after the analytics deployment and readback are verified.
 function enabled(){try{return supported&&navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=="1"&&localStorage.getItem(PREF)==="yes"}catch{return false}}
 function category(){const p=location.pathname.replace(/\.html$/,"");if(p==="/ar"||p.startsWith("/ar/"))return "arabic";if(/^\/work\/[^/]+$/.test(p)&&p!=="/work/index")return "project";if(/^\/notes\/[^/]+$/.test(p)&&p!=="/notes/index")return "article";if(/^\/(work|notes)(\/|$)/.test(p))return "directory";if(/^\/(cv|resume)/.test(p))return "resume";if(p==="/hire")return "recruiter";if(p==="/"||p==="/index")return "home";return null}
 const c=category();let lcp,cls=0,clsSupported=false,sent=false;const observers=[];
