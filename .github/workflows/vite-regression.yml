@@ -1,7 +1,7 @@
 name: Vite browser regression
 on:
   pull_request:
-    paths: ["src/**", "data/**", "public/**", "scripts/**", "tests/**", "package*.json", "vite*.ts", "tsconfig.json", "index.html", ".github/workflows/vite-regression.yml"]
+    paths: ["src/**", "data/**", "public/**", "scripts/**", "tests/**", "backend/**", "package*.json", "vite*.ts", "tsconfig.json", "index.html", ".github/workflows/vite-regression.yml"]
 permissions:
   contents: read
 jobs:
@@ -16,8 +16,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npx playwright install --with-deps chromium firefox
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run qa
+        env:
+          QA_WEBKIT: "1"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
