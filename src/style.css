@@ -32,3 +32,19 @@ footer{max-width:1450px;padding:20px 28px}
 @media(max-width:700px){.layout{display:block;padding:16px}.profile-panel{position:static;margin-bottom:20px;display:grid;grid-template-columns:70px 1fr;gap:4px 14px;align-items:center}.profile-panel .avatar{width:70px;height:70px;grid-row:span 3;margin:0;border-radius:12px}.profile-panel .eyebrow,.profile-panel h2,.profile-panel .role{margin:0}.profile-panel h2{font-size:20px}.profile-panel details,.side-hire{grid-column:1/-1}.profile-contacts{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.topbar{padding:12px 16px}.topbar nav{gap:6px 15px}.hero{padding:20px}.system-map{max-width:100%}.orbit{aspect-ratio:1.6}.tiles{grid-template-columns:1fr}.metrics{gap:14px}.cv-layout .profile-panel{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{.topbar,.profile-panel,footer,.actions,.skip{display:none!important}.layout{display:block;padding:0}.layout main{max-width:none}.cv{padding:0}.cv-layout{display:block}}
+
+/* Keep the mobile landing page and recruiter actions above the initial fold. */
+.profile-panel summary{min-height:36px;display:list-item;align-content:center}
+.hero .actions .primary{background:#f3cb83;border-color:#f3cb83;color:#19232c}
+@media(max-width:700px){
+ .profile-panel{padding:12px 14px;margin-bottom:14px}
+ .profile-panel details{padding-top:4px}
+ .profile-panel .side-hire{margin-top:0;font-size:13px}
+ .hero{gap:16px}
+ .hero .lead{font-size:15px;line-height:1.5}
+ .hero .actions{gap:8px;margin:14px 0}
+ .hero .actions a{font-size:13px;padding:8px 12px;min-height:44px}
+ .hero .actions .primary{flex:1 1 100%;justify-content:center}
+ .hero .actions a:not(.primary){flex:1 1 125px;justify-content:center}
+ .topbar nav a{min-height:44px;display:flex;align-items:center}
+}
