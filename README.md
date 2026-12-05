@@ -18,6 +18,6 @@ src/App.tsx defines the shared layout; src/pages and src/components provide reus
 
 The native Vite build creates dist/ with React-prerendered pages and hashed application, content and framework bundles. No Arabic page source duplication. Existing direct URLs and legacy detail links remain supported. The generated HTML documents are deployment artifacts, never maintained source.
 
-All three hosting platforms publish dist/. See DEPLOYMENT.md. The separate owner-only backend remains deployed but its database configuration is pending. Never put database credentials into Vite variables. Analytics remains disabled.
+All three hosting platforms publish dist/. See DEPLOYMENT.md. The separate owner-only backend is deployed and its restricted production database connection is configured. Authenticated persistence is verified by the owner-only GitHub workflow. Never put database credentials into Vite variables. Analytics remains disabled.
 
 Historical phase reports describe the retired static implementation; Git preserves its history.

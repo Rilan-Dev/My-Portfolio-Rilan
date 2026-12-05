@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: "Probe storage, read/save public-only draft text, or read aggregate metrics"
+        description: "Probe storage, test draft revision conflicts, read/save public-only draft text, or read aggregate metrics"
         required: true
         type: choice
-        options: [probe, read, save, metrics]
+        options: [probe, acceptance, read, save, metrics]
         default: probe
       collection:
         description: "Entry type"
@@ -32,6 +32,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Authenticate and operate on isolated drafts
         env:
           OPERATION: ${{ inputs.operation }}
@@ -43,7 +46,7 @@ jobs:
           node --input-type=module <<'JS'
           const endpoint="https://rilan-portfolio-backend.vercel.app/api/portfolio";
           const op=process.env.OPERATION;
-          if(!["probe","read","save","metrics"].includes(op))throw Error("Invalid operation");
+          if(!["probe","acceptance","read","save","metrics"].includes(op))throw Error("Invalid operation");
           const url=new URL(endpoint);
           url.searchParams.set("op",op);
           let body;
@@ -66,6 +69,39 @@ jobs:
           if(!tokenResponse.ok)throw Error("OIDC token request failed");
           const token=(await tokenResponse.json()).value;
           if(typeof token!=="string"||!token)throw Error("OIDC token missing");
+          if(op==="acceptance"){
+            // Use an existing public article. Never overwrite an existing draft.
+            const assert=(await import("node:assert/strict")).default;
+            const fs=await import("node:fs/promises");
+            const source=JSON.parse(await fs.readFile("data/exported-portfolio.json","utf8"));
+            const entry=source.blog.posts.find(p=>p.slug==="provider-adapters");
+            assert.ok(entry,"Acceptance entry missing");
+            const draft=Object.fromEntries(["slug","title","excerpt","content","category","date"].map(k=>[k,entry[k]]));
+            const call=async (operation,payload)=>{
+              const u=new URL(endpoint);u.searchParams.set("op",operation);
+              u.searchParams.set("collection","posts");u.searchParams.set("slug",entry.slug);
+              return fetch(u,{method:payload===undefined?"GET":"PUT",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},...(payload===undefined?{}:{body:JSON.stringify(payload)}),redirect:"error",signal:AbortSignal.timeout(30000)});
+            };
+            const first=await call("read");assert.equal(first.status,200);
+            const before=await first.json();
+            assert.ok(Number.isSafeInteger(before.revision)&&before.revision>=0);
+            if(before.revision===0){
+              const write=await call("save",{expectedRevision:0,draft});assert.equal(write.status,200);
+              const saved=await write.json();assert.equal(saved.revision,1);assert.deepEqual(saved.draft,draft);
+              const read=await call("read");assert.equal(read.status,200);
+              const after=await read.json();assert.equal(after.revision,1);assert.deepEqual(after.draft,draft);
+              console.log("Authenticated initial write and readback passed.");
+            }else console.log("Existing draft preserved; no overwrite attempted.");
+            const conflict=await call("save",{expectedRevision:0,draft});assert.equal(conflict.status,409);
+            const result=await conflict.json();assert.equal(result.revision,Math.max(1,before.revision));
+            const final=await call("read");assert.equal(final.status,200);
+            const readback=await final.json();assert.equal(readback.revision,result.revision);assert.deepEqual(readback.draft,before.revision===0?draft:before.draft);
+            const metrics=await call("metrics");assert.equal(metrics.status,200);
+            const aggregates=await metrics.json();assert.equal(aggregates.days,7);assert.ok(Array.isArray(aggregates.categories));
+            console.log("Stale revision rejected; draft preserved; protected aggregate read passed.");
+            await fs.writeFile("portfolio-draft-result.json",JSON.stringify({accepted:true,initialWrite:before.revision===0,revision:readback.revision,conflictRejected:true,metricsRead:true},null,2));
+            process.exit(0);
+          }
           const res=await fetch(url,{method:op==="save"?"PUT":"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body,redirect:"error",signal:AbortSignal.timeout(30000)});
           if(!res.ok)throw Error("CMS request failed: HTTP "+res.status);
           const data=await res.json();

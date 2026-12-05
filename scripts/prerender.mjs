@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {createHash} from "node:crypto";
-import {render,pagePaths,resolveRoute,metadata,href} from "../.vite-ssr/entry-server.js";
+import {render,pagePaths,resolveRoute,metadata,pageHead} from "../.vite-ssr/entry-server.js";
 const origin="https://portfolio.mohammedrilan-ksa.workers.dev";
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shell=fs.readFileSync("dist/index.html","utf8");
@@ -11,11 +11,10 @@ const write=(file,content)=>{fs.mkdirSync(path.dirname(file),{recursive:true});f
 for(const route of paths){
  const r=resolveRoute(route),m=metadata(r),target=route==="/"?"index.html":route.endsWith("/")?route.slice(1)+"index.html":route.slice(1)+".html";
  const isAlias=route==="/project-detail"||route==="/blog";
- const altPath=r.path+(r.kind==="work"||r.kind==="notes"?"/":"");
- const alt=href(altPath,r.lang==="en"?"ar":"en");
- const tags='<meta name="description" content="'+esc(m.description)+'"><meta name="robots" content="'+(m.noindex||isAlias?"noindex, follow":"index, follow")+'"><link rel="canonical" href="'+esc(origin+m.canonical)+'">'+(!m.noindex&&!isAlias?'<link rel="alternate" hreflang="'+r.lang+'" href="'+esc(origin+m.canonical)+'"><link rel="alternate" hreflang="'+(r.lang==="en"?"ar":"en")+'" href="'+esc(origin+alt)+'"><link rel="alternate" hreflang="x-default" href="'+esc(origin+href(altPath,"en"))+'">':"")+'<meta property="og:title" content="'+esc(m.title)+'"><meta property="og:description" content="'+esc(m.description)+'"><meta property="og:url" content="'+esc(origin+m.canonical)+'"><meta property="og:image" content="'+esc(origin+m.image)+'"><meta property="og:type" content="'+(r.kind==="article"?"article":"website")+'"><meta name="twitter:card" content="summary_large_image">';
- const schema=r.kind==="article"?{"@context":"https://schema.org","@type":"BlogPosting",headline:m.title,description:m.description,datePublished:r.article.date,author:{"@type":"Person",name:"Mohammed Rilan J",url:origin},mainEntityOfPage:origin+m.canonical}:r.kind==="home"?{"@context":"https://schema.org","@type":"Person",name:"Mohammed Rilan J",jobTitle:"Full-Stack & AI Engineer",url:origin}:null;
- const html=shell.replace('<html lang="en" dir="ltr">','<html lang="'+r.lang+'" dir="'+(r.lang==="ar"?"rtl":"ltr")+'">').replace(/<title>.*?<\/title>/,'<title>'+esc(m.title)+'</title>'+tags+(schema?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,"\u003c")+'</script>':"")).replace('<div id="root"></div>',()=>'<div id="root" data-route="'+esc(r.canonical)+'">'+render(route)+'</div>');
+ const head=pageHead(r,isAlias);
+ const tags=Object.entries(head.meta).map(([name,value])=>'<meta '+(name.startsWith("og:")?"property":"name")+'="'+esc(name)+'" content="'+esc(value)+'">').join("")+'<link rel="canonical" href="'+esc(head.canonical)+'">'+head.alternates.map(a=>'<link rel="alternate" hreflang="'+esc(a.lang)+'" href="'+esc(a.url)+'">').join("");
+ const schema=head.schema;
+ const html=shell.replace('<html lang="en" dir="ltr">','<html lang="'+r.lang+'" dir="'+(r.lang==="ar"?"rtl":"ltr")+'">').replace(/<title>.*?<\/title>/,'<title>'+esc(m.title)+'</title>'+tags+(schema?'<script type="application/ld+json" data-portfolio-schema>'+JSON.stringify(schema).replace(/</g,"\u003c")+'</script>':"")).replace('<div id="root"></div>',()=>'<div id="root" data-route="'+esc(r.canonical)+'">'+render(route)+'</div>');
  if(!html.includes('<h1'))throw Error("Missing prerender "+route);
  write("dist/"+target,html);
  outputs.push({route,target,canonical:m.canonical,private:m.noindex||isAlias});
