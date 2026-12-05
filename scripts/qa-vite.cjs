@@ -6,6 +6,38 @@ const record=(name,detail={})=>report.push({name,ok:true,...detail});
 async function launch(engine=chromium){const exe=engine===chromium?process.env.CHROMIUM_EXECUTABLE:process.env.FIREFOX_EXECUTABLE;return engine.launch({headless:true,...(exe?{executablePath:exe}:{}),...(engine===chromium?{args:["--no-sandbox"]}:{})})}
 (async()=>{if(srv){for(let i=0;i<30;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,300))}}
 const b=await launch();try{
+ // Design contract: fail against the old sidebar layout before implementation.
+ const ui=await b.newContext({viewport:{width:1440,height:900}}),up=await ui.newPage();
+ await up.goto(base+"/");
+ assert.equal(await up.locator(".site-header").count(),1,"premium shell exposes one site header");
+ assert.equal(await up.locator(".profile-panel").count(),0,"permanent profile sidebar is removed");
+ const wide=await up.locator(".layout").boundingBox();
+ assert.ok(wide.width>=1267,"desktop content must use at least 88% of the viewport: "+wide.width);
+ assert.equal(await up.locator(".hero-canvas").count(),1,"home hero has a dedicated visual canvas");
+ assert.equal(await up.locator(".project-card").count(),9,"home shows six projects and three editorial cards");
+ assert.equal(await up.locator(".hero a[href='/resume-ats']").count(),1);
+ assert.equal(await up.locator(".hero a[href='/contact']").count(),1);
+ await up.setViewportSize({width:768,height:1024});await up.goto(base+"/work/");
+ assert.ok(await up.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,"tablet layout must not overflow");
+ const t1=await up.locator(".project-card").nth(0).boundingBox(),t2=await up.locator(".project-card").nth(1).boundingBox();
+ assert.ok(Math.abs(t1.x-t2.x)>100,"tablet project cards use two columns");
+ await up.setViewportSize({width:390,height:844});await up.goto(base+"/");
+ assert.ok(await up.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,"mobile layout must not overflow");
+ assert.ok((await up.locator(".hero a[href='/resume-ats']").boundingBox()).y<844,"mobile CV action remains reachable in the first viewport");
+ assert.ok((await up.locator(".site-header").boundingBox()).height<180,"mobile header remains compact");
+ await up.goto(base+"/ar/");assert.equal(await up.locator("html").getAttribute("dir"),"rtl");
+ assert.ok(await up.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,"Arabic home must not overflow");
+ record("Premium shell width, sidebar removal, responsive grids, hero and bilingual actions");
+ await ui.close();
+ const reduced=await b.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"}),rp=await reduced.newPage();
+ await rp.goto(base+"/");assert.equal(await rp.locator(".hero-canvas").getAttribute("data-motion-state"),"static");
+ record("Reduced-motion hero renders without continuous animation");await reduced.close();
+ const fallback=await b.newContext({viewport:{width:1440,height:900}});
+ await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==="webgl"||type==="experimental-webgl")return null;return original.call(this,type,...args)}});
+ const fp=await fallback.newPage();await fp.goto(base+"/");
+ assert.equal(await fp.locator(".hero-visual").getAttribute("data-renderer"),"fallback");
+ assert.ok(await fp.locator(".hero-visual").isVisible());record("Hero remains visible without WebGL");await fallback.close();
+
  const ctx=await b.newContext({javaScriptEnabled:false,viewport:{width:360,height:800}});
  await Promise.all(Array.from({length:5},async(_,i)=>{const p=await ctx.newPage();for(const r of routes.filter(x=>!x.private).filter((x,n)=>n%5===i)){
  const response=await p.goto(base+r.route,{waitUntil:"domcontentloaded",timeout:15000});
