@@ -64,5 +64,27 @@ const b=await launch();try{
  const offline=await b.newContext({viewport:{width:390,height:844}}),op=await offline.newPage();await op.goto(base+"/hire");await op.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:60000});const cached=await op.evaluate(async()=>{const ks=await caches.keys(),c=await caches.open(ks.find(x=>x.startsWith("rilan-public-")));return (await c.keys()).map(x=>new URL(x.url).pathname)});assert.ok(cached.includes("/ar/work/clara-ai-platform"));assert.ok(!cached.some(x=>x.includes("/admin")||x.includes("/api/")||x.includes("/downloads/")||x.includes("/media/")));await offline.setOffline(true);await op.goto(base+"/ar/work/clara-ai-platform");assert.equal(await op.locator("html").getAttribute("dir"),"rtl");await op.getByRole("link",{name:/Switch to English/}).click();assert.match(await op.locator("main h1").innerText(),/Clara/);await offline.setOffline(false);await op.goto(base+"/privacy");await op.locator("#clear-offline").click();await op.waitForFunction(async()=>!(await caches.keys()).some(x=>x.startsWith("rilan-public-")));record("Offline bilingual navigation and cache clearing",{entries:cached.length});await offline.close();
 }finally{await b.close()}
 const f=await launch(firefox);try{const p=await f.newPage({viewport:{width:360,height:800}});for(const route of ["/","/ar/","/work/","/ar/work/clara-ai-platform","/notes/provider-adapters","/cv/ai"]){const res=await p.goto(base+route);assert.ok(res.ok()||res.status()===304,route+" HTTP "+res.status());assert.equal(await p.locator("main h1").count(),1);assert.equal(await p.locator("html").getAttribute("lang"),route.startsWith("/ar")?"ar":"en");assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1);record("Firefox "+route)}}finally{await f.close()}
+if(process.env.QA_WEBKIT==="1"){
+ const {webkit,devices}=require(process.env.PLAYWRIGHT_MODULE_PATH||"playwright");
+ const wb=await webkit.launch({headless:true,...(process.env.WEBKIT_EXECUTABLE?{executablePath:process.env.WEBKIT_EXECUTABLE}:{})});
+ try{
+  for(const [label,options] of [["WebKit desktop",{viewport:{width:1440,height:900}}],["WebKit iPhone emulation",devices["iPhone 13"]]]){
+   const wc=await wb.newContext({...options,serviceWorkers:"block"});
+   const wp=await wc.newPage();const errors=[];wp.on("pageerror",e=>errors.push(e.message));
+   for(const route of ["/","/ar/","/hire","/ar/hire","/work/clara-ai-platform","/ar/work/clara-ai-platform","/notes/provider-adapters","/ar/notes/provider-adapters","/privacy","/ar/privacy","/resume-ats","/ar/cv/ai"]){
+    const res=await wp.goto(base+route,{waitUntil:"load",timeout:20000});assert.ok(res.ok()||res.status()===304,route+" HTTP "+res.status());
+    assert.equal(await wp.locator("main h1").count(),1);assert.equal(await wp.locator("html").getAttribute("lang"),route.startsWith("/ar")?"ar":"en");
+    assert.equal(await wp.locator("html").getAttribute("dir"),route.startsWith("/ar")?"rtl":"ltr");
+    assert.ok(await wp.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,route+" horizontal overflow");
+    record(label+" "+route);
+   }
+   await wp.goto(base+"/work/clara-ai-platform");await wp.getByRole("link",{name:/Switch to Arabic/}).click();
+   await wp.waitForURL("**/ar/work/clara-ai-platform");await wp.waitForFunction(()=>document.documentElement.dir==="rtl");
+   await wp.getByRole("link",{name:/Switch to English/}).click();await wp.waitForURL("**/work/clara-ai-platform");
+   await wp.waitForFunction(()=>document.documentElement.dir==="ltr");assert.deepEqual(errors,[]);
+   record(label+" bilingual navigation and hydration");await wc.close();
+  }
+ }finally{await wb.close()}
+}
 const bad=await fetch(base+"/not-a-real-portfolio-page");assert.equal(bad.status,404);record("Unknown URL returns 404");
 })().catch(e=>{console.error(e);report.push({ok:false,error:String(e)});process.exitCode=1}).finally(()=>{fs.mkdirSync("qa",{recursive:true});fs.writeFileSync("qa/vite-migration.json",JSON.stringify(report,null,2));console.log("QA",report.filter(x=>x.ok).length,"passed",report.filter(x=>!x.ok).length,"failed");srv?.kill()});
