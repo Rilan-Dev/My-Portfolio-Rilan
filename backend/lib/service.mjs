@@ -25,11 +25,12 @@ export async function serve(req,db,{verify=authenticate,rumEnabled=false}={}){
    const m={};for(const [k,v] of Object.entries(d.metrics)){if(!Object.hasOwn(caps,k)||typeof v!=="number"||!Number.isFinite(v)||v<0||v>caps[k])return reply(400,{error:"Invalid metric"});const quantum=k==="cls"?10:100;m[k]=Math.round(v/quantum)*quantum}
    return await db.rum(d.category,m)?reply(204):reply(429,{error:"Daily category limit"});
   }
-  if(!["probe","read","save","metrics"].includes(op))return reply(404,{error:"Not found"});
+  if(!["probe","read","save","metrics","rum-probe"].includes(op))return reply(404,{error:"Not found"});
   const token=req.headers.get("Authorization")||"";if(!token.startsWith("Bearer ")||!await verify(token.slice(7)))return reply(401,{error:"Unauthorized"});
-  if(req.method!==(op==="save"?"PUT":"GET"))return reply(405,{error:"Method"});
+  if(req.method!==(op==="save"?"PUT":op==="rum-probe"?"POST":"GET"))return reply(405,{error:"Method"});
   if(op==="probe")return await db.probe()?reply(200,{authenticated:true,persistence:true}):reply(503,{error:"Probe failed"});
   if(op==="metrics")return reply(200,{days:7,categories:await db.metrics()});
+  if(op==="rum-probe")return await db.rum("synthetic",{ttfb:100,fcp:200})?reply(200,{authenticated:true,synthetic:true,persistence:true}):reply(429,{error:"Synthetic category limit"});
   const collection=u.searchParams.get("collection"),slug=u.searchParams.get("slug");
   if(!Object.hasOwn(entries,collection)||!entries[collection].includes(slug))return reply(404,{error:"Unknown entry"});
   if(op==="read")return reply(200,await db.read(collection,slug));
