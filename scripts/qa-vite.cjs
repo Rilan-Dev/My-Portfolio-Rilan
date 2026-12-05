@@ -16,6 +16,26 @@ const b=await launch();try{
  record("Prerendered route "+r.route);
  }await p.close()}));await ctx.close();
  const c=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true,serviceWorkers:"block"}),p=await c.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));p.on("console",m=>{if(m.type()==="error"&&/hydration|Minified React error/.test(m.text()))errors.push(m.text())});
+ for(const locale of ["","/ar"]){
+  await p.goto(base+locale+"/");await p.waitForFunction(()=>document.readyState==="complete");
+  const details=p.locator(".profile-panel details");
+  assert.equal(await details.evaluate(x=>x.open),false,locale+" mobile contact panel starts collapsed");
+  const hero=await p.locator(".hero").boundingBox();
+  const cv=await p.locator('.hero a[href="'+locale+'/resume-ats"]').boundingBox();
+  assert.ok(hero.y<360,locale+" hero below mobile budget: "+hero.y);
+  assert.ok(cv.y+cv.height<=844,locale+" CV CTA below initial viewport: "+cv.y);
+  await details.locator("summary").click();assert.equal(await details.evaluate(x=>x.open),true);
+  await details.locator("summary").click();assert.equal(await details.evaluate(x=>x.open),false);
+  record("Mobile compact landing and native contact disclosure "+(locale||"en"),{heroTop:Math.round(hero.y),cvTop:Math.round(cv.y)});
+ }
+ for(const route of ["/work/","/hire","/ar/work/","/ar/hire"]){
+  await p.goto(base+route);
+  const h=await p.locator("main h1").boundingBox();
+  assert.ok(h.y<400,route+" heading pushed below mobile budget: "+h.y);
+  record("Mobile directory and recruiter heading "+route,{headingTop:Math.round(h.y)});
+ }
+ await p.setViewportSize({width:1440,height:844});await p.waitForFunction(()=>document.querySelector(".profile-panel details").open);
+ await p.setViewportSize({width:390,height:844});await p.waitForFunction(()=>!document.querySelector(".profile-panel details").open);record("Responsive sidebar breakpoint");
  await p.goto(base+"/work/");await p.locator("#project-search").fill("Clara");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<44);await p.locator("#project-search").fill("");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===44);await p.getByRole("button",{name:"AI & Agents",exact:true}).click();await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<44);await p.getByRole("button",{name:"All projects",exact:true}).click();await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===44);record("Project search and filters");
  await p.goto(base+"/work/clara-ai-platform");await p.getByRole("link",{name:/Switch to Arabic/}).click();await p.waitForURL("**/ar/work/clara-ai-platform");await p.waitForFunction(()=>document.documentElement.dir==="rtl");assert.match(await p.locator("main h1").innerText(),/Clara/);assert.equal(await p.locator("video").count(),1);assert.equal(await p.locator(".media-grid img").count(),1);await p.locator(".flow summary").first().click();assert.equal(await p.locator(".flow details[open]").count(),1);await p.getByRole("link",{name:/Switch to English/}).click();await p.waitForURL("**/work/clara-ai-platform");await p.waitForFunction(()=>document.documentElement.dir==="ltr");record("Same project bilingual switching and media");
  await p.goto(base+"/notes/");await p.locator("#article-search").fill("retrieval");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<19);await p.locator("#article-search").fill("");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===19);record("Article search");
