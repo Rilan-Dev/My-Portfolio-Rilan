@@ -16,7 +16,7 @@ export function resolveRoute(pathname:string,search=""){
  let kind=match?.route.id||"notfound";
  const slug=match?.params.slug||"",id=match?.params.id||"general";
  const project=projects.find(x=>x.slug===slug),article=articles.find(x=>x.slug===slug),role=roles.find(x=>x.id===id);
- if((kind==="project"&&!project)||(kind==="article"&&!article)||(kind==="cv"&&id!=="general"&&!role))kind="notfound";
+ if((kind==="project"&&!project)||(kind==="article"&&!article)||(kind==="cv"&&match?.route.path==="/cv/:id"&&!role))kind="notfound";
  const canonical=href(path==="/"?"/":path+(kind==="work"||kind==="notes"?"/":""),lang);
  return {lang,path,kind,slug,id,project,article,role,canonical,private:["admin","login","offline","notfound"].includes(kind)};
 }
