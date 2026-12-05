@@ -14,6 +14,10 @@ const b=await launch();try{
  const wide=await up.locator(".layout").boundingBox();
  assert.ok(wide.width>=1267,"desktop content must use at least 88% of the viewport: "+wide.width);
  assert.equal(await up.locator(".hero-canvas").count(),1,"home hero has a dedicated visual canvas");
+ await up.waitForFunction(()=>document.querySelector(".hero-visual")?.getAttribute("data-renderer")!=="pending");
+ assert.ok(["webgl","fallback"].includes(await up.locator(".hero-visual").getAttribute("data-renderer")),"hero renderer must settle to WebGL or fallback");
+ const coverWidths=await up.locator(".project-card img").evaluateAll(async images=>Promise.all(images.map(async image=>{image.loading="eager";try{await image.decode();return image.naturalWidth}catch{return 0}})));
+ assert.ok(coverWidths.length===9&&coverWidths.every(width=>width>0),"all featured project and article covers decode: "+coverWidths.join(","));
  assert.equal(await up.locator(".project-card").count(),9,"home shows six projects and three editorial cards");
  assert.equal(await up.locator(".hero a[href='/resume-ats']").count(),1);
  assert.equal(await up.locator(".hero a[href='/contact']").count(),1);
