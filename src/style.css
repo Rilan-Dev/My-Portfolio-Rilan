@@ -48,3 +48,12 @@ footer{max-width:1450px;padding:20px 28px}
  .hero .actions a:not(.primary){flex:1 1 125px;justify-content:center}
  .topbar nav a{min-height:44px;display:flex;align-items:center}
 }
+
+@media(max-width:700px){
+ .profile-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;border-top:1px solid var(--border);margin-top:4px}
+ .profile-actions details{grid-column:auto;border:0;padding:0;min-width:0}
+ .profile-actions summary{min-height:44px}
+ .profile-actions .side-hire{grid-column:auto;display:flex;align-items:center;min-height:44px;max-width:180px;line-height:1.35}
+ .profile-actions:has(details[open]){grid-template-columns:1fr;gap:0}
+ .profile-actions:has(details[open]) .side-hire{max-width:none}
+}

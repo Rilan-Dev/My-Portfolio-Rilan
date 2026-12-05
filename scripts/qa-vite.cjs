@@ -28,6 +28,12 @@ const b=await launch();try{
   await details.locator("summary").click();assert.equal(await details.evaluate(x=>x.open),false);
   record("Mobile compact landing and native contact disclosure "+(locale||"en"),{heroTop:Math.round(hero.y),cvTop:Math.round(cv.y)});
  }
+ for(const route of ["/work/","/hire","/ar/work/","/ar/hire"]){
+  await p.goto(base+route);
+  const h=await p.locator("main h1").boundingBox();
+  assert.ok(h.y<400,route+" heading pushed below mobile budget: "+h.y);
+  record("Mobile directory and recruiter heading "+route,{headingTop:Math.round(h.y)});
+ }
  await p.setViewportSize({width:1440,height:844});await p.waitForFunction(()=>document.querySelector(".profile-panel details").open);
  await p.setViewportSize({width:390,height:844});await p.waitForFunction(()=>!document.querySelector(".profile-panel details").open);record("Responsive sidebar breakpoint");
  await p.goto(base+"/work/");await p.locator("#project-search").fill("Clara");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<44);await p.locator("#project-search").fill("");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===44);await p.getByRole("button",{name:"AI & Agents",exact:true}).click();await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<44);await p.getByRole("button",{name:"All projects",exact:true}).click();await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===44);record("Project search and filters");
