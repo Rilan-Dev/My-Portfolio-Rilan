@@ -16,6 +16,8 @@ const b=await launch();try{
  assert.equal(await up.locator(".hero-canvas").count(),1,"home hero has a dedicated visual canvas");
  await up.waitForFunction(()=>document.querySelector(".hero-visual")?.getAttribute("data-renderer")!=="pending");
  assert.ok(["webgl","fallback"].includes(await up.locator(".hero-visual").getAttribute("data-renderer")),"hero renderer must settle to WebGL or fallback");
+ if(await up.locator(".hero-visual").getAttribute("data-renderer")==="webgl"){const pause=up.getByRole("button",{name:"Pause motion"});await pause.click();await up.waitForFunction(()=>document.querySelector(".hero-canvas")?.getAttribute("data-motion-state")==="static");await up.getByRole("button",{name:"Resume motion"}).click();await up.waitForFunction(()=>document.querySelector(".hero-canvas")?.getAttribute("data-motion-state")==="animated");record("WebGL pause and resume control")}
+ await up.setViewportSize({width:1844,height:900});const heroBounds=await up.locator(".hero").boundingBox();assert.ok(heroBounds.width>=1750,"Wide desktop hero uses available width");await up.setViewportSize({width:1440,height:900});
  const coverWidths=await up.locator(".project-card img").evaluateAll(async images=>Promise.all(images.map(async image=>{image.loading="eager";try{await image.decode();return image.naturalWidth}catch{return 0}})));
  assert.ok(coverWidths.length===9&&coverWidths.every(width=>width>0),"all featured project and article covers decode: "+coverWidths.join(","));
  assert.equal(await up.locator(".project-card").count(),9,"home shows six projects and three editorial cards");
