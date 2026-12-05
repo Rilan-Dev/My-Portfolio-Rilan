@@ -6,6 +6,44 @@ const record=(name,detail={})=>report.push({name,ok:true,...detail});
 async function launch(engine=chromium){const exe=engine===chromium?process.env.CHROMIUM_EXECUTABLE:process.env.FIREFOX_EXECUTABLE;return engine.launch({headless:true,...(exe?{executablePath:exe}:{}),...(engine===chromium?{args:["--no-sandbox"]}:{})})}
 (async()=>{if(srv){for(let i=0;i<30;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,300))}}
 const b=await launch();try{
+ // Design contract: fail against the old sidebar layout before implementation.
+ const ui=await b.newContext({viewport:{width:1440,height:900}}),up=await ui.newPage();
+ await up.goto(base+"/");
+ assert.equal(await up.locator(".site-header").count(),1,"premium shell exposes one site header");
+ assert.equal(await up.locator(".profile-panel").count(),0,"permanent profile sidebar is removed");
+ const wide=await up.locator(".layout").boundingBox();
+ assert.ok(wide.width>=1267,"desktop content must use at least 88% of the viewport: "+wide.width);
+ assert.equal(await up.locator(".hero-canvas").count(),1,"home hero has a dedicated visual canvas");
+ await up.waitForFunction(()=>document.querySelector(".hero-visual")?.getAttribute("data-renderer")!=="pending");
+ assert.ok(["webgl","fallback"].includes(await up.locator(".hero-visual").getAttribute("data-renderer")),"hero renderer must settle to WebGL or fallback");
+ if(await up.locator(".hero-visual").getAttribute("data-renderer")==="webgl"){const pause=up.getByRole("button",{name:"Pause motion"});await pause.click();await up.waitForFunction(()=>document.querySelector(".hero-canvas")?.getAttribute("data-motion-state")==="static");await up.getByRole("button",{name:"Resume motion"}).click();await up.waitForFunction(()=>document.querySelector(".hero-canvas")?.getAttribute("data-motion-state")==="animated");record("WebGL pause and resume control")}
+ await up.setViewportSize({width:1844,height:900});const heroBounds=await up.locator(".hero").boundingBox();assert.ok(heroBounds.width>=1750,"Wide desktop hero uses available width");await up.setViewportSize({width:1440,height:900});
+ const coverWidths=await up.locator(".project-card img").evaluateAll(async images=>Promise.all(images.map(async image=>{image.loading="eager";try{await image.decode();return image.naturalWidth}catch{return 0}})));
+ assert.ok(coverWidths.length===9&&coverWidths.every(width=>width>0),"all featured project and article covers decode: "+coverWidths.join(","));
+ assert.equal(await up.locator(".project-card").count(),9,"home shows six projects and three editorial cards");
+ assert.equal(await up.locator(".hero a[href='/resume-ats']").count(),1);
+ assert.equal(await up.locator(".hero a[href='/contact']").count(),1);
+ await up.setViewportSize({width:768,height:1024});await up.goto(base+"/work/");
+ assert.ok(await up.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,"tablet layout must not overflow");
+ const t1=await up.locator(".project-card").nth(0).boundingBox(),t2=await up.locator(".project-card").nth(1).boundingBox();
+ assert.ok(Math.abs(t1.x-t2.x)>100,"tablet project cards use two columns");
+ await up.setViewportSize({width:390,height:844});await up.goto(base+"/");
+ assert.ok(await up.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,"mobile layout must not overflow");
+ assert.ok((await up.locator(".hero a[href='/resume-ats']").boundingBox()).y<844,"mobile CV action remains reachable in the first viewport");
+ assert.ok((await up.locator(".site-header").boundingBox()).height<180,"mobile header remains compact");
+ await up.goto(base+"/ar/");assert.equal(await up.locator("html").getAttribute("dir"),"rtl");
+ assert.ok(await up.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,"Arabic home must not overflow");
+ record("Premium shell width, sidebar removal, responsive grids, hero and bilingual actions");
+ await ui.close();
+ const reduced=await b.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"}),rp=await reduced.newPage();
+ await rp.goto(base+"/");assert.equal(await rp.locator(".hero-canvas").getAttribute("data-motion-state"),"static");
+ record("Reduced-motion hero renders without continuous animation");await reduced.close();
+ const fallback=await b.newContext({viewport:{width:1440,height:900}});
+ await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==="webgl"||type==="experimental-webgl")return null;return original.call(this,type,...args)}});
+ const fp=await fallback.newPage();await fp.goto(base+"/");
+ assert.equal(await fp.locator(".hero-visual").getAttribute("data-renderer"),"fallback");
+ assert.ok(await fp.locator(".hero-visual").isVisible());record("Hero remains visible without WebGL");await fallback.close();
+
  const ctx=await b.newContext({javaScriptEnabled:false,viewport:{width:360,height:800}});
  await Promise.all(Array.from({length:5},async(_,i)=>{const p=await ctx.newPage();for(const r of routes.filter(x=>!x.private).filter((x,n)=>n%5===i)){
  const response=await p.goto(base+r.route,{waitUntil:"domcontentloaded",timeout:15000});
@@ -21,15 +59,13 @@ const b=await launch();try{
  const c=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true,serviceWorkers:"block"}),p=await c.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));p.on("console",m=>{if(m.type()==="error"&&/hydration|Minified React error/.test(m.text()))errors.push(m.text())});
  for(const locale of ["","/ar"]){
   await p.goto(base+locale+"/");await p.waitForFunction(()=>document.readyState==="complete");
-  const details=p.locator(".profile-panel details");
-  assert.equal(await details.evaluate(x=>x.open),false,locale+" mobile contact panel starts collapsed");
-  const hero=await p.locator(".hero").boundingBox();
-  const cv=await p.locator('.hero a[href="'+locale+'/resume-ats"]').boundingBox();
+  const header=p.locator(".site-header"),hero=await p.locator(".hero").boundingBox(),cv=await p.locator('.hero a[href="'+locale+'/resume-ats"]').boundingBox();
+  assert.equal(await header.count(),1,locale+" compact navigation exists");
+  assert.equal(await p.locator(".profile-panel").count(),0,locale+" profile rail is absent");
   assert.ok(hero.y<360,locale+" hero below mobile budget: "+hero.y);
   assert.ok(cv.y+cv.height<=844,locale+" CV CTA below initial viewport: "+cv.y);
-  await details.locator("summary").click();assert.equal(await details.evaluate(x=>x.open),true);
-  await details.locator("summary").click();assert.equal(await details.evaluate(x=>x.open),false);
-  record("Mobile compact landing and native contact disclosure "+(locale||"en"),{heroTop:Math.round(hero.y),cvTop:Math.round(cv.y)});
+  assert.ok((await header.boundingBox()).height<180,locale+" mobile header is not compact");
+  record("Mobile portfolio landing and first-fold actions "+(locale||"en"),{heroTop:Math.round(hero.y),cvTop:Math.round(cv.y)});
  }
  for(const route of ["/work/","/hire","/ar/work/","/ar/hire"]){
   await p.goto(base+route);
@@ -37,17 +73,18 @@ const b=await launch();try{
   assert.ok(h.y<400,route+" heading pushed below mobile budget: "+h.y);
   record("Mobile directory and recruiter heading "+route,{headingTop:Math.round(h.y)});
  }
- await p.setViewportSize({width:1440,height:844});await p.waitForFunction(()=>document.querySelector(".profile-panel details").open);
- await p.setViewportSize({width:390,height:844});await p.waitForFunction(()=>!document.querySelector(".profile-panel details").open);record("Responsive sidebar breakpoint");
- await p.goto(base+"/work/");await p.locator("#project-search").fill("Clara");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<44);await p.locator("#project-search").fill("");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===44);await p.getByRole("button",{name:"AI & Agents",exact:true}).click();await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<44);await p.getByRole("button",{name:"All projects",exact:true}).click();await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===44);record("Project search and filters");
+ await p.setViewportSize({width:1440,height:844});await p.waitForFunction(()=>document.querySelector(".site-header")?.getBoundingClientRect().height<120);
+ await p.setViewportSize({width:390,height:844});await p.waitForFunction(()=>document.querySelector(".site-header")?.getBoundingClientRect().height<180);record("Responsive navigation breakpoint");
+ await p.goto(base+"/work/");await p.locator("#project-search").fill("Clara");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<44);await p.locator("#project-search").fill("");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===44);await p.getByRole("button",{name:"AI & Agents",exact:true}).click();await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<44);await p.getByRole("button",{name:"All projects",exact:true}).click();await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===44);assert.ok(await p.locator(".project-card").evaluateAll(cards=>cards.every(card=>getComputedStyle(card).opacity!=="0")),"Restored filter results must never remain invisible");record("Project search and filters");
  await p.goto(base+"/work/clara-ai-platform");await p.getByRole("link",{name:/Switch to Arabic/}).click();await p.waitForURL("**/ar/work/clara-ai-platform");await p.waitForFunction(()=>document.documentElement.dir==="rtl");assert.match(await p.locator("main h1").innerText(),/Clara/);assert.equal(await p.locator("video").count(),1);assert.equal(await p.locator(".media-grid img").count(),1);await p.locator(".flow summary").first().click();assert.equal(await p.locator(".flow details[open]").count(),1);await p.getByRole("link",{name:/Switch to English/}).click();await p.waitForURL("**/work/clara-ai-platform");await p.waitForFunction(()=>document.documentElement.dir==="ltr");record("Same project bilingual switching and media");
- await p.goto(base+"/notes/");await p.locator("#article-search").fill("retrieval");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<19);await p.locator("#article-search").fill("");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===19);record("Article search");
+ await p.goto(base+"/notes/");await p.locator("#article-search").fill("retrieval");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length<19);await p.locator("#article-search").fill("");await p.waitForFunction(()=>document.querySelectorAll(".project-card").length===19);assert.ok(await p.locator(".project-card").evaluateAll(cards=>cards.every(card=>getComputedStyle(card).opacity!=="0")),"Restored articles must never remain invisible");record("Article search");
  await p.goto(base+"/");await p.locator('nav a[href="/notes/"]').click();await p.waitForURL("**/notes/");await p.locator('a[href="/notes/provider-adapters"]').first().click();await p.waitForURL("**/notes/provider-adapters");await p.waitForFunction(()=>document.querySelector('meta[property="og:type"]')?.getAttribute("content")==="article");assert.equal(await p.locator('meta[property="og:url"]').getAttribute("content"),"https://portfolio.mohammedrilan-ksa.workers.dev/notes/provider-adapters");assert.equal(await p.locator('link[hreflang="ar"]').getAttribute("href"),"https://portfolio.mohammedrilan-ksa.workers.dev/ar/notes/provider-adapters");assert.equal(await p.locator('script[data-portfolio-schema]').count(),1);assert.equal(JSON.parse(await p.locator('script[data-portfolio-schema]').textContent())["@type"],"BlogPosting");await p.getByRole("link",{name:/Switch to Arabic/}).click();await p.waitForURL("**/ar/notes/provider-adapters");await p.waitForFunction(()=>JSON.parse(document.querySelector('script[data-portfolio-schema]')?.textContent||"{}").inLanguage==="ar");await p.locator('footer a[href="/ar/admin"]').click();await p.waitForURL("**/ar/admin");await p.waitForFunction(()=>document.querySelector('meta[name="robots"]')?.getAttribute("content")==="noindex, nofollow");assert.equal(await p.locator('link[hreflang]').count(),0);assert.equal(await p.locator('script[data-portfolio-schema]').count(),0);record("SPA metadata, locale alternates and private noindex");
  await p.goto(base+"/project-detail.html?slug=clara-ai-platform");await p.waitForURL("**/work/clara-ai-platform");assert.match(await p.locator("main h1").innerText(),/Clara/);await p.goto(base+"/blog.html?slug=provider-adapters");await p.waitForURL("**/notes/provider-adapters");record("Legacy detail links");
  await p.goto(base+"/#portfolio");await p.waitForURL("**/work/");record("Legacy section hash");
  await p.goto(base+"/admin");await p.locator("#editor").fill("{");await p.locator("#save").click();assert.match(await p.locator('[role=status]').innerText(),/rejected/);await p.locator("#collection").selectOption("posts");const download=p.waitForEvent("download");await p.locator("#export-entry").click();assert.ok((await download).suggestedFilename().endsWith("-server-draft.json"));record("Local draft validation and export");
  await p.goto(base+"/contact");await p.locator("#fullname").fill("Test");await p.locator("#email").fill("test@example.invalid");await p.locator("#message").fill("Synthetic validation only.");assert.equal(await p.locator("form").evaluate(x=>x.checkValidity()),true);record("Contact validation without external send");
  for(const cv of ["resume-ats","cv/ai","cv/fullstack","cv/devops","cv/mobile"]){await p.goto(base+"/"+cv);assert.equal(await p.locator(".cv").count(),1);const url=await p.locator('a[download][href$=".pdf"]').getAttribute("href");const res=await p.request.get(base+url);assert.ok(res.ok());assert.ok((await res.body()).subarray(0,5).equals(Buffer.from("%PDF-")));record("CV "+cv)}
+ await p.emulateMedia({reducedMotion:"reduce"});
  const axe=process.env.AXE_PATH||require.resolve("axe-core/axe.min.js");for(const route of ["/","/work/","/work/clara-ai-platform","/notes/provider-adapters","/ar/","/ar/work/","/ar/work/clara-ai-platform","/ar/notes/provider-adapters","/contact","/privacy","/admin","/resume-ats"]){await p.goto(base+route);await p.addScriptTag({path:axe});const v=await p.evaluate(async()=>{const r=await axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});return r.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)}))});assert.deepEqual(v,[],route);record("Accessibility "+route)}
  assert.deepEqual(errors,[]);record("No page/hydration errors");await c.close();
  const host="https://portfolio.mohammedrilan-ksa.workers.dev",endpoint="https://rilan-portfolio-backend.vercel.app/api/portfolio?op=rum",seen=[];
