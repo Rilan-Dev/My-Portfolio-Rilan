@@ -1,6 +1,6 @@
 import {authenticate,validDraft} from "./auth.mjs";
 import {entries} from "./entries.mjs";
-const origins=new Set(["https://portfolio.mohammedrilan-ksa.workers.dev","https://my-portfolio-rilan2025.web.app"]);
+const origins=new Set(["https://portfolio.mohammedrilan-ksa.workers.dev","https://my-portfolio-rilan2025.web.app","https://rilan-vite-portfolio.vercel.app"]);
 const caps={ttfb:30000,fcp:60000,lcp:60000,cls:5000},categories=new Set(["home","recruiter","project","article","resume","arabic","directory"]);
 export async function serve(req,db,{verify=authenticate,rumEnabled=false}={}){
  const u=new URL(req.url),op=u.searchParams.get("op"),origin=req.headers.get("Origin");
@@ -21,7 +21,7 @@ export async function serve(req,db,{verify=authenticate,rumEnabled=false}={}){
    if(req.headers.get("Sec-GPC")==="1"||req.headers.get("DNT")==="1")return reply(204);
    if(!rumEnabled)return reply(503,{error:"Analytics disabled"});
    let d;try{d=await parse(2048)}catch{return reply(400,{error:"Invalid payload"})}
-   if(!d||typeof d!=="object"||Array.isArray(d)||Object.keys(d).some(k=>!["category","metrics","consent"].includes(k))||d.consent!==true||!categories.has(d.category)||!d.metrics||typeof d.metrics!=="object"||Array.isArray(d.metrics))return reply(400,{error:"Invalid event"});
+   if(!d||typeof d!=="object"||Array.isArray(d)||Object.keys(d).some(k=>!["category","metrics","consent"].includes(k))||d.consent!==true||!categories.has(d.category)||!d.metrics||typeof d.metrics!=="object"||Array.isArray(d.metrics)||Object.keys(d.metrics).length===0)return reply(400,{error:"Invalid event"});
    const m={};for(const [k,v] of Object.entries(d.metrics)){if(!Object.hasOwn(caps,k)||typeof v!=="number"||!Number.isFinite(v)||v<0||v>caps[k])return reply(400,{error:"Invalid metric"});const quantum=k==="cls"?10:100;m[k]=Math.round(v/quantum)*quantum}
    return await db.rum(d.category,m)?reply(204):reply(429,{error:"Daily category limit"});
   }
