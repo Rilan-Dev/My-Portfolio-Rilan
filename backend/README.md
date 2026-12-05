@@ -1,8 +1,10 @@
-# Isolated portfolio backend (deployed, storage connection pending)
+# Isolated portfolio backend (deployed, storage connected)
 
 Node 22 serverless API with a dedicated Neon PostgreSQL database, owner-only GitHub OIDC draft operations, optimistic revision updates, and capped opt-in analytics. Cloudflare and Firebase continue to serve the public site. This is an alternative to the optional Cloudflare binding implementation.
 
-## Activation gates
+## Activation and acceptance gates
+
+On 5 December 2026 the production-only sensitive `DATABASE_URL` was configured with the existing non-admin `portfolio_runtime` role, health returned `ready:true`, and [authenticated persistence probe 47456498644](https://github.com/Rilan-Dev/My-Portfolio-Rilan/actions/runs/47456498644) passed. Analytics remains disabled until consent and synthetic acceptance are verified.
 1. The separate personal Vercel project is rilan-portfolio-backend, with verified stable API origin https://rilan-portfolio-backend.vercel.app. The API is deployed and denies anonymous draft/metrics access. Keep the public static site separate.
 2. In Vercel's protected production environment, configure DATABASE_URL directly from Neon for the restricted portfolio_runtime role. Never commit a credential or paste it into chat. No credential is included in this repository.
 3. Keep PORTFOLIO_RUM_ENABLED unset initially. Verify GET /api/portfolio?op=health returns ready:true, and unauthenticated probe/read/save/metrics requests return 401.

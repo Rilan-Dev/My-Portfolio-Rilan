@@ -1,5 +1,5 @@
 import {matchRoutes} from "react-router-dom";
-import {articles,projects,roles,projectIn,articleIn,type Locale} from "./content/data";
+import {articles,projects,roles,projectIn,articleIn,asset,origin,type Locale} from "./content/data";
 const table=[{path:"/",id:"home"},{path:"/hire",id:"hire"},{path:"/resume",id:"resume"},{path:"/resume-ats",id:"cv"},{path:"/cv/:id",id:"cv"},{path:"/work",id:"work"},{path:"/work/:slug",id:"project"},{path:"/notes",id:"notes"},{path:"/notes/:slug",id:"article"},{path:"/contact",id:"contact"},{path:"/privacy",id:"privacy"},{path:"/admin",id:"admin"},{path:"/login",id:"login"},{path:"/offline",id:"offline"},{path:"*",id:"notfound"}];
 export function href(path:string,lang:Locale){return lang==="ar"?"/ar"+path:path}
 export function resolveRoute(pathname:string,search=""){
@@ -24,9 +24,25 @@ export type Route=ReturnType<typeof resolveRoute>;
 export function metadata(r:Route){
  const a=r.lang==="ar",p=r.project&&projectIn(r.project,r.lang),n=r.article&&articleIn(r.article,r.lang);
  const labels:Record<string,string>={home:a?"مهندس البرمجيات والذكاء الاصطناعي":"Full-Stack & AI Engineer · Dubai",hire:a?"نظرة عامة للتوظيف":"Recruiter overview",work:a?"المشاريع":"Project directory",notes:a?"المقالات التقنية":"Technical articles",resume:a?"السيرة المهنية":"Professional resume",cv:r.role?(a?r.role.ar:r.role.title):(a?"السيرة الذاتية":"ATS-friendly CV"),contact:a?"التواصل":"Contact",privacy:a?"الخصوصية":"Privacy",admin:a?"مساحة المسودات":"Draft workspace",login:a?"الإدارة":"Administration",offline:a?"دون اتصال":"Offline",notfound:a?"الصفحة غير موجودة":"Page not found"};
- return {title:(p?.title||n?.title||labels[r.kind]||labels.notfound)+" | Mohammed Rilan J",description:p?.description||n?.excerpt||(a?"مهندس برمجيات وذكاء اصطناعي في دبي. مشاريع تقنية ومقالات وسيرة مهنية.":"Dubai-based full-stack and AI engineer: documented projects, technical articles and professional experience."),image:(p?.image||n?.image||"./assets/images/optimized/rilan-avator.webp").slice(1),canonical:r.canonical,noindex:r.private};
+ return {title:(p?.title||n?.title||labels[r.kind]||labels.notfound)+" | Mohammed Rilan J",description:p?.description||n?.excerpt||(a?"مهندس برمجيات وذكاء اصطناعي في دبي. مشاريع تقنية ومقالات وسيرة مهنية.":"Dubai-based full-stack and AI engineer: documented projects, technical articles and professional experience."),image:asset(p?.image||n?.image||"./assets/images/optimized/rilan-avator.webp"),canonical:r.canonical,noindex:r.private};
 }
 export function pagePaths(){
  const base=["/","/hire","/resume","/resume-ats","/work/","/notes/","/contact","/privacy",...roles.map(r=>"/cv/"+r.id),...projects.map(p=>"/work/"+p.slug),...articles.map(p=>"/notes/"+p.slug)];
  return [...base,...base.map(p=>href(p,"ar")),"/admin","/login","/offline","/404","/ar/admin","/ar/login","/ar/offline","/ar/404","/project-detail","/blog"];
+}
+
+/** One canonical metadata model for both prerendered and client navigation. */
+export function pageHead(r:Route,alias=false){
+ const m=metadata(r),indexable=!m.noindex&&!alias;
+ const path=r.path+(r.kind==="work"||r.kind==="notes"?"/":"");
+ const meta={
+  description:m.description,robots:indexable?"index, follow":"noindex, nofollow",
+  "og:title":m.title,"og:description":m.description,"og:url":origin+m.canonical,
+  "og:image":new URL(m.image,origin).href,"og:type":r.kind==="article"?"article":"website",
+  "twitter:card":"summary_large_image","twitter:title":m.title,"twitter:description":m.description,
+  "twitter:image":new URL(m.image,origin).href
+ };
+ const alternates=indexable?[{lang:"en",url:origin+href(path,"en")},{lang:"ar",url:origin+href(path,"ar")},{lang:"x-default",url:origin+href(path,"en")}]:[];
+ const schema=indexable&&r.kind==="article"&&r.article?{"@context":"https://schema.org","@type":"BlogPosting",headline:m.title,description:m.description,datePublished:r.article.date,inLanguage:r.lang,author:{"@type":"Person",name:"Mohammed Rilan J",url:origin},mainEntityOfPage:origin+m.canonical}:indexable&&r.kind==="home"?{"@context":"https://schema.org","@type":"Person",name:"Mohammed Rilan J",jobTitle:r.lang==="ar"?"مهندس البرمجيات والذكاء الاصطناعي":"Full-Stack & AI Engineer",url:origin}:null;
+ return {title:m.title,canonical:origin+m.canonical,meta,alternates,schema};
 }
