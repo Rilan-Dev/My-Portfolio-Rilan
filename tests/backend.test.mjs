@@ -19,3 +19,26 @@ test("draft read/save preserves slug, checks revision and rejects unknown entrie
 test("consent, origin, bounds, privacy and telemetry rate cap",async()=>{const event={consent:true,category:"project",metrics:{ttfb:173,lcp:1234,cls:23}};const make=(body=event,headers={Origin:origin})=>req("rum",{method:"POST",body,headers});let saved;const sink={...db,rum:async(c,m)=>{saved={c,m};return true}};const r=await serve(make(),sink,auth);assert.equal(r.status,204);assert.equal(r.headers.get("Access-Control-Allow-Origin"),origin);assert.deepEqual(saved,{c:"project",m:{ttfb:200,lcp:1200,cls:20}});assert.equal((await serve(make(event,{Origin:"https://other.invalid"}),sink,auth)).status,403);assert.equal((await serve(make({...event,consent:false}),sink,auth)).status,400);assert.equal((await serve(make({...event,metrics:{lcp:999999}}),sink,auth)).status,400);saved=null;assert.equal((await serve(make(event,{Origin:origin,"Sec-GPC":"1"}),sink,auth)).status,204);assert.equal(saved,null);assert.equal((await serve(make(),sink,{...auth,rumEnabled:false})).status,503);assert.equal((await serve(make(),{...db,rum:async()=>false},auth)).status,429)});
 
 test("backend authentication matches the reviewed Worker implementation",()=>{const worker=fs.readFileSync("worker/cms.mjs","utf8");assert.equal(fs.readFileSync("backend/lib/auth.mjs","utf8"),worker.slice(0,worker.indexOf("export async function cms(")))});
+
+test("all production origins, empty payload and privacy override",async()=>{
+ const event={consent:true,category:"home",metrics:{ttfb:123}},writes=[];
+ const sink={...db,rum:async(c,m)=>{writes.push([c,m]);return true}};
+ for(const host of [origin,"https://my-portfolio-rilan2025.web.app","https://rilan-vite-portfolio.vercel.app"]){
+  const pre=await serve(req("rum",{method:"OPTIONS",headers:{Origin:host}}),sink,auth);
+  assert.equal(pre.status,204);assert.equal(pre.headers.get("Access-Control-Allow-Origin"),host);
+  assert.equal((await serve(req("rum",{method:"POST",headers:{Origin:host},body:event}),sink,auth)).status,204);
+ }
+ assert.equal(writes.length,3);
+ assert.equal((await serve(req("rum",{method:"POST",headers:{Origin:origin},body:{...event,metrics:{}}}),sink,auth)).status,400);
+ assert.equal((await serve(req("rum",{method:"POST",headers:{Origin:origin,DNT:"1"},body:event}),sink,auth)).status,204);
+ assert.equal(writes.length,3);
+});
+
+test("synthetic probe is authenticated and independent of public consent",async()=>{
+ const writes=[],sink={...db,rum:async(c,m)=>{writes.push([c,m]);return true}};
+ assert.equal((await serve(req("rum-probe",{method:"POST"}),sink,auth)).status,401);
+ assert.equal((await serve(req("rum-probe",{method:"GET",token:"owner"}),sink,auth)).status,405);
+ const res=await serve(req("rum-probe",{method:"POST",token:"owner"}),sink,{...auth,rumEnabled:false});
+ assert.deepEqual(await res.json(),{authenticated:true,synthetic:true,persistence:true});assert.deepEqual(writes,[["synthetic",{ttfb:100,fcp:200}]]);
+ assert.equal((await serve(req("rum",{method:"POST",headers:{Origin:origin},body:{consent:true,category:"synthetic",metrics:{ttfb:100}}}),sink,auth)).status,400);
+});

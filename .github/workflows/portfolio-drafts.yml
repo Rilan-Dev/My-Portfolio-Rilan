@@ -6,7 +6,7 @@ on:
         description: "Probe storage, test draft revision conflicts, read/save public-only draft text, or read aggregate metrics"
         required: true
         type: choice
-        options: [probe, acceptance, read, save, metrics]
+        options: [probe, acceptance, analytics-probe, read, save, metrics]
         default: probe
       collection:
         description: "Entry type"
@@ -46,7 +46,7 @@ jobs:
           node --input-type=module <<'JS'
           const endpoint="https://rilan-portfolio-backend.vercel.app/api/portfolio";
           const op=process.env.OPERATION;
-          if(!["probe","acceptance","read","save","metrics"].includes(op))throw Error("Invalid operation");
+          if(!["probe","acceptance","analytics-probe","read","save","metrics"].includes(op))throw Error("Invalid operation");
           const url=new URL(endpoint);
           url.searchParams.set("op",op);
           let body;
@@ -69,6 +69,17 @@ jobs:
           if(!tokenResponse.ok)throw Error("OIDC token request failed");
           const token=(await tokenResponse.json()).value;
           if(typeof token!=="string"||!token)throw Error("OIDC token missing");
+          if(op==="analytics-probe"){
+            const assert=(await import("node:assert/strict")).default;
+            const headers={Authorization:"Bearer "+token};
+            const res=await fetch(endpoint+"?op=rum-probe",{method:"POST",headers,redirect:"error",signal:AbortSignal.timeout(30000)});
+            assert.equal(res.status,200);assert.deepEqual(await res.json(),{authenticated:true,synthetic:true,persistence:true});
+            const metrics=await fetch(endpoint+"?op=metrics",{headers,redirect:"error",signal:AbortSignal.timeout(30000)});
+            assert.equal(metrics.status,200);const result=await metrics.json();assert.equal(result.days,7);assert.ok(Array.isArray(result.categories));assert.ok(!result.categories.some(x=>x.category==="synthetic"));
+            console.log("Authenticated synthetic measurement persisted and excluded from visitor aggregates.");
+            await import("node:fs/promises").then(fs=>fs.writeFile("portfolio-draft-result.json",JSON.stringify({syntheticPersisted:true,excludedFromAggregates:true})));
+            process.exit(0);
+          }
           if(op==="acceptance"){
             // Use an existing public article. Never overwrite an existing draft.
             const assert=(await import("node:assert/strict")).default;
