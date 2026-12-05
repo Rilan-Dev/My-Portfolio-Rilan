@@ -33,3 +33,12 @@ test("all production origins, empty payload and privacy override",async()=>{
  assert.equal((await serve(req("rum",{method:"POST",headers:{Origin:origin,DNT:"1"},body:event}),sink,auth)).status,204);
  assert.equal(writes.length,3);
 });
+
+test("synthetic probe is authenticated and independent of public consent",async()=>{
+ const writes=[],sink={...db,rum:async(c,m)=>{writes.push([c,m]);return true}};
+ assert.equal((await serve(req("rum-probe",{method:"POST"}),sink,auth)).status,401);
+ assert.equal((await serve(req("rum-probe",{method:"GET",token:"owner"}),sink,auth)).status,405);
+ const res=await serve(req("rum-probe",{method:"POST",token:"owner"}),sink,{...auth,rumEnabled:false});
+ assert.deepEqual(await res.json(),{authenticated:true,synthetic:true,persistence:true});assert.deepEqual(writes,[["synthetic",{ttfb:100,fcp:200}]]);
+ assert.equal((await serve(req("rum",{method:"POST",headers:{Origin:origin},body:{consent:true,category:"synthetic",metrics:{ttfb:100}}}),sink,auth)).status,400);
+});
