@@ -13,6 +13,9 @@ const b=await launch();try{
  const path=r.route.replace(/^\/ar(?=\/)/,""),project=data.portfolio.projects.find(x=>path==="/work/"+x.slug),article=data.blog.posts.find(x=>path==="/notes/"+x.slug);
  if(project){assert.equal(await p.locator(".flow summary").count(),project.architecture.length);await p.locator(".flow summary").first().click();assert.equal(await p.locator(".flow details[open]").count(),1)}
  if(article)assert.equal(await p.locator("article.reading h2").count(),article.content.split("\n").filter(x=>x.startsWith("## ")).length);
+ const alternates=await p.locator('link[rel="alternate"][hreflang]').evaluateAll(els=>els.map(e=>({lang:e.hreflang,path:new URL(e.href).pathname})));
+ assert.deepEqual(alternates.map(a=>a.lang).sort(),["ar","en","x-default"]);
+ for(const a of alternates)assert.ok(routes.some(x=>!x.private&&x.canonical===a.path),r.route+" missing alternate "+a.path);
  record("Prerendered route "+r.route);
  }await p.close()}));await ctx.close();
  const c=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true,serviceWorkers:"block"}),p=await c.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));p.on("console",m=>{if(m.type()==="error"&&/hydration|Minified React error/.test(m.text()))errors.push(m.text())});
@@ -61,7 +64,14 @@ const b=await launch();try{
  await ap.goto(host+"/");await ap.waitForTimeout(400);assert.equal(seen.length,1);
  await ac.addInitScript(()=>{Object.defineProperty(navigator,"globalPrivacyControl",{get:()=>true});try{localStorage.setItem("portfolio-performance-opt-in","yes")}catch{}});
  await ap.goto(host+"/");await ap.waitForTimeout(400);assert.equal(seen.length,1);await ap.goto(host+"/privacy");await ap.waitForFunction(()=>document.getElementById("enable-analytics")?.disabled===true);assert.match(await ap.locator("#analytics-state").innerText(),/privacy signal/);await ac.close();record("Consent default-off, opt-in, revocation, private-route exclusion and GPC");
- const offline=await b.newContext({viewport:{width:390,height:844}}),op=await offline.newPage();await op.goto(base+"/hire");await op.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:60000});const cached=await op.evaluate(async()=>{const ks=await caches.keys(),c=await caches.open(ks.find(x=>x.startsWith("rilan-public-")));return (await c.keys()).map(x=>new URL(x.url).pathname)});assert.ok(cached.includes("/ar/work/clara-ai-platform"));assert.ok(!cached.some(x=>x.includes("/admin")||x.includes("/api/")||x.includes("/downloads/")||x.includes("/media/")));await offline.setOffline(true);await op.goto(base+"/ar/work/clara-ai-platform");assert.equal(await op.locator("html").getAttribute("dir"),"rtl");await op.getByRole("link",{name:/Switch to English/}).click();assert.match(await op.locator("main h1").innerText(),/Clara/);await offline.setOffline(false);await op.goto(base+"/privacy");await op.locator("#clear-offline").click();await op.waitForFunction(async()=>!(await caches.keys()).some(x=>x.startsWith("rilan-public-")));record("Offline bilingual navigation and cache clearing",{entries:cached.length});await offline.close();
+ const offline=await b.newContext({viewport:{width:390,height:844}}),op=await offline.newPage();await op.goto(base+"/hire");await op.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:60000});const cached=await op.evaluate(async()=>{const ks=await caches.keys(),c=await caches.open(ks.find(x=>x.startsWith("rilan-public-")));return (await c.keys()).map(x=>new URL(x.url).pathname)});assert.ok(cached.includes("/ar/work/clara-ai-platform"));assert.ok(!cached.some(x=>x.includes("/admin")||x.includes("/api/")||x.includes("/downloads/")||x.includes("/media/")));await offline.setOffline(true);await op.goto(base+"/ar/work/clara-ai-platform");assert.equal(await op.locator("html").getAttribute("dir"),"rtl");await op.getByRole("link",{name:/Switch to English/}).click();assert.match(await op.locator("main h1").innerText(),/Clara/);await offline.setOffline(false);await op.goto(base+"/privacy");await op.locator("#clear-offline").click();await op.waitForFunction(async()=>!(await caches.keys()).some(x=>x.startsWith("rilan-public-")));record("Offline bilingual navigation and cache clearing",{entries:cached.length});
+ await op.evaluate(()=>fetch("/work/clara-ai-platform").then(r=>r.text()));
+ assert.equal(await op.evaluate(async()=>(await caches.keys()).some(k=>k.startsWith("rilan-public-"))),false,"Cleared cache must not be recreated by former controller");
+ await op.goto(base+"/hire");await op.waitForTimeout(500);
+ assert.equal(await op.evaluate(async()=>(await caches.keys()).some(k=>k.startsWith("rilan-public-"))),false);
+ assert.equal(await op.evaluate(async()=>(await navigator.serviceWorker.getRegistrations()).length),0);
+ record("Offline opt-out survives former controller requests and reload");
+ await offline.close();
 }finally{await b.close()}
 const f=await launch(firefox);try{const p=await f.newPage({viewport:{width:360,height:800}});for(const route of ["/","/ar/","/work/","/ar/work/clara-ai-platform","/notes/provider-adapters","/cv/ai"]){const res=await p.goto(base+route);assert.ok(res.ok()||res.status()===304,route+" HTTP "+res.status());assert.equal(await p.locator("main h1").count(),1);assert.equal(await p.locator("html").getAttribute("lang"),route.startsWith("/ar")?"ar":"en");assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1);record("Firefox "+route)}}finally{await f.close()}
 if(process.env.QA_WEBKIT==="1"){
@@ -87,4 +97,8 @@ if(process.env.QA_WEBKIT==="1"){
  }finally{await wb.close()}
 }
 const bad=await fetch(base+"/not-a-real-portfolio-page");assert.equal(bad.status,404);record("Unknown URL returns 404");
+const sitemap=fs.readFileSync("dist/sitemap.xml","utf8");
+assert.equal((sitemap.match(/<loc>/g)||[]).length,routes.filter(x=>!x.private).length);
+assert.equal((sitemap.match(/<xhtml:link /g)||[]).length,routes.filter(x=>!x.private).length*3);
+assert.ok(!sitemap.includes("/admin</loc>"));record("Sitemap reciprocal language alternates and private exclusion");
 })().catch(e=>{console.error(e);report.push({ok:false,error:String(e)});process.exitCode=1}).finally(()=>{fs.mkdirSync("qa",{recursive:true});fs.writeFileSync("qa/vite-migration.json",JSON.stringify(report,null,2));console.log("QA",report.filter(x=>x.ok).length,"passed",report.filter(x=>!x.ok).length,"failed");srv?.kill()});
