@@ -20,3 +20,10 @@ Eight short, silent browser recordings were captured. Six were selected after de
 
 ## Follow-up browser captures
 Two unauthenticated screenshots from CamoFox were visually inspected: the current NexaHub Vercel marketing homepage and the ACA primary sign-in page. They are separate from historical captures and are not evidence of authenticated behavior. No new video recordings are claimed.
+
+## Cloudflare and local runtime reconciliation (10 December 2026)
+- Re-enumerated 100 repositories across four GitHub installations (43 public, 57 private) and 39 Vercel projects across both connected accounts. This is enumeration, not exhaustive code review.
+- Read-only server inventory: 71 top-level directories (including backups, QA and worktrees), 17 Compose projects, 65 containers, 12 running. The portfolio is a static deployment and has no Compose configuration. No unrelated service was started or restarted.
+- Locally readable tunnel configurations contained 22 unique hostnames; HTTPS GETs returned three HTTP 200, eighteen HTTP 502, and one incomplete connection. The tunnel daemon was active; account-wide tunnel enumeration was unavailable. No private tunnel route list, origin addresses, or secrets are published.
+- Two custom domains for Dynamic UI Render rendered the same public runtime entry; the interface reported unauthorized statistics and an unreachable deployed backend. Primary custom-domain routing now precedes the Vercel alternate. NexaHub fallback retained; its self-hosted web and gateway were not running and API was unhealthy. TalentBridge marked unavailable. Operator sign-in and tool-execution interfaces are not advertised as public demos.
+- Static read of the related repository bootstrap found a different Git blob from the historic portfolio bootstrap; a simple literal scan cannot establish safety or malicious intent. No execution occurred. Historical exposure remains unresolved.
