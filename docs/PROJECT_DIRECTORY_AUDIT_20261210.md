@@ -17,3 +17,6 @@ Eight short, silent browser recordings were captured. Six were selected after de
 - NexaHub: alternate Vercel marketing homepage rendered; custom domain still 502. ACA primary custom domain rendered sign-in only. School and CarwaTaxi still failed; BridgeHead loading, CyberSocial error, Rive rendering unverified. No authentication or setup was attempted.
 - Added a bounded Interactive AI interface case based on a connected Next.js Vercel project and visible public UI; source attribution and model execution not established. E2B-branded upstream content was excluded from original work claims.
 - NexaHub root and server manifests substantiate declared build, tenant-schema, provider-contract and queue verification scripts; those scripts were not run. Historical capture dates remain unchanged.
+
+## Follow-up browser captures
+Two unauthenticated screenshots from CamoFox were visually inspected: the current NexaHub Vercel marketing homepage and the ACA primary sign-in page. They are separate from historical captures and are not evidence of authenticated behavior. No new video recordings are claimed.
