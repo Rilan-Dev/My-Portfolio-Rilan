@@ -9,3 +9,6 @@
 - Direct content matching, full source review, physical devices, independent human design review, full application functional acceptance and additional recordings are not complete. No provider DNS, security settings or unrelated deployments were changed.
 ## Security containment
 A separate PR #25 restored the 262 tracked blobs of the previously verified 50de60f release after seven unexpected differences were found. Obfuscated executable code and a remote-code bootstrap were not executed during this audit. Prior exposure and credential rotation require independent incident investigation. The new unit guard targets the observed paths and patterns; it is not a general malware detector.
+
+## Walkthrough evidence
+Eight short, silent browser recordings were captured. Six were selected after decoding and visually reviewing representative frames; Fvision and Urban Horticulture recordings were withheld because the capture showed a transitional or loading frame. The six published clips document only visible unauthenticated marketing pages (3–5 seconds, VP9 WebM, no audio). They do not certify transactions, tenant isolation or backend behavior.

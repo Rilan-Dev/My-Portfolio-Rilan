@@ -431,7 +431,9 @@
         ],
         "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
         "link": "https://dynamic-ui-render.vercel.app/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/dynamic-ui-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
       {
         "slug": "camofox-control-center",
@@ -816,7 +818,9 @@
         ],
         "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
         "link": "https://staro-modular.vercel.app/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/equitenant-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
       {
         "title": "SMTS Digital Platforms & Content Management",
@@ -866,7 +870,9 @@
         ],
         "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
         "link": "https://www.smtscontracting.com/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/smts-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
       {
         "title": "NexaHub — Omnichannel AI Workflows",
@@ -2109,7 +2115,9 @@
         ],
         "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
         "link": "https://whatsapp-call-automation.vercel.app/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/callflow-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
       {
         "slug": "staro-modular-platform",
@@ -2395,7 +2403,9 @@
         ],
         "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
         "link": "https://www.urbannexustech.com/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/urban-nexus-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
       {
         "slug": "fvision-landscaping-website",
@@ -2541,7 +2551,9 @@
         ],
         "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
         "link": "https://urban-agriculture-green-house.vercel.app/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/urban-agriculture-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
       {
         "slug": "technical-documentation-archive",

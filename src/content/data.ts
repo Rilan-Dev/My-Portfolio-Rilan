@@ -24,7 +24,7 @@ const captures:Record<string,string[]>={"clara-ai-platform":commonCapture,nexahu
 export function projectIn(p:Project,lang:Locale):Project {
  if(lang==="en")return p;
  const o=arP[p.slug],d=arD[p.slug];
- return {...p,title:o.title,description:o.summary,role:d.role,features:d.features,architecture:d.architecture,engineeringNotes:d.engineeringNotes.map((text,i)=>({title:noteLabels[i],text})),evidenceStatus:d.evidence,...(auditedCaptures.has(p.slug)?{galleryCaption:auditedCaption}:captures[p.slug]?{galleryCaption:captures[p.slug][0],demoVideoCaption:captures[p.slug][1]}:{})};
+ return {...p,title:o.title,description:o.summary,role:d.role,features:d.features,architecture:d.architecture,engineeringNotes:d.engineeringNotes.map((text,i)=>({title:noteLabels[i],text})),evidenceStatus:d.evidence,...(auditedCaptures.has(p.slug)?{galleryCaption:auditedCaption,...(p.demoVideo?{demoVideoCaption:"تسجيل صامت قصير للصفحة العامة في 10 ديسمبر 2026. يعرض التنقل أو التمرير فقط؛ دون معاملات أو عمليات بعد المصادقة."}:{})}:captures[p.slug]?{galleryCaption:captures[p.slug][0],demoVideoCaption:captures[p.slug][1]}:{})};
 }
 export function articleIn(p:Article,lang:Locale):Article{
  return lang==="en"?p:{...p,title:arA[p.slug].title,excerpt:arA[p.slug].summary,content:arT[p.slug]};
