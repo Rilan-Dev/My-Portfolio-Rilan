@@ -581,7 +581,7 @@
             "text": "Retry retrieval without repeating a send; test interrupted voice, account isolation and delivery receipts."
           }
         ],
-        "link": "https://ai-comms-agent.vercel.app/",
+        "link": "https://aca.starcitytechnical.com/",
         "linkLabel": "Open sign-in page"
       },
       {
@@ -878,7 +878,7 @@
         "title": "NexaHub — Omnichannel AI Workflows",
         "slug": "nexahub",
         "category": "ai",
-        "description": "Messaging-platform architecture for AI-assisted workflows across email and chat channels, including provider configuration and backend integrations.",
+        "description": "Multi-channel messaging and AI workflow platform with separate web and server applications. The public product page describes a shared inbox across email and chat channels; source manifests declare provider, tenant, realtime and queue integrations.",
         "image": "./assets/images/covers/nexahub.svg",
         "technologies": [
           "React",
@@ -886,13 +886,16 @@
           "Express",
           "Socket.IO",
           "Prisma",
-          "PostgreSQL"
+          "PostgreSQL",
+          "Redis",
+          "RabbitMQ"
         ],
         "role": "Full-stack and AI workflow contributions",
         "features": [
-          "Omnichannel integration design",
-          "Configurable agent workflows",
-          "Realtime app and backend orchestration"
+          "Omnichannel inbox and configurable agent workflows",
+          "Provider selection and channel lifecycle test contracts",
+          "Separate control and tenant Prisma schema migration scripts",
+          "Redis caching and RabbitMQ resilience verification scripts"
         ],
         "visibility": "case-study",
         "imageDescription": "Original illustrative artwork; not a product screenshot",
@@ -903,7 +906,7 @@
           "Backend orchestration",
           "Channel response"
         ],
-        "evidenceStatus": "Conceptual workflow based on documented project scope; not an independently verified live topology.",
+        "evidenceStatus": "Source manifests reviewed and alternate public marketing page rendered on 10 December 2026. Authenticated messaging, tenant isolation and test execution were not independently verified.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -911,7 +914,7 @@
           },
           {
             "title": "Design approach",
-            "text": "Normalize channel events, preserve external message IDs and route through configurable assistant workflows."
+            "text": "Normalize channel events, preserve external message IDs and route through configurable assistant workflows. The server manifest declares separate control and tenant migrations, provider-binding contracts and queue resilience checks."
           },
           {
             "title": "Trade-offs & validation",
@@ -923,7 +926,9 @@
         ],
         "galleryCaption": "Actual browser capture of the public landing page, December 4, 2026. Marketing content does not independently verify backend capabilities or production metrics.",
         "demoVideo": "./assets/media/nexahub-public-walkthrough.webm",
-        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown."
+        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown.",
+        "link": "https://nexa-hub-eight.vercel.app/",
+        "linkLabel": "Visit public page"
       },
       {
         "title": "Star City Interiors — Company Website",
@@ -2647,6 +2652,49 @@
         "image": "./assets/images/covers/rive-avatar-research.svg",
         "imageDescription": "Original illustrative artwork; not a product screenshot",
         "visibility": "case-study"
+      },
+      {
+        "slug": "interactive-ai-interface",
+        "title": "Interactive AI (IAI) — Conversation Workspace Prototype",
+        "category": "ai",
+        "description": "A connected Vercel project presenting a conversation workspace with chat navigation, a composer, provider and effort controls, attachment tools and voice affordances. This is an interface review, not a claim of a working inference backend.",
+        "role": "Public prototype interface assessment",
+        "technologies": [
+          "Next.js",
+          "Web UI",
+          "Conversational interfaces"
+        ],
+        "features": [
+          "Conversation navigation and temporary chat controls",
+          "Provider and response-effort selection affordances",
+          "Attachment and voice control affordances"
+        ],
+        "architecture": [
+          "Workspace navigation",
+          "Conversation composer",
+          "Provider and tool controls",
+          "Response interface (conceptual)"
+        ],
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "A conversational interface must keep the workspace, model settings and tool state coherent."
+          },
+          {
+            "title": "Design approach",
+            "text": "The visible interface separates conversation navigation, the composer and provider controls; backend implementation was not established."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Actual provider execution, persistence, upload handling and voice require isolated functional acceptance."
+          }
+        ],
+        "evidenceStatus": "The connected Vercel project declares Next.js and its unauthenticated interface rendered on 10 December 2026. Source repository attribution and backend execution were not established. No chat or account data was submitted.",
+        "image": "./assets/images/covers/interactive-ai-interface.svg",
+        "imageDescription": "Illustrative original cover, not a product screenshot",
+        "visibility": "case-study",
+        "link": "https://app-six-ruddy-91.vercel.app/",
+        "linkLabel": "Visit public interface"
       }
     ]
   },
