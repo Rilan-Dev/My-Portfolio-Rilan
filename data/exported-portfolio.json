@@ -389,7 +389,10 @@
           "Babel",
           "MCP",
           "PostgreSQL",
-          "Docker"
+          "Docker",
+          "Monaco",
+          "Neo4j",
+          "Socket.IO"
         ],
         "features": [
           "Runtime module loading and dependency registry",
@@ -407,7 +410,7 @@
           "Isolated preview",
           "Versioned release"
         ],
-        "evidenceStatus": "Source-backed development; live acceptance varies.",
+        "evidenceStatus": "The custom-domain frontend and alias rendered in an unauthenticated browser on 10 December 2026. Workspace statistics require authorization and the deployed backend was reported unreachable. Source manifest declares Babel, Monaco, Neo4j and Socket.IO dependencies.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -430,8 +433,8 @@
           "./assets/images/evidence/dynamic-ui-20261210.jpg"
         ],
         "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
-        "link": "https://dynamic-ui-render.vercel.app/",
-        "linkLabel": "Visit public page",
+        "link": "https://dur.ostechnologies.in/",
+        "linkLabel": "Open runtime interface",
         "demoVideo": "./assets/media/dynamic-ui-public-20261210.webm",
         "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
@@ -688,7 +691,7 @@
         "slug": "cloudflare-home-server",
         "title": "Secure HTTPS Publishing — Home Server Infrastructure",
         "category": "platform",
-        "description": "Documented architecture for publishing containerized applications through Cloudflare Tunnel and Nginx Proxy Manager while keeping origin services behind the proxy. Includes routing verification and common failure scenarios.",
+        "description": "Self-hosted application publishing with Cloudflare Tunnel, Docker and reverse-proxy routing. A dated operational audit compares configured HTTPS hostnames, actual HTTP responses, Compose lifecycle and container health without exposing private infrastructure.",
         "role": "Self-hosted platform operations",
         "technologies": [
           "Cloudflare Tunnel",
@@ -702,7 +705,8 @@
           "Public hostname to reverse-proxy routing",
           "Container health and upstream reachability checks",
           "Private versus public hostname separation",
-          "Repeatable publishing checklist"
+          "Repeatable publishing checklist",
+          "Dated container lifecycle and public-route reconciliation"
         ],
         "visibility": "case-study",
         "image": "./assets/images/covers/cloudflare-home-server.svg",
@@ -713,7 +717,7 @@
           "Reverse proxy",
           "Container application"
         ],
-        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness.",
+        "evidenceStatus": "10 December 2026 operational snapshot: 22 locally configured hostnames checked, three HTTP 200, eighteen HTTP 502, one unsuccessful connection. Seventeen Compose projects and 65 containers enumerated, with 12 running. Account-wide tunnel inventory and full application acceptance were not established.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
