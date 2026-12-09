@@ -12,3 +12,8 @@ A separate PR #25 restored the 262 tracked blobs of the previously verified 50de
 
 ## Walkthrough evidence
 Eight short, silent browser recordings were captured. Six were selected after decoding and visually reviewing representative frames; Fvision and Urban Horticulture recordings were withheld because the capture showed a transitional or loading frame. The six published clips document only visible unauthenticated marketing pages (3–5 seconds, VP9 WebM, no audio). They do not certify transactions, tenant isolation or backend behavior.
+
+## Follow-up endpoint checks
+- NexaHub: alternate Vercel marketing homepage rendered; custom domain still 502. ACA primary custom domain rendered sign-in only. School and CarwaTaxi still failed; BridgeHead loading, CyberSocial error, Rive rendering unverified. No authentication or setup was attempted.
+- Added a bounded Interactive AI interface case based on a connected Next.js Vercel project and visible public UI; source attribution and model execution not established. E2B-branded upstream content was excluded from original work claims.
+- NexaHub root and server manifests substantiate declared build, tenant-schema, provider-contract and queue verification scripts; those scripts were not run. Historical capture dates remain unchanged.

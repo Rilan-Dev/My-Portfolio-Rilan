@@ -194,9 +194,14 @@
   "ai-comms-agent": {
     "state": "entry",
     "checkedOn": "2026-12-10",
-    "note": "Public application entry redirected to a login page and returned HTTP 200. No authenticated conversations or communications were tested.",
-    "noteAr": "أعاد مدخل التطبيق العام التوجيه إلى تسجيل الدخول بالرمز 200. لم تُختبر المحادثات أو الاتصالات بعد المصادقة.",
+    "note": "Primary custom-domain sign-in page rendered in an unauthenticated browser; earlier Vercel entry retained. No authentication, setup, calls or messages were tested.",
+    "noteAr": "ظهرت صفحة الدخول الرئيسية على النطاق المخصص دون مصادقة؛ تم الاحتفاظ بمدخل Vercel السابق. لم تُختبر المصادقة أو الإعداد أو المكالمات أو الرسائل.",
     "links": [
+      {
+        "url": "https://aca.starcitytechnical.com/",
+        "label": "Open primary sign-in page",
+        "labelAr": "فتح صفحة الدخول الرئيسية"
+      },
       {
         "url": "https://ai-comms-agent.vercel.app/",
         "label": "Open sign-in page",
@@ -231,11 +236,17 @@
     ]
   },
   "nexahub": {
-    "state": "unavailable",
+    "state": "public",
     "checkedOn": "2026-12-10",
-    "note": "Previously captured public homepage remains in the case study. Current endpoint returned HTTP 502; no live link is advertised.",
-    "noteAr": "تظل اللقطة العامة السابقة متاحة في الدراسة. أعاد الرابط الحالي 502؛ لا يتم عرض رابط حي.",
-    "links": []
+    "note": "Alternate Vercel marketing homepage rendered in an unauthenticated browser. Custom domain returned HTTP 502. Registration, sign-in and messaging workflows remain unverified.",
+    "noteAr": "ظهرت الصفحة التسويقية البديلة على Vercel دون مصادقة. أعاد النطاق المخصص الرمز 502؛ لم تُختبر إجراءات التسجيل والدخول والمراسلة.",
+    "links": [
+      {
+        "url": "https://nexa-hub-eight.vercel.app/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
   },
   "school-management": {
     "state": "unavailable",
@@ -433,5 +444,18 @@
     "note": "Documented engineering case study; no independently verified public application endpoint is published.",
     "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
     "links": []
+  },
+  "interactive-ai-interface": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Public conversation interface rendered. A prototype account label is visible; no account, chat, tool, voice or backend functionality was exercised.",
+    "noteAr": "ظهرت واجهة المحادثة العامة مع تسمية حساب تجريبية؛ لم تُختبر وظائف الحساب أو المحادثة أو الأدوات أو الصوت أو الخادم.",
+    "links": [
+      {
+        "url": "https://app-six-ruddy-91.vercel.app/",
+        "label": "Visit public interface",
+        "labelAr": "زيارة الواجهة العامة"
+      }
+    ]
   }
 }

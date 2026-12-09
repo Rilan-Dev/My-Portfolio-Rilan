@@ -49,7 +49,8 @@ export const entries={
     "urban-horticulture-website",
     "urban-agriculture-website",
     "technical-documentation-archive",
-    "rive-avatar-research"
+    "rive-avatar-research",
+    "interactive-ai-interface"
   ],
   "posts": [
     "reliable-retrieval-ai-applications",
