@@ -175,6 +175,30 @@
     "fabric-fusion-commerce": {
       "title": "نموذج Fabric Fusion للتجارة الإلكترونية",
       "summary": "نموذج لواجهات المنتجات والتصفية وخطوات الدفع ومعرض ثلاثي الأبعاد، دون ادعاء قبول معاملات مالية فعلية."
+    },
+    "urban-nexus-website": {
+      "title": "موقع Urban Nexus Technology لتقنيات المعلومات والأنظمة منخفضة التيار",
+      "summary": "موقع مؤسسي عام يعرض حلول تقنية المعلومات والأنظمة منخفضة التيار مع استكشاف الخدمات والتواصل. يعلن المستودع عن استخدام Next.js وReact ومكتبات التحقق."
+    },
+    "fvision-landscaping-website": {
+      "title": "موقع Fvision Landscaping المؤسسي",
+      "summary": "موقع عام لتنسيق الحدائق يعرض إمكانات الشركة والخدمات ومداخل طلب عرض سعر. يضم المستودع المرتبط اعتماديات React وNext.js."
+    },
+    "urban-horticulture-website": {
+      "title": "موقع Urban Horticulture Trading للمنتجات",
+      "summary": "موقع عام للشركة ومنتجات البستنة والتغذية وشبكات التظليل. يعلن ملف اعتماديات المصدر المرتبط عن مكتبات تكامل البريد الإلكتروني."
+    },
+    "urban-agriculture-website": {
+      "title": "موقع Urban Agriculture للزراعة والبيوت المحمية",
+      "summary": "موقع تسويقي عام يعرض منتجات البيوت المحمية والجدران الخضراء وحلول الزراعة. يعلن المصدر المرتبط عن Next.js وThree.js وFramer Motion وGSAP."
+    },
+    "technical-documentation-archive": {
+      "title": "TechDocs — أرشيف الوثائق التقنية",
+      "summary": "بوابة وثائق لها مدخل تسجيل دخول وتسجيل حساب عام. يعلن المستودع العام عن اعتماديات React وTypeScript وVite وSupabase وإبراز الصياغة."
+    },
+    "rive-avatar-research": {
+      "title": "بحث واجهة شخصية افتراضية باستخدام Rive وThree.js",
+      "summary": "مصدر تجريبي لواجهة شخصية افتراضية يعلن عن React وRive WebGL2 وThree.js وتحسين الشبكات. استجاب النشر العام بـ HTML لكن اللقطة لم تثبت عرض شخصية عاملة."
     }
   },
   "articles": {

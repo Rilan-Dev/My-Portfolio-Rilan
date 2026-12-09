@@ -237,3 +237,38 @@ main .content-section>p,main .content-section>ul,main .content-section>div:not([
 [dir=rtl] .hero h1{letter-spacing:0;font-size:clamp(2.6rem,4.1vw,4.8rem)}
 @media(max-width:900px){.case-summary,.case-detail-grid{grid-template-columns:1fr}.case-summary{gap:20px}.case-summary figure{max-width:760px}.hero-visual{max-height:420px}}
 @media(max-width:680px){.hero h1{font-size:clamp(2.5rem,10.2vw,3.75rem)}[dir=rtl] .hero h1{font-size:clamp(2.2rem,9.3vw,3.2rem)}.hero-visual{min-height:235px;max-height:300px}.hero .hero-name{font-size:15px}.case-summary .intro h1{font-size:clamp(2rem,8.8vw,2.7rem)}.media-label{font-size:10px}.case-detail-grid>.content-section{padding:18px}}
+
+/* Verified portfolio directory: meaningful, date-bounded evidence rather than fake live status. */
+.directory-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--line);margin:24px 0 12px}
+.directory-summary>div{display:grid;gap:4px;padding:20px 22px;min-width:0;background:var(--surface)}
+.directory-summary strong{font-size:clamp(1.65rem,3vw,2.6rem);font-weight:820;letter-spacing:-.045em;color:var(--ink);line-height:1.1}
+.directory-summary span{color:var(--muted);font-size:12px;font-weight:700}
+.directory-note{max-width:90ch;font-size:13px;color:var(--muted);margin:0 0 18px}
+.availability-filters{padding-top:12px;border-top:1px solid var(--line)}
+.filter-count{font-size:10px;margin-inline-start:4px;opacity:.85}
+.directory-results{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;gap:12px}
+.directory-results p{margin:0}
+.reset-filters{background:transparent;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink);padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.card-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;flex-wrap:wrap;width:100%;margin-bottom:6px}
+.card-meta .eyebrow{margin:0}
+.access-label{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:10px;line-height:1.4;font-weight:750;color:#435a60}
+.access-dot{display:block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#83959a}
+.access-label[data-state=public] .access-dot,.access-label[data-state=store] .access-dot{background:#087e73}
+.access-label[data-state=unavailable] .access-dot{background:#9d5b30}
+.card-actions{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;width:100%;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.card-actions .read-more{padding:5px 0;margin:0}
+.card-visit{font-size:12px;font-weight:750;text-decoration:none;overflow-wrap:anywhere;color:var(--accent-strong);padding:7px 10px;border:1px solid var(--line-strong);border-radius:9px;transition:background .2s,border-color .2s}
+.card-visit:hover{background:var(--accent-soft);border-color:var(--accent)}
+.project-access-panel{margin:20px 0 0;padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.project-access-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.project-access-heading time{font-size:11px;color:var(--muted)}
+.project-access-panel p{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 10px}
+.project-access-panel>small{font-size:11px;color:var(--muted)}
+.endpoint-links{display:grid;gap:7px}
+.endpoint-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;padding:10px 12px;background:var(--page);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:750;transition:background .2s,border-color .2s}
+.endpoint-links a>small{grid-column:1;grid-row:2;font-size:11px;font-weight:500;color:var(--muted);overflow-wrap:anywhere;text-align:start}
+.endpoint-links a>span:last-child{grid-column:2;grid-row:1/3;color:var(--accent-strong)}
+.endpoint-links a:hover{background:var(--accent-soft);border-color:var(--accent)}
+@media(max-width:900px){.directory-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.directory-summary>div{padding:15px}.directory-summary span{font-size:11px}.directory-summary strong{font-size:1.8rem}.card-meta{gap:5px}.project-access-panel{padding:14px}}
+@media(prefers-reduced-motion:reduce){.endpoint-links a,.card-visit{transition:none}}

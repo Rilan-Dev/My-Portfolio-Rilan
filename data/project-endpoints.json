@@ -1,0 +1,437 @@
+{
+  "smts-cms": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Public page rendered in an unauthenticated browser; no backend or transaction acceptance is implied.",
+    "noteAr": "ظهرت الصفحة العامة في متصفح دون مصادقة؛ لا يعني ذلك اعتماد الخادم أو المعاملات.",
+    "links": [
+      {
+        "url": "https://www.smtscontracting.com/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "urban-nexus-website": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Public page rendered in an unauthenticated browser; no backend or transaction acceptance is implied.",
+    "noteAr": "ظهرت الصفحة العامة في متصفح دون مصادقة؛ لا يعني ذلك اعتماد الخادم أو المعاملات.",
+    "links": [
+      {
+        "url": "https://www.urbannexustech.com/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "fvision-landscaping-website": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Public page rendered in an unauthenticated browser; no backend or transaction acceptance is implied.",
+    "noteAr": "ظهرت الصفحة العامة في متصفح دون مصادقة؛ لا يعني ذلك اعتماد الخادم أو المعاملات.",
+    "links": [
+      {
+        "url": "https://www.fvisionlandscaping.com/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "urban-horticulture-website": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Public page rendered in an unauthenticated browser; no backend or transaction acceptance is implied.",
+    "noteAr": "ظهرت الصفحة العامة في متصفح دون مصادقة؛ لا يعني ذلك اعتماد الخادم أو المعاملات.",
+    "links": [
+      {
+        "url": "https://www.urbanhorticulturetrading.com/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "urban-agriculture-website": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Public marketing page rendered; latest Vercel production attempt was blocked. No uptime or marketing metrics are certified.",
+    "noteAr": "ظهرت الصفحة التسويقية العامة؛ كان أحدث بناء إنتاجي محظوراً. لا اعتماد لمدة التشغيل أو مؤشرات التسويق.",
+    "links": [
+      {
+        "url": "https://urban-agriculture-green-house.vercel.app/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "clara-ai-platform": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Public HTML response and matching title verified; previously recorded public walkthrough remains available. RAG and voice workflows are not verified by this check.",
+    "noteAr": "تم التحقق من استجابة HTML العامة والعنوان المطابق؛ التسجيل العام السابق متاح. لم تُختبر عمليات الاسترجاع والصوت.",
+    "links": [
+      {
+        "url": "https://clara.ai.amazetechclans.com/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "star-city-interiors": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Public company site returned HTTP 200 with matching title; previous public capture remains available.",
+    "noteAr": "استجاب موقع الشركة بالرمز 200 مع عنوان مطابق؛ اللقطة العامة السابقة متاحة.",
+    "links": [
+      {
+        "url": "https://www.starcityinteriors.com/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "fabric-fusion-commerce": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Public HTML response returned HTTP 200; previous commerce homepage capture remains available. Purchases and payments are unverified.",
+    "noteAr": "استجابت الصفحة العامة بالرمز 200؛ لقطة المتجر السابقة متاحة. لم تُختبر المشتريات والمدفوعات.",
+    "links": [
+      {
+        "url": "https://fabric-fusion-web-app.vercel.app/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "dynamic-ui-runtime": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Vercel landing page rendered. The on-premises route returned HTTP 502; no live editor or tenant workflow is certified.",
+    "noteAr": "ظهرت الصفحة العامة على Vercel. أعاد المسار المحلي الرمز 502؛ لم تُعتمد وظائف المحرر أو المستأجر.",
+    "links": [
+      {
+        "url": "https://dynamic-ui-render.vercel.app/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "equitenant": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Vercel public landing page rendered. Custom domain failed DNS resolution and latest production build was in error; tenant and backend functions remain unverified.",
+    "noteAr": "ظهرت الصفحة العامة على Vercel. فشل حل اسم النطاق المخصص وأخفق أحدث بناء إنتاجي؛ لم تُختبر وظائف المستأجر والخادم.",
+    "links": [
+      {
+        "url": "https://staro-modular.vercel.app/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "callflow-automation": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "Public marketing page rendered. Scheduled calls, payments and message delivery were not tested.",
+    "noteAr": "ظهرت الصفحة التسويقية العامة. لم تُختبر المكالمات المجدولة أو المدفوعات أو إرسال الرسائل.",
+    "links": [
+      {
+        "url": "https://whatsapp-call-automation.vercel.app/",
+        "label": "Visit public page",
+        "labelAr": "زيارة الصفحة العامة"
+      }
+    ]
+  },
+  "portfolio-cms": {
+    "state": "public",
+    "checkedOn": "2026-12-10",
+    "note": "All three public portfolio hosting endpoints returned HTTP 200 with matching title. This is not an independent backend or security certification.",
+    "noteAr": "استجابت منصات الاستضافة العامة الثلاث بالرمز 200 مع عنوان مطابق. لا يُعد ذلك اعتماداً مستقلاً للخادم أو الأمن.",
+    "links": [
+      {
+        "url": "https://portfolio.mohammedrilan-ksa.workers.dev/",
+        "label": "Cloudflare portfolio",
+        "labelAr": "الموقع على Cloudflare"
+      },
+      {
+        "url": "https://my-portfolio-rilan2025.web.app/",
+        "label": "Firebase portfolio",
+        "labelAr": "الموقع على Firebase"
+      },
+      {
+        "url": "https://rilan-vite-portfolio.vercel.app/",
+        "label": "Vercel portfolio",
+        "labelAr": "الموقع على Vercel"
+      }
+    ]
+  },
+  "matrimonial-web": {
+    "state": "entry",
+    "checkedOn": "2026-12-10",
+    "note": "The alternate Vercel deployment rendered a public sign-in page. The older Vercel route returned 404 and custom domain did not resolve. Profiles and authenticated functions were not accessed.",
+    "noteAr": "عرض النشر البديل على Vercel صفحة تسجيل دخول عامة. أعاد المسار الأقدم 404 ولم يُحل النطاق المخصص. لم تُفتح الملفات الشخصية أو الوظائف بعد المصادقة.",
+    "links": [
+      {
+        "url": "https://matrimonial-web-app-d8ay.vercel.app/",
+        "label": "Open sign-in page",
+        "labelAr": "فتح صفحة تسجيل الدخول"
+      }
+    ]
+  },
+  "technical-documentation-archive": {
+    "state": "entry",
+    "checkedOn": "2026-12-10",
+    "note": "Public sign-in page visually verified; private documents and registration were not accessed.",
+    "noteAr": "تم التحقق بصرياً من صفحة تسجيل الدخول العامة؛ لم يتم الوصول إلى الوثائق الخاصة أو التسجيل.",
+    "links": [
+      {
+        "url": "https://tech-doc-archive.vercel.app/",
+        "label": "Open sign-in page",
+        "labelAr": "فتح صفحة تسجيل الدخول"
+      }
+    ]
+  },
+  "ai-comms-agent": {
+    "state": "entry",
+    "checkedOn": "2026-12-10",
+    "note": "Public application entry redirected to a login page and returned HTTP 200. No authenticated conversations or communications were tested.",
+    "noteAr": "أعاد مدخل التطبيق العام التوجيه إلى تسجيل الدخول بالرمز 200. لم تُختبر المحادثات أو الاتصالات بعد المصادقة.",
+    "links": [
+      {
+        "url": "https://ai-comms-agent.vercel.app/",
+        "label": "Open sign-in page",
+        "labelAr": "فتح صفحة تسجيل الدخول"
+      }
+    ]
+  },
+  "shopcms": {
+    "state": "entry",
+    "checkedOn": "2026-12-10",
+    "note": "Existing application URL returned HTML with the title Platform Admin. Public entry only; no admin access or checkout test.",
+    "noteAr": "أعاد الرابط الحالي HTML بعنوان Platform Admin. مدخل فقط؛ لم يُختبر وصول الإدارة أو الدفع.",
+    "links": [
+      {
+        "url": "https://bz.amazetechclans.com/",
+        "label": "Open application entry",
+        "labelAr": "فتح مدخل التطبيق"
+      }
+    ]
+  },
+  "mtton-student-app": {
+    "state": "store",
+    "checkedOn": "2026-12-10",
+    "note": "Google Play listing URL returned HTTP 200. The mobile application was not installed or tested.",
+    "noteAr": "استجاب رابط Google Play بالرمز 200. لم يُثبّت التطبيق أو يُختبر.",
+    "links": [
+      {
+        "url": "https://play.google.com/store/apps/details?id=com.unicode.mttonstudent",
+        "label": "Open Google Play listing",
+        "labelAr": "فتح صفحة Google Play"
+      }
+    ]
+  },
+  "nexahub": {
+    "state": "unavailable",
+    "checkedOn": "2026-12-10",
+    "note": "Previously captured public homepage remains in the case study. Current endpoint returned HTTP 502; no live link is advertised.",
+    "noteAr": "تظل اللقطة العامة السابقة متاحة في الدراسة. أعاد الرابط الحالي 502؛ لا يتم عرض رابط حي.",
+    "links": []
+  },
+  "school-management": {
+    "state": "unavailable",
+    "checkedOn": "2026-12-10",
+    "note": "The configured public web endpoint returned HTTP 404. Source remains available.",
+    "noteAr": "أعاد رابط الويب العام الرمز 404. يبقى المصدر متاحاً.",
+    "links": []
+  },
+  "carwataxi": {
+    "state": "unavailable",
+    "checkedOn": "2026-12-10",
+    "note": "Public web endpoint returned HTTP 502; mobile and backend functionality not tested.",
+    "noteAr": "أعاد الرابط العام الرمز 502؛ لم تُختبر وظائف الجوال أو الخادم.",
+    "links": []
+  },
+  "bridgehead-infrastructure": {
+    "state": "unavailable",
+    "checkedOn": "2026-12-10",
+    "note": "Vercel endpoint returned HTTP 200 but the reviewed browser showed a loading screen, not a usable interface. No infrastructure details or live link are published.",
+    "noteAr": "استجاب رابط Vercel بالرمز 200 لكن المتصفح أظهر شاشة تحميل لا واجهة قابلة للاستخدام. لا تُنشر تفاصيل البنية أو رابط حي.",
+    "links": []
+  },
+  "cyberbullying-ai": {
+    "state": "unavailable",
+    "checkedOn": "2026-12-10",
+    "note": "Sign-in page rendered with a visible error notification. No classification or authenticated workflow was tested; direct demo is withheld.",
+    "noteAr": "ظهرت صفحة تسجيل الدخول مع إشعار خطأ. لم يُختبر التصنيف أو أي عملية بعد المصادقة؛ لا يُعرض رابط مباشر.",
+    "links": []
+  },
+  "rive-avatar-research": {
+    "state": "unavailable",
+    "checkedOn": "2026-12-10",
+    "note": "Public HTML and basic controls loaded but working avatar rendering was not established.",
+    "noteAr": "تم تحميل HTML وعناصر تحكم أساسية لكن لم يثبت عرض شخصية افتراضية عاملة.",
+    "links": []
+  },
+  "doable-ai-builder": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "camofox-control-center": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "enterprise-data-governance": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "hybrid-kubernetes": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "cloudflare-home-server": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "nexa-personal-assistant": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "twsl-logistics": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "mtton-erp": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "megzy-admin": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "megzy-customer": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "estore-commerce": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "matrimonial-mobile": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "rag-agentic-ai": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "nadir-investment": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "dynamic-ui-and-cms": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "jenkins-container-operations": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "database-cdc-lab": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "database-migration-recovery": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "local-llm-research": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "ai-source-library": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "data-platform-stack": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "sql-server-backup-manager": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "tiny-llm-training": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "staro-modular-platform": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "clara-knowledge-assistant": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "talentbridge-platform": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  },
+  "visual-application-builder": {
+    "state": "case-only",
+    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
+    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "links": []
+  }
+}
