@@ -106,9 +106,19 @@
   "dynamic-ui-runtime": {
     "state": "public",
     "checkedOn": "2026-12-10",
-    "note": "Vercel landing page rendered. The on-premises route returned HTTP 502; no live editor or tenant workflow is certified.",
-    "noteAr": "ظهرت الصفحة العامة على Vercel. أعاد المسار المحلي الرمز 502؛ لم تُعتمد وظائف المحرر أو المستأجر.",
+    "note": "Both custom-domain runtime entry pages rendered; statistics require authorization and the interface reports the deployed backend unreachable. Vercel landing page retained as an alternative; no authenticated editor, runtime execution or tenant workflow is certified.",
+    "noteAr": "ظهرت واجهتا النطاق المخصص؛ تتطلب الإحصاءات تفويضاً وتشير الواجهة إلى تعذر الوصول إلى الخادم المنشور. تبقى صفحة Vercel بديلاً؛ لم تُعتمد وظائف المحرر أو التشغيل أو المستأجر بعد المصادقة.",
     "links": [
+      {
+        "url": "https://dur.ostechnologies.in/",
+        "label": "Open runtime interface",
+        "labelAr": "فتح واجهة التشغيل"
+      },
+      {
+        "url": "https://dynamic-ui.ostechnologies.in/",
+        "label": "Alternate custom domain",
+        "labelAr": "النطاق المخصص البديل"
+      },
       {
         "url": "https://dynamic-ui-render.vercel.app/",
         "label": "Visit public page",
@@ -238,8 +248,8 @@
   "nexahub": {
     "state": "public",
     "checkedOn": "2026-12-10",
-    "note": "Alternate Vercel marketing homepage rendered in an unauthenticated browser. Custom domain returned HTTP 502. Registration, sign-in and messaging workflows remain unverified.",
-    "noteAr": "ظهرت الصفحة التسويقية البديلة على Vercel دون مصادقة. أعاد النطاق المخصص الرمز 502؛ لم تُختبر إجراءات التسجيل والدخول والمراسلة.",
+    "note": "Alternate Vercel marketing homepage previously rendered. Custom domain again returned HTTP 502; on-premises application services are not fully ready. Registration, sign-in and messaging workflows remain unverified.",
+    "noteAr": "ظهرت الصفحة التسويقية البديلة سابقاً على Vercel. أعاد النطاق المخصص الرمز 502 مجدداً؛ خدمات التطبيق المحلية ليست جاهزة بالكامل. لم تُختبر إجراءات التسجيل والدخول والمراسلة.",
     "links": [
       {
         "url": "https://nexa-hub-eight.vercel.app/",
@@ -291,8 +301,8 @@
   },
   "camofox-control-center": {
     "state": "case-only",
-    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
-    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "note": "Operator sign-in rendered during the dated infrastructure review; the private control-plane address is intentionally omitted from public links.",
+    "noteAr": "ظهرت صفحة دخول المشغل أثناء مراجعة البنية المؤرخة؛ حُذف عنوان لوحة التحكم الخاصة عمداً من الروابط العامة.",
     "links": []
   },
   "enterprise-data-governance": {
@@ -434,9 +444,10 @@
     "links": []
   },
   "talentbridge-platform": {
-    "state": "case-only",
-    "note": "Documented engineering case study; no independently verified public application endpoint is published.",
-    "noteAr": "دراسة حالة هندسية موثقة؛ لا يُنشر رابط تطبيق عام متحقق منه بصورة مستقلة.",
+    "state": "unavailable",
+    "checkedOn": "2026-12-10",
+    "note": "Configured custom-domain connection did not complete and the application container was stopped in the operational snapshot. No public link is advertised.",
+    "noteAr": "لم يكتمل الاتصال بالنطاق المخصص وكانت حاوية التطبيق متوقفة في اللقطة التشغيلية. لا يتم عرض رابط عام.",
     "links": []
   },
   "visual-application-builder": {
