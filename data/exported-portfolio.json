@@ -582,7 +582,11 @@
           }
         ],
         "link": "https://aca.starcitytechnical.com/",
-        "linkLabel": "Open sign-in page"
+        "linkLabel": "Open sign-in page",
+        "gallery": [
+          "./assets/images/evidence/aca-public-signin-20261210.png"
+        ],
+        "galleryCaption": "Actual unauthenticated browser capture of the primary application sign-in page on December 10, 2026. No authenticated workspace, customer data, messages or voice features were accessed."
       },
       {
         "title": "Enterprise Data Governance & Quality Suite",
@@ -922,9 +926,10 @@
           }
         ],
         "gallery": [
+          "./assets/images/evidence/nexahub-vercel-public-20261210.png",
           "./assets/images/evidence/nexahub-public-home.jpg"
         ],
-        "galleryCaption": "Actual browser capture of the public landing page, December 4, 2026. Marketing content does not independently verify backend capabilities or production metrics.",
+        "galleryCaption": "Actual unauthenticated browser captures: first, alternate Vercel marketing homepage on December 10, 2026; second, historical public landing page on December 4, 2026. Marketing content does not independently verify backend capabilities.",
         "demoVideo": "./assets/media/nexahub-public-walkthrough.webm",
         "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown.",
         "link": "https://nexa-hub-eight.vercel.app/",
