@@ -287,8 +287,6 @@
           "API integrations and deployment support"
         ],
         "visibility": "case-study",
-        "link": "https://clara.ai.amazetechclans.com",
-        "linkLabel": "View platform (sign-in may be required)",
         "imageDescription": "Original illustrative artwork; not a product screenshot",
         "architecture": [
           "Document ingestion",
@@ -321,7 +319,9 @@
         ],
         "galleryCaption": "Actual browser capture of the public landing page, December 4, 2026. Marketing content does not independently verify backend capabilities or production metrics.",
         "demoVideo": "./assets/media/clara-ai-platform-public-walkthrough.webm",
-        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown."
+        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown.",
+        "link": "https://clara.ai.amazetechclans.com/",
+        "linkLabel": "Visit public page"
       },
       {
         "slug": "doable-ai-builder",
@@ -425,7 +425,15 @@
             "title": "Evidence boundary",
             "text": "Release-safety tests exist in reviewed source; production isolation and browser acceptance remain separate."
           }
-        ]
+        ],
+        "gallery": [
+          "./assets/images/evidence/dynamic-ui-20261210.jpg"
+        ],
+        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "link": "https://dynamic-ui-render.vercel.app/",
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/dynamic-ui-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
       {
         "slug": "camofox-control-center",
@@ -572,7 +580,9 @@
             "title": "Trade-offs & validation",
             "text": "Retry retrieval without repeating a send; test interrupted voice, account isolation and delivery receipts."
           }
-        ]
+        ],
+        "link": "https://ai-comms-agent.vercel.app/",
+        "linkLabel": "Open sign-in page"
       },
       {
         "title": "Enterprise Data Governance & Quality Suite",
@@ -802,7 +812,15 @@
             "title": "Trade-offs & validation",
             "text": "Shared schemas reduce overhead but demand cross-tenant negative tests and migration discipline."
           }
-        ]
+        ],
+        "gallery": [
+          "./assets/images/evidence/equitenant-20261210.jpg"
+        ],
+        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "link": "https://staro-modular.vercel.app/",
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/equitenant-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
       {
         "title": "SMTS Digital Platforms & Content Management",
@@ -846,7 +864,15 @@
             "title": "Trade-offs & validation",
             "text": "Preview parity and rollback need explicit testing; stale caches can hide a successful release."
           }
-        ]
+        ],
+        "gallery": [
+          "./assets/images/evidence/smts-20261210.jpg"
+        ],
+        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "link": "https://www.smtscontracting.com/",
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/smts-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
       {
         "title": "NexaHub — Omnichannel AI Workflows",
@@ -869,8 +895,6 @@
           "Realtime app and backend orchestration"
         ],
         "visibility": "case-study",
-        "link": "https://nexahub.ostechnologies.in",
-        "linkLabel": "View platform (sign-in may be required)",
         "imageDescription": "Original illustrative artwork; not a product screenshot",
         "architecture": [
           "Connected channel",
@@ -921,8 +945,6 @@
           "Hosting and deployment support"
         ],
         "visibility": "case-study",
-        "link": "https://www.starcityinteriors.com",
-        "linkLabel": "Visit company website",
         "imageDescription": "Original illustrative artwork; not a product screenshot",
         "gallery": [
           "./assets/images/evidence/starcity-public-home.jpg"
@@ -951,7 +973,9 @@
             "title": "Trade-offs & validation",
             "text": "Image quality competes with mobile payload size; test layout and contact routing without submitting real enquiries."
           }
-        ]
+        ],
+        "link": "https://www.starcityinteriors.com/",
+        "linkLabel": "Visit public page"
       },
       {
         "title": "TWSL — Logistics & Delivery Operations",
@@ -1039,7 +1063,13 @@
             "title": "Trade-offs & validation",
             "text": "Search convenience must respect visibility preferences; test unauthorized profile access."
           }
-        ]
+        ],
+        "gallery": [
+          "./assets/images/evidence/matrimonial-20261210.jpg"
+        ],
+        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "link": "https://matrimonial-web-app-d8ay.vercel.app/",
+        "linkLabel": "Open sign-in page"
       },
       {
         "title": "Cyberbullying Detection — Text & Image Analysis",
@@ -1149,8 +1179,6 @@
           "Backend integration"
         ],
         "visibility": "case-study",
-        "link": "https://play.google.com/store/apps/details?id=com.unicode.mttonstudent",
-        "linkLabel": "Google Play listing",
         "imageDescription": "Original illustrative artwork; not a product screenshot",
         "architecture": [
           "Student sign-in",
@@ -1173,7 +1201,9 @@
             "title": "Trade-offs & validation",
             "text": "Offline caching can expose stale content; verify session changes and retry behavior."
           }
-        ]
+        ],
+        "link": "https://play.google.com/store/apps/details?id=com.unicode.mttonstudent",
+        "linkLabel": "Open Google Play listing"
       },
       {
         "title": "Mtton — School Administration Interface",
@@ -1489,8 +1519,6 @@
           "Static release and Git-reviewed publication"
         ],
         "visibility": "case-study",
-        "link": "https://portfolio.mohammedrilan-ksa.workers.dev",
-        "linkLabel": "View live portfolio",
         "github": "https://github.com/Rilan-Dev/My-Portfolio-Rilan",
         "imageDescription": "Original illustrative artwork; not a product screenshot",
         "gallery": [
@@ -1522,7 +1550,9 @@
             "title": "Trade-offs & validation",
             "text": "Static publication favors reliability over immediate live editing. Test generated consistency and rollback."
           }
-        ]
+        ],
+        "link": "https://portfolio.mohammedrilan-ksa.workers.dev/",
+        "linkLabel": "Cloudflare portfolio"
       },
       {
         "title": "ShopCMS — E-Commerce SaaS",
@@ -1543,8 +1573,6 @@
           "Catalog workflows"
         ],
         "visibility": "case-study",
-        "link": "https://bz.amazetechclans.com",
-        "linkLabel": "View platform (sign-in may be required)",
         "imageDescription": "Original illustrative artwork; not a product screenshot",
         "architecture": [
           "Tenant onboarding",
@@ -1573,7 +1601,9 @@
         ],
         "galleryCaption": "Actual browser capture of the public landing page, December 4, 2026. Marketing content does not independently verify backend capabilities or production metrics.",
         "demoVideo": "./assets/media/shopcms-public-walkthrough.webm",
-        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown."
+        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown.",
+        "link": "https://bz.amazetechclans.com/",
+        "linkLabel": "Open application entry"
       },
       {
         "title": "Nadir — Property & Investment UI",
@@ -2066,7 +2096,6 @@
           "Delivery history"
         ],
         "evidenceStatus": "Repository test report documents 28 checks; simulation-based, not independently rerun.",
-        "github": "https://github.com/Rilan-Dev/whatsapp-call-automation",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -2080,7 +2109,15 @@
             "title": "Trade-offs & validation",
             "text": "Simulation is not real delivery acceptance; require approved recipients and provider-specific verification."
           }
-        ]
+        ],
+        "gallery": [
+          "./assets/images/evidence/callflow-20261210.jpg"
+        ],
+        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "link": "https://whatsapp-call-automation.vercel.app/",
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/callflow-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
       },
       {
         "slug": "staro-modular-platform",
@@ -2310,13 +2347,306 @@
             "text": "3D rendering adds device cost; test fallback and accessibility. No real transaction acceptance asserted."
           }
         ],
-        "link": "https://fabric-fusion-web-app.vercel.app",
         "gallery": [
           "./assets/images/evidence/fabric-fusion-commerce-public-home.jpg"
         ],
         "galleryCaption": "Actual browser capture of the public TextTiles commerce prototype, December 4, 2026. No completed purchase or payment is claimed.",
         "demoVideo": "./assets/media/fabric-fusion-commerce-public-walkthrough.webm",
-        "demoVideoCaption": "Silent recording of the public landing page and scrolling interaction."
+        "demoVideoCaption": "Silent recording of the public landing page and scrolling interaction.",
+        "link": "https://fabric-fusion-web-app.vercel.app/",
+        "linkLabel": "Visit public page"
+      },
+      {
+        "slug": "urban-nexus-website",
+        "title": "Urban Nexus Technology — IT & ELV Website",
+        "category": "web development",
+        "description": "Public corporate site presenting IT and ELV solutions with service discovery and enquiry entry points. The connected repository declares Next.js, React and validation libraries.",
+        "technologies": [
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "Zod",
+          "Vercel"
+        ],
+        "role": "Related digital project — public interface and source-stack review",
+        "features": [
+          "Service and company information",
+          "Responsive corporate navigation",
+          "Contact and enquiry entry points"
+        ],
+        "architecture": [
+          "Visitor browser",
+          "Public page and service navigation",
+          "Content and responsive interface",
+          "Contact or enquiry entry"
+        ],
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Visitors need to understand the service offering without navigating an application dashboard."
+          },
+          {
+            "title": "Design approach",
+            "text": "The visible website separates services, company information and enquiry calls to action; the source manifest declares a React and Next.js stack."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Public page visibility is verified; form delivery, administration and individual contribution require separate evidence."
+          }
+        ],
+        "evidenceStatus": "The public homepage returned HTTP 200 and was visually inspected on 10 December 2026. Repository dependency metadata was reviewed; personal authorship, contact delivery and authenticated operations are not independently established.",
+        "image": "./assets/images/evidence/urban-nexus-20261210.jpg",
+        "imageDescription": "Actual unauthenticated browser capture; not a functional certification",
+        "visibility": "case-study",
+        "gallery": [
+          "./assets/images/evidence/urban-nexus-20261210.jpg"
+        ],
+        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "link": "https://www.urbannexustech.com/",
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/urban-nexus-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
+      },
+      {
+        "slug": "fvision-landscaping-website",
+        "title": "Fvision Landscaping — Corporate Website",
+        "category": "web development",
+        "description": "Public landscaping website presenting company capabilities, services and quotation entry points. The connected repository uses a React and Next.js dependency stack.",
+        "technologies": [
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "Vercel"
+        ],
+        "role": "Related digital project — public interface and source-stack review",
+        "features": [
+          "Landscape service presentation",
+          "Responsive navigation and certificates section",
+          "Quotation and contact entry points"
+        ],
+        "architecture": [
+          "Visitor browser",
+          "Public page and service navigation",
+          "Content and responsive interface",
+          "Contact or enquiry entry"
+        ],
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "The primary challenge is making a visual service business understandable on both mobile and desktop."
+          },
+          {
+            "title": "Design approach",
+            "text": "The visible homepage uses a service-focused hero and clear navigation to supporting company information."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "The browser capture demonstrates public presentation only; quote delivery and management workflows were not exercised."
+          }
+        ],
+        "evidenceStatus": "The public homepage returned HTTP 200 and was visually inspected on 10 December 2026. Repository dependency metadata was reviewed; personal authorship, contact delivery and authenticated operations are not independently established.",
+        "image": "./assets/images/evidence/fvision-20261210.jpg",
+        "imageDescription": "Actual unauthenticated browser capture; not a functional certification",
+        "visibility": "case-study",
+        "gallery": [
+          "./assets/images/evidence/fvision-20261210.jpg"
+        ],
+        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "link": "https://www.fvisionlandscaping.com/",
+        "linkLabel": "Visit public page"
+      },
+      {
+        "slug": "urban-horticulture-website",
+        "title": "Urban Horticulture Trading — Product Website",
+        "category": "web development",
+        "description": "Public product and company website for horticultural supplies, nutrition and shade nets. The connected source manifest declares email integration dependencies.",
+        "technologies": [
+          "JavaScript",
+          "Node.js",
+          "Nodemailer",
+          "Vercel"
+        ],
+        "role": "Related digital project — public interface and source-stack review",
+        "features": [
+          "Product category and company presentation",
+          "Nutrition and shade-net information",
+          "Public contact and enquiry entry"
+        ],
+        "architecture": [
+          "Visitor browser",
+          "Public page and service navigation",
+          "Content and responsive interface",
+          "Contact or enquiry entry"
+        ],
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Product information must remain distinguishable from promotional material and unrelated technical claims."
+          },
+          {
+            "title": "Design approach",
+            "text": "The public pages group nutrition, shade nets and company information into navigable sections."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "The site response and visible interface were inspected; product claims and email delivery are not verified by this portfolio."
+          }
+        ],
+        "evidenceStatus": "The public homepage returned HTTP 200 and was visually inspected on 10 December 2026. Repository dependency metadata was reviewed; personal authorship, contact delivery and authenticated operations are not independently established.",
+        "image": "./assets/images/evidence/urban-horticulture-20261210.jpg",
+        "imageDescription": "Actual unauthenticated browser capture; not a functional certification",
+        "visibility": "case-study",
+        "gallery": [
+          "./assets/images/evidence/urban-horticulture-20261210.jpg"
+        ],
+        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "link": "https://www.urbanhorticulturetrading.com/",
+        "linkLabel": "Visit public page"
+      },
+      {
+        "slug": "urban-agriculture-website",
+        "title": "Urban Agriculture — Greenhouse & Farming Website",
+        "category": "web development",
+        "description": "Public marketing site presenting greenhouse products, green walls and farming solutions. The connected source declares Next.js, Three.js, Framer Motion and GSAP.",
+        "technologies": [
+          "Next.js",
+          "React",
+          "Three.js",
+          "Framer Motion",
+          "GSAP",
+          "Vercel"
+        ],
+        "role": "Related digital project — public interface and source-stack review",
+        "features": [
+          "Marketing and service discovery",
+          "Responsive greenhouse and agricultural content",
+          "Source-declared animation and 3D libraries"
+        ],
+        "architecture": [
+          "Visitor browser",
+          "Public page and service navigation",
+          "Content and responsive interface",
+          "Contact or enquiry entry"
+        ],
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Rich agricultural imagery and motion should support discovery rather than obscure service information."
+          },
+          {
+            "title": "Design approach",
+            "text": "The homepage presents service information; source dependency metadata establishes the availability of animation and 3D libraries, not their runtime use on every page."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "The assigned Vercel endpoint returned a visible public homepage even though the latest production build record was blocked. Marketing metrics and all interactive workflows remain unverified."
+          }
+        ],
+        "evidenceStatus": "The public homepage returned HTTP 200 and was visually inspected on 10 December 2026. Repository dependency metadata was reviewed; personal authorship, contact delivery and authenticated operations are not independently established.",
+        "image": "./assets/images/evidence/urban-agriculture-20261210.jpg",
+        "imageDescription": "Actual unauthenticated browser capture; not a functional certification",
+        "visibility": "case-study",
+        "gallery": [
+          "./assets/images/evidence/urban-agriculture-20261210.jpg"
+        ],
+        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "link": "https://urban-agriculture-green-house.vercel.app/",
+        "linkLabel": "Visit public page",
+        "demoVideo": "./assets/media/urban-agriculture-public-20261210.webm",
+        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
+      },
+      {
+        "slug": "technical-documentation-archive",
+        "title": "TechDocs — Technical Documentation Archive",
+        "category": "web development",
+        "description": "Documentation portal with a publicly reachable sign-in and registration entry. The public repository declares React, TypeScript, Vite, Supabase and syntax highlighting dependencies.",
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "Supabase",
+          "TanStack Query"
+        ],
+        "role": "Related digital project — public interface and source-stack review",
+        "features": [
+          "Documentation portal entry and sign-in interface",
+          "Source-declared syntax highlighting libraries",
+          "Source-declared data and query integrations"
+        ],
+        "architecture": [
+          "Visitor browser",
+          "Authentication interface",
+          "Document UI (conceptual)",
+          "Data service (source-declared)"
+        ],
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Technical archives require a clear distinction between public discovery and authenticated document access."
+          },
+          {
+            "title": "Design approach",
+            "text": "The source declares a React/Vite front end and Supabase dependencies; this is a source-stack observation, not a live security assertion."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "The browser reached the public sign-in page. No private document, registration, database or access-control test was performed."
+          }
+        ],
+        "evidenceStatus": "Public sign-in page and source dependency manifest inspected on 10 December 2026. Authenticated features and individual contribution are not independently verified.",
+        "github": "https://github.com/Rilan-Dev/tech-doc-archive",
+        "image": "./assets/images/evidence/tech-doc-20261210.jpg",
+        "imageDescription": "Actual unauthenticated browser capture; not a functional certification",
+        "visibility": "case-study",
+        "gallery": [
+          "./assets/images/evidence/tech-doc-20261210.jpg"
+        ],
+        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "link": "https://tech-doc-archive.vercel.app/",
+        "linkLabel": "Open sign-in page"
+      },
+      {
+        "slug": "rive-avatar-research",
+        "title": "Rive & Three.js — Avatar Interface Research",
+        "category": "research",
+        "description": "Experimental avatar-interface source declares React, Rive WebGL2, Three.js and mesh optimization. The public deployment returned HTML but the captured viewport did not establish a working avatar.",
+        "technologies": [
+          "React",
+          "Vite",
+          "Rive",
+          "Three.js",
+          "WebGL2"
+        ],
+        "role": "Source-stack review of an experimental interface",
+        "features": [
+          "Source-declared Rive WebGL2 integration",
+          "Source-declared Three.js rendering dependencies",
+          "Experimental avatar interface scope"
+        ],
+        "architecture": [
+          "Browser canvas",
+          "Rendering runtime (conceptual)",
+          "Animation assets (conceptual)",
+          "Avatar interface (unverified)"
+        ],
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Interactive avatars need reliable asset loading and graphics capability fallback on different devices."
+          },
+          {
+            "title": "Design approach",
+            "text": "The dependency manifest includes Rive WebGL2, Three.js and mesh optimization; the exact renderer behavior remains untested."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "The public page showed controls but no clearly rendered avatar in the review viewport. No functional demo link is advertised."
+          }
+        ],
+        "evidenceStatus": "Dependency manifest reviewed and unauthenticated browser capture inspected on 10 December 2026. A working avatar was not established.",
+        "image": "./assets/images/covers/rive-avatar-research.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "visibility": "case-study"
       }
     ]
   },

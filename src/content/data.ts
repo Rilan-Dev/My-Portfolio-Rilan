@@ -2,9 +2,13 @@ import source from "../../data/exported-portfolio.json";
 import overviews from "../../data/arabic-overviews.json";
 import details from "../../data/arabic-project-details.json";
 import articleText from "../../data/arabic-articles.json";
+import endpoints from "../../data/project-endpoints.json";
 export type Locale="en"|"ar";
 export interface Project {slug:string;title:string;category:string;description:string;role:string;image:string;technologies:string[];features:string[];architecture:string[];engineeringNotes:{title:string;text:string}[];evidenceStatus?:string;imageDescription:string;link?:string;linkLabel?:string;github?:string;gallery?:string[];galleryCaption?:string;demoVideo?:string;demoVideoCaption?:string}
 export interface Article {slug:string;title:string;category:string;date:string;image:string;excerpt:string;content:string}
+export type AccessState="public"|"entry"|"store"|"unavailable"|"case-only";
+export type ProjectAccess={state:AccessState;checkedOn?:string;note:string;noteAr:string;links:{url:string;label:string;labelAr:string}[]};
+export const projectAccess=(slug:string):ProjectAccess=>(endpoints as Record<string,ProjectAccess>)[slug];
 export const data=source;
 export const projects:Project[]=source.portfolio.projects;
 export const articles:Article[]=source.blog.posts;
@@ -14,11 +18,13 @@ const arD=details as Record<string,{role:string;features:string[];architecture:s
 const arT=articleText as Record<string,string>;
 const noteLabels=["التحدي الهندسي","منهج التصميم","المفاضلات والتحقق","حدود الأدلة"];
 const commonCapture=["لقطة متصفح فعلية للصفحة العامة في 4 ديسمبر 2026. لا يثبت المحتوى التسويقي قدرات الخدمات الخلفية أو مقاييس الإنتاج بصورة مستقلة.","تسجيل صامت للموقع العام والتنقل بالتمرير. لا تظهر بيانات مصادق عليها أو شاشات إدارة خاصة."];
+const auditedCaptures=new Set(["smts-cms","dynamic-ui-runtime","equitenant","matrimonial-web","callflow-automation","urban-nexus-website","fvision-landscaping-website","urban-horticulture-website","urban-agriculture-website","technical-documentation-archive"]);
+const auditedCaption="لقطة للصفحة العامة أو شاشة تسجيل الدخول في 10 ديسمبر 2026 باستخدام متصفح دون تسجيل دخول. توثق الواجهة الظاهرة فقط؛ لم تُختبر وظائف الخادم أو الادعاءات المعروضة أو العمليات بعد المصادقة بصورة مستقلة.";
 const captures:Record<string,string[]>={"clara-ai-platform":commonCapture,nexahub:commonCapture,shopcms:commonCapture,"star-city-interiors":["لقطة فعلية لموقع Star City Interiors العام في 4 ديسمبر 2026. تُظهر الواجهة العامة لا وظائف الإدارة الخاصة.","تسجيل صامت للصفحة العامة والتنقل بالتمرير."],"portfolio-cms":["لقطات متصفح فعلية لهذا الإصدار من الموقع المهني وليست شاشات منتجات خارجية.","تسجيل صامت للصفحة الرئيسية والبحث في المشاريع ودراسة البنية."],"fabric-fusion-commerce":["لقطة متصفح فعلية لنموذج TextTiles التجاري العام في 4 ديسمبر 2026. لا ادعاء بإتمام شراء أو دفع.","تسجيل صامت للصفحة العامة والتنقل بالتمرير."]};
 export function projectIn(p:Project,lang:Locale):Project {
  if(lang==="en")return p;
  const o=arP[p.slug],d=arD[p.slug];
- return {...p,title:o.title,description:o.summary,role:d.role,features:d.features,architecture:d.architecture,engineeringNotes:d.engineeringNotes.map((text,i)=>({title:noteLabels[i],text})),evidenceStatus:d.evidence,...(captures[p.slug]?{galleryCaption:captures[p.slug][0],demoVideoCaption:captures[p.slug][1]}:{})};
+ return {...p,title:o.title,description:o.summary,role:d.role,features:d.features,architecture:d.architecture,engineeringNotes:d.engineeringNotes.map((text,i)=>({title:noteLabels[i],text})),evidenceStatus:d.evidence,...(auditedCaptures.has(p.slug)?{galleryCaption:auditedCaption,...(p.demoVideo?{demoVideoCaption:"تسجيل صامت قصير للصفحة العامة في 10 ديسمبر 2026. يعرض التنقل أو التمرير فقط؛ دون معاملات أو عمليات بعد المصادقة."}:{})}:captures[p.slug]?{galleryCaption:captures[p.slug][0],demoVideoCaption:captures[p.slug][1]}:{})};
 }
 export function articleIn(p:Article,lang:Locale):Article{
  return lang==="en"?p:{...p,title:arA[p.slug].title,excerpt:arA[p.slug].summary,content:arT[p.slug]};
