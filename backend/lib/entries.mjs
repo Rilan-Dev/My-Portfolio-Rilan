@@ -50,7 +50,9 @@ export const entries={
     "urban-agriculture-website",
     "technical-documentation-archive",
     "rive-avatar-research",
-    "interactive-ai-interface"
+    "interactive-ai-interface",
+    "forge-ai-workspace",
+    "gif-play-mobile"
   ],
   "posts": [
     "reliable-retrieval-ai-applications",
