@@ -430,9 +430,10 @@
           }
         ],
         "gallery": [
-          "./assets/images/evidence/dynamic-ui-20261210.jpg"
+          "./assets/images/evidence/dynamic-ui-20261210.jpg",
+          "./assets/images/evidence/dur-custom-domain-20261210.png"
         ],
-        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "galleryCaption": "Two unauthenticated browser captures on 10 December 2026: the earlier public page and the recovered custom-domain runtime interface. The latter reports an unreachable deployed backend; no authenticated or runtime workflow is certified.",
         "link": "https://dur.ostechnologies.in/",
         "linkLabel": "Open runtime interface",
         "demoVideo": "./assets/media/dynamic-ui-public-20261210.webm",
@@ -2704,6 +2705,97 @@
         "visibility": "case-study",
         "link": "https://app-six-ruddy-91.vercel.app/",
         "linkLabel": "Visit public interface"
+      },
+      {
+        "slug": "forge-ai-workspace",
+        "title": "Forge AI — Browser Coding Workspace",
+        "category": "ai",
+        "description": "A React browser coding interface backed by a local model proxy and separate workspace tool runner. The reviewed project README and manifest document streaming chat, file diffs, tool results and permission prompts.",
+        "role": "Source-backed architecture and prototype review",
+        "technologies": [
+          "React",
+          "Vite",
+          "TypeScript",
+          "Node.js",
+          "SSE",
+          "Model proxies"
+        ],
+        "features": [
+          "Streaming conversation and model selection",
+          "Separate model proxy and workspace tool runner",
+          "File diffs and permission prompt interface"
+        ],
+        "architecture": [
+          "Browser chat",
+          "Model proxy",
+          "Streaming response",
+          "Workspace tool runner",
+          "Permission boundary"
+        ],
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "A browser coding interface must keep model transport separate from file and command execution."
+          },
+          {
+            "title": "Design approach",
+            "text": "The README describes an Anthropic-shaped stream and a separate tool runner; the manifest confirms React and Vite."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Workspace tool isolation, authorization and backend execution require dedicated verification; the tool-capable interface is not advertised as a public demo."
+          }
+        ],
+        "evidenceStatus": "README, root source layout and package manifest reviewed on 10 December 2026. No tool, filesystem action or model call executed.",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "visibility": "case-study",
+        "image": "./assets/images/covers/forge-ai-workspace.svg"
+      },
+      {
+        "slug": "gif-play-mobile",
+        "title": "Gif Play — Flutter Media Interface",
+        "category": "applications",
+        "description": "A Flutter media application source tree with screens for GIF browsing, search, collections, liked and viewed media, sharing and account entry. Android, iOS and web project directories are present.",
+        "role": "Mobile source structure assessment",
+        "technologies": [
+          "Flutter",
+          "Dart",
+          "Riverpod",
+          "Drift",
+          "Lottie",
+          "Android",
+          "iOS"
+        ],
+        "features": [
+          "GIF browsing, detail and viewer screens",
+          "Search, collections and liked-media screens",
+          "Sharing queue and viewed-media interfaces"
+        ],
+        "architecture": [
+          "Mobile navigation",
+          "Media views",
+          "State management",
+          "Local persistence",
+          "Sharing interface"
+        ],
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Media-heavy mobile interfaces need responsive rendering and predictable state across navigation."
+          },
+          {
+            "title": "Design approach",
+            "text": "Screen filenames and dependency declarations establish UI scope and intended state, caching and persistence libraries."
+          },
+          {
+            "title": "Trade-offs & validation",
+            "text": "Physical-device execution, store distribution, account flow and sharing behavior have not been verified."
+          }
+        ],
+        "evidenceStatus": "Flutter manifest and screen directory reviewed on 10 December 2026. No build or device execution performed; source and distribution links are withheld pending separate release review.",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "visibility": "case-study",
+        "image": "./assets/images/covers/gif-play-mobile.svg"
       }
     ]
   },
