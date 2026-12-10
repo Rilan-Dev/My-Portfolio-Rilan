@@ -468,5 +468,17 @@
         "labelAr": "زيارة الواجهة العامة"
       }
     ]
+  },
+  "forge-ai-workspace": {
+    "state": "case-only",
+    "note": "Source-backed case study; no verified safe public application link is published.",
+    "noteAr": "دراسة حالة مستندة إلى المصدر؛ لا يُنشر رابط تطبيق عام متحقق منه.",
+    "links": []
+  },
+  "gif-play-mobile": {
+    "state": "case-only",
+    "note": "Source-backed case study; no verified safe public application link is published.",
+    "noteAr": "دراسة حالة مستندة إلى المصدر؛ لا يُنشر رابط تطبيق عام متحقق منه.",
+    "links": []
   }
 }
