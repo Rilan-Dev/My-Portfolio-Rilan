@@ -1,5 +1,6 @@
 import {useEffect,useRef} from "react";
 import {Link,useLocation,useNavigate} from "react-router-dom";
+import {SpeedInsights} from "@vercel/speed-insights/react";
 import {resolveRoute,href,type Route} from "./routes";
 import {LocaleProvider,LocalLink,useLocale} from "./components/Locale";
 import {syncHead} from "./head";
@@ -15,4 +16,4 @@ function Frame({r}:{r:Route}){const {lang,t}=useLocale(),loc=useLocation(),p=pro
 export default function App(){const loc=useLocation(),navigate=useNavigate(),r=resolveRoute(loc.pathname,loc.search),initial=useRef(true);
  useEffect(()=>{document.documentElement.lang=r.lang;document.documentElement.dir=r.lang==="ar"?"rtl":"ltr";syncHead(r);if(!initial.current){window.scrollTo(0,0);document.getElementById("main")?.focus({preventScroll:true})}initial.current=false},[r.canonical,r.lang,r.kind]);
  useEffect(()=>{const aliases:Record<string,string>={"#about":"/","#portfolio":"/work/","#blog":"/notes/","#resume":"/resume","#contact":"/contact"},next=aliases[loc.hash];if(r.kind==="home"&&next&&next!=="/")navigate(href(next,r.lang),{replace:true});else if(loc.pathname.includes("project-detail")||/\/blog(?:\.html)?$/.test(loc.pathname))navigate(r.canonical,{replace:true})},[loc.pathname,loc.search,loc.hash]);
- return <LocaleProvider lang={r.lang}><Frame r={r}/></LocaleProvider>}
+ return <LocaleProvider lang={r.lang}><Frame r={r}/><SpeedInsights/></LocaleProvider>}
