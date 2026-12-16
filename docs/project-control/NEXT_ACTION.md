@@ -28,3 +28,10 @@ Only claim PASS with recorded command/result against exact revision or live depl
 
 - Baseline: Firebase workflow 49790259790 passed; Vercel production READY for ad5294f. All nine root/directory/Arabic GET checks returned HTTP 200. Firebase served sw.js with max-age=3600, unlike the other providers. Release provenance needed a cross-host artifact check.
 - Added deterministic build release manifest, verifier, fresh service-worker/release cache policy and regression test. Acceptance requires new production release.json and matching tracked build artifacts on all three hosts; provider status alone is insufficient.
+
+## Three-provider production acceptance — 2026-12-16
+
+- PR #37 merged `a0406e029285fcc81c3880697c349f5ab0abd5c9`. Fresh local candidate: integrity 5/5, unit 24/24, browser 219/219, 178 prerendered routes; GitHub browser regression and Firebase preview succeeded. Postmerge exact-tree build passed and clean server checkout fast-forwarded (BridgeHead cmxqaiqgt01o7oq0b6s8qbpaq).
+- Firebase production workflow 49834216641 success; Vercel production deployment dpl_6NkZXXMC1UUNbGEPYU5VFam7ZJKC READY at exact merge SHA, backend status success; Cloudflare dashboard active version d64d8e94, main PR #37, 100% traffic and Ready.
+- All three public production origins passed the committed verifier: release `1e02d9535ddd0f88c6d6a5096af04f401cede4a46a17beda17679e2e14d25ee9`; 12 files per host, 36 exact-byte SHA-256 comparisons plus release manifest checks. Firebase/Vercel evidence cmxqajniv01ojoq0bt7xrd8gx; Cloudflare cmxqak72o01ouoq0b7t9pjurt. Cache header check cmxqakmqf01owoq0bk4uunwia confirms Firebase and Cloudflare sw.js no-cache/no-store, Vercel sw.js no-cache, release.json no-cache/no-store on all three. Previous Firebase one-hour cache corrected.
+- Hosting release acceptance PASS for this exact runtime. Remaining incident, branch protection, repository coverage, additional demos/media, unavailable origins and physical/human UX gates stay open. No historical compromised revision rerun, credential values inspected, native application installation or unrelated Docker change.
