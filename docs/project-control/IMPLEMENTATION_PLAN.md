@@ -10,7 +10,7 @@
 | CAT-02 | P1 | Partial | 53 bilingual cases, 17 screenshot cases, 12 recordings as of previous release. Add real, sanitized evidence and source-backed case studies, verify each public link independently; clearly distinguish entry, marketing, restricted, unavailable and functional demo. |
 | OPS-01 | P1 | Partial | Six unavailable directory cases plus NexaHub primary domain. Inspect origin/dependencies and application ownership before recovery; keep verified fallback and avoid blanket shared-service restarts. |
 | UX-01 | P1 | Partial | Verify sorting, search, locale, responsive layout, reduced motion, WebGL pause/resume, keyboard and screen-reader accessibility; test exact release and record regressions. |
-| UX-02 | P2 | Partial: Android browser/target-offline passed | Independent human design review; physical Android/iOS browser/PWA acceptance (no native portfolio APK assumed). Device availability and test evidence required. |
+| UX-02 | P2 | Partial: Android browser/target-offline passed | Independent human design review; physical Android browser/PWA acceptance (no native portfolio APK assumed). Physical iOS excluded by owner. Device availability and test evidence required. |
 | REL-01 | P0 | Recovery release passed | GitHub reviewed PR, CI, server fast-forward, clean worktree, hosting parity, explicit rollback reference. No indiscriminate merges of stale feature branches. |
 | DOC-01 | P1 | Portfolio records created | Maintain this plan and NEXT_ACTION.md with exact revision, actual results, blockers and next owner; keep private cross-project handoff separate. |
 
@@ -39,5 +39,13 @@ PR #35 recovery merge `8919e9ee9497efef900a1cb9476bbb0034e32345`. Exact candidat
 
 ### Next acceptance gates
 
-- Physical Android interactive browser acceptance on Cloudflare: PASS for above scope. Actual PWA installation and launch, physical iOS, cross-host physical interaction and independent human UI review remain open. Do not turn static mobile motion into a forced animation merely to expose desktop controls.
+- Physical Android interactive browser acceptance on Cloudflare: PASS for above scope. Actual PWA installation and launch, cross-host physical interaction and independent human UI review remain open. Do not turn static mobile motion into a forced animation merely to expose desktop controls.
 - Continue SEC-02/03 historical incident/branch protection, CAT-01/02 source and evidence coverage, OPS-01/02 unavailable origins/NexaHub. Keep verified fallback links and shared services intact.
+
+## Owner-approved scope update — 2026-12-16
+
+Physical iOS acceptance is excluded from the active completion gates at the owner's request (no iOS device). Historical notes remain evidence, not active requirements. Retain responsive and WebKit automated compatibility tests. Android browser/PWA standalone installation remains an active gate. The attached Android device is currently running another application; no foreground takeover or installation was performed. ADB remains authorized.
+
+- New reproducible defect: offline deep links containing supported directory query parameters failed with ERR_INTERNET_DISCONNECTED (BridgeHead cmxqbvzv50245oq0bca69u0mm). Fix permits only same-origin GET navigation for /work/ and /ar/work/ with the existing category/q/access/sort keys; network-first with cached canonical shell fallback. Unknown parameters, APIs, assets with queries and unrelated routes remain excluded. Query strings are never added to offline cache keys. Regression covers offline filtered reload, language switch and unknown-query exclusion. Verify before release.
+- Application probe: NexaHub custom domain 502; Vercel fallback initially 404, repeat 200 and assigned production READY. No removal based on transient result. Clara custom endpoint returned 502 in latest single sweep; recheck before changing its advertised status. Dynamic UI custom domains 200; TalentBridge connection failed. NexaHub self-host API unhealthy, seven source modifications; no shared service mutation.
+- Firebase workflow 49840537232 succeeded for previous docs-only release. Continue historical security review and independent human UI acceptance; no iOS gate in active list.
