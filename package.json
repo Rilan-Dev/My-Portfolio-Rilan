@@ -5,10 +5,10 @@
   "type": "module",
   "description": "Vite React TypeScript bilingual engineering portfolio",
   "scripts": {
-    "dev": "node init && vite",
+    "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "node scripts/check-content-integrity.mjs && node --test tests/*.test.mjs",
-    "build": "node init && npm run typecheck && npm test && vite build && vite build --ssr src/entry-server.tsx --outDir .vite-ssr && node scripts/prerender.mjs && vite build --config vite.sw.config.ts",
+    "build": "npm run typecheck && npm test && vite build && vite build --ssr src/entry-server.tsx --outDir .vite-ssr && node scripts/prerender.mjs && vite build --config vite.sw.config.ts",
     "preview": "vite preview",
     "qa": "node scripts/qa-vite.cjs"
   },
