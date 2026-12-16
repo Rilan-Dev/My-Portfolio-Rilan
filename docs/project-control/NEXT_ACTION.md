@@ -46,5 +46,13 @@ Only claim PASS with recorded command/result against exact revision or live depl
 
 ### Next acceptance gates
 
-- Physical Android interactive browser acceptance on Cloudflare: PASS for above scope. Actual PWA installation and launch, physical iOS, cross-host physical interaction and independent human UI review remain open. Do not turn static mobile motion into a forced animation merely to expose desktop controls.
+- Physical Android interactive browser acceptance on Cloudflare: PASS for above scope. Actual PWA installation and launch, cross-host physical interaction and independent human UI review remain open. Do not turn static mobile motion into a forced animation merely to expose desktop controls.
 - Continue SEC-02/03 historical incident/branch protection, CAT-01/02 source and evidence coverage, OPS-01/02 unavailable origins/NexaHub. Keep verified fallback links and shared services intact.
+
+## Owner-approved scope update — 2026-12-16
+
+Physical iOS acceptance is excluded from the active completion gates at the owner's request (no iOS device). Historical notes remain evidence, not active requirements. Retain responsive and WebKit automated compatibility tests. Android browser/PWA standalone installation remains an active gate. The attached Android device is currently running another application; no foreground takeover or installation was performed. ADB remains authorized.
+
+- New reproducible defect: offline deep links containing supported directory query parameters failed with ERR_INTERNET_DISCONNECTED (BridgeHead cmxqbvzv50245oq0bca69u0mm). Fix permits only same-origin GET navigation for /work/ and /ar/work/ with the existing category/q/access/sort keys; network-first with cached canonical shell fallback. Unknown parameters, APIs, assets with queries and unrelated routes remain excluded. Query strings are never added to offline cache keys. Regression covers offline filtered reload, language switch and unknown-query exclusion. Verify before release.
+- Application probe: NexaHub custom domain 502; Vercel fallback initially 404, repeat 200 and assigned production READY. No removal based on transient result. Clara custom endpoint returned 502 in latest single sweep; recheck before changing its advertised status. Dynamic UI custom domains 200; TalentBridge connection failed. NexaHub self-host API unhealthy, seven source modifications; no shared service mutation.
+- Firebase workflow 49840537232 succeeded for previous docs-only release. Continue historical security review and independent human UI acceptance; no iOS gate in active list.
