@@ -1,0 +1,17 @@
+# Portfolio implementation and acceptance plan
+
+| ID | Priority | Status at 2026-12-16 baseline | Work / acceptance gate |
+|---|---|---|---|
+| SEC-01 | P0 | In progress | Recover trusted tracked tree; verify both ancestry paths; run integrity gate before dependency install/build; compare deployed content. |
+| SEC-02 | P0 | Open | Investigate history, provider build/deployment/audit records, credentials and account access; rotate/revoke affected credentials using authorized provider controls. Document scope privately. |
+| SEC-03 | P0 | Open | Audit all historical refs for suspicious paths/scripts; protect main against unauthorized history rewrites; review dependencies and related repositories before execution. |
+| PR-01 | P0 | Open | Resolve two stale draft Vercel PRs without importing suspect changes or overriding privacy consent. |
+| CAT-01 | P1 | Partial | Prior inventory: 100 GitHub repositories, 39 Vercel projects, one Cloudflare tunnel with 38 routes. Reconcile changed inventory and inspect source with ownership/confidentiality boundaries; do not publish internal origins. |
+| CAT-02 | P1 | Partial | 53 bilingual cases, 17 screenshot cases, 12 recordings as of previous release. Add real, sanitized evidence and source-backed case studies, verify each public link independently; clearly distinguish entry, marketing, restricted, unavailable and functional demo. |
+| OPS-01 | P1 | Partial | Six unavailable directory cases plus NexaHub primary domain. Inspect origin/dependencies and application ownership before recovery; keep verified fallback and avoid blanket shared-service restarts. |
+| UX-01 | P1 | Partial | Verify sorting, search, locale, responsive layout, reduced motion, WebGL pause/resume, keyboard and screen-reader accessibility; test exact release and record regressions. |
+| UX-02 | P2 | Open | Independent human design review; physical Android/iOS browser/PWA acceptance (no native portfolio APK assumed). Device availability and test evidence required. |
+| REL-01 | P0 | In progress | GitHub reviewed PR, CI, server fast-forward, clean worktree, hosting parity, explicit rollback reference. No indiscriminate merges of stale feature branches. |
+| DOC-01 | P1 | In progress | Maintain this plan and NEXT_ACTION.md with exact revision, actual results, blockers and next owner; keep private cross-project handoff separate. |
+
+Prior inventory is dated, not a live uptime guarantee. Record red/green tests where applicable. Keep private security evidence outside the public portfolio repository.
