@@ -23,3 +23,8 @@ Only claim PASS with recorded command/result against exact revision or live depl
 - Branch-tip static screening: 34 refs fetched without checkout/execution, 14 flagged before recovery. This was a targeted indicator check, not a complete history or dependency audit. No rulesets returned; branch-protection read denied. Keep historical refs preserved and do not merge blindly.
 - CamoFox existing Firebase homepage showed native WebGL animated and no positive overflow before recovery; tab disappeared on postmerge refresh. Session released without closing user tabs. Local and CI browser QA passed; physical device testing and independent human UX review remain open.
 - Next action: independently resolve incident scope and provider credentials/branch protection; then audit source inventory and collect genuine public captures/recordings. Restore unavailable application origins only after separate dependency and ownership checks. No native portfolio APK exists in the verified project.
+
+## Hosting parity follow-up — 2026-12-16
+
+- Baseline: Firebase workflow 49790259790 passed; Vercel production READY for ad5294f. All nine root/directory/Arabic GET checks returned HTTP 200. Firebase served sw.js with max-age=3600, unlike the other providers. Release provenance needed a cross-host artifact check.
+- Added deterministic build release manifest, verifier, fresh service-worker/release cache policy and regression test. Acceptance requires new production release.json and matching tracked build artifacts on all three hosts; provider status alone is insufficient.
