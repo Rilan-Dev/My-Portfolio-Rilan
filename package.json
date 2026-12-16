@@ -8,9 +8,10 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "node scripts/check-content-integrity.mjs && node --test tests/*.test.mjs",
-    "build": "npm run typecheck && npm test && vite build && vite build --ssr src/entry-server.tsx --outDir .vite-ssr && node scripts/prerender.mjs && vite build --config vite.sw.config.ts",
+    "build": "npm run typecheck && npm test && vite build && vite build --ssr src/entry-server.tsx --outDir .vite-ssr && node scripts/prerender.mjs && vite build --config vite.sw.config.ts && node scripts/release-manifest.mjs",
     "preview": "vite preview",
-    "qa": "node scripts/qa-vite.cjs"
+    "qa": "node scripts/qa-vite.cjs",
+    "verify:release": "node scripts/verify-release.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

@@ -19,3 +19,5 @@ Prior inventory is dated, not a live uptime guarantee. Record red/green tests wh
 ## Verification record
 
 PR #35 recovery merge `8919e9ee9497efef900a1cb9476bbb0034e32345`. Exact candidate 5/5 pre-install, 23/23 unit, 219/219 browser; GitHub browser/Firebase preview success. Server fast-forward clean and postmerge build 23/23; Firebase production run 49789533024, both Vercel deployment checks successful; nine selected frontend asset hashes matched on all three hosts. No historical incident clearance. Fourteen of 34 screened branch tips flagged before recovery; branch-protection read denied. No unrelated service changes.
+
+- REL-02: Cross-provider artifact verification: publish deterministic release.json at build time, ensure service worker and manifest revalidate, compare production HTML/bundles/manifests against exact local build. Do not claim deployed until the verifier passes each origin.
