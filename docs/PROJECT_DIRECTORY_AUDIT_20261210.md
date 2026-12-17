@@ -32,3 +32,6 @@ Two unauthenticated screenshots from CamoFox were visually inspected: the curren
 - Reviewed Forge AI README, package manifest and root layout; added source-only case with no tool-capable public demo link. Reviewed Flutter GIF app manifest and screen inventory; added source-only mobile case without a distribution claim.
 - Captured recovered Dynamic UI Render custom-domain interface; the unauthenticated view reports deployed backend unreachable. Historical media retained. Expanded directory search to include role, features, architecture and slug.
 - NexaHub custom domain remains 502; self-host API unhealthy, web and gateway not started, recurring Redis DNS failures. Existing working-tree changes and shared dependencies were not altered. Account dashboard retry remained at loading state. Related repository security findings are not published in this public catalog.
+
+## Dashboard reconciliation (10 December 2026)
+- Authenticated tunnel dashboard subsequently listed one healthy tunnel with one replica and 38 application routes. Both pages enumerated; HTTPS results: 4 HTTP 200, 3 HTTP 401, 29 HTTP 502, 2 failed connections. This is a dated snapshot and does not prove origin health. Internal routes remain excluded. No private route list is published.

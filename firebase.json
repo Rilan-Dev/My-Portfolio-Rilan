@@ -31,7 +31,25 @@
         ]
       },
       {
-        "source": "**/*.@(css|js)",
+        "source": "sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "release.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "assets/**/*.@(css|js)",
         "headers": [
           {
             "key": "Cache-Control",

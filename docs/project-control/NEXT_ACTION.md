@@ -1,0 +1,68 @@
+# Portfolio continuation — 2026-12-16 (Dubai)
+
+Canonical repository: Rilan-Dev/My-Portfolio-Rilan, main. This is a web/PWA portfolio, not a native Android/iOS app. Do not merge other projects' branches or build their APKs in this workspace.
+
+## Current priority: trusted source recovery
+
+- [x] Compare remote main with last verified local release ef7b10a782a3a754ff382682ef2f98fcb378cfbc: remote rewritten to 1a4a43cf51a79dfed9fdb65a190c7f7d8e9cf715; eight changed paths. Local checkout clean. Firebase run 49092525997 failed pre-install guard; dependency install/build/publish skipped. Vercel frontend reported failure. All three prior public directory endpoints returned 200.
+- [x] PR #35 merged 8919e9ee9497efef900a1cb9476bbb0034e32345, both histories preserved. Exact candidate differed from prior verified tree only in two docs and one expanded test; pre-install 5/5, unit 23/23, browser 219/219, GitHub browser CI and Firebase preview passed. AlmaLinux fast-forward and exact postmerge build passed.
+- [x] Firebase production run 49789533024 and both Vercel statuses success; Cloudflare, Firebase and Vercel directory HTML contains project-sort, all nine selected JS/CSS comparisons match the local build. Cloudflare commit-specific deployment provenance not separately established. Never run suspect builds.
+- [ ] Establish independent incident scope, review audit/deployment logs, revoke/rotate potentially exposed credentials with provider-specific validation, review branch permissions/rules and old refs. A passing build is not incident clearance.
+- [x] Closed stale draft PRs #33 and #34 without merging after inspecting their root-level integration and current consent implementation; branches retained. Future telemetry change requires consent and exact-source review.
+
+## Implementation plan
+
+See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). Historical project audit: [PROJECT_DIRECTORY_AUDIT_20261210.md](../PROJECT_DIRECTORY_AUDIT_20261210.md). Portfolio evidence and Nexa mobile implementation are separate workstreams; the latter has its own project-control gate.
+
+## Acceptance rules
+
+Only claim PASS with recorded command/result against exact revision or live deployment. Keep main authoritative; preserve divergent refs until reviewed. Do not overwrite dirty checkouts, force-update branches, start unrelated containers, publish credentials/private links, or run unreviewed bootstrap scripts. Static hosting has no Docker Compose file. For browser QA adopt existing tabs in place; use isolated noninteractive tests when no relevant tab exists.
+
+## Latest handoff and gates
+
+- Branch-tip static screening: 34 refs fetched without checkout/execution, 14 flagged before recovery. This was a targeted indicator check, not a complete history or dependency audit. No rulesets returned; branch-protection read denied. Keep historical refs preserved and do not merge blindly.
+- CamoFox existing Firebase homepage showed native WebGL animated and no positive overflow before recovery; tab disappeared on postmerge refresh. Session released without closing user tabs. Local and CI browser QA passed; physical device testing and independent human UX review remain open.
+- Next action: independently resolve incident scope and provider credentials/branch protection; then audit source inventory and collect genuine public captures/recordings. Restore unavailable application origins only after separate dependency and ownership checks. No native portfolio APK exists in the verified project.
+
+## Hosting parity follow-up — 2026-12-16
+
+- Baseline: Firebase workflow 49790259790 passed; Vercel production READY for ad5294f. All nine root/directory/Arabic GET checks returned HTTP 200. Firebase served sw.js with max-age=3600, unlike the other providers. Release provenance needed a cross-host artifact check.
+- Added deterministic build release manifest, verifier, fresh service-worker/release cache policy and regression test. Acceptance requires new production release.json and matching tracked build artifacts on all three hosts; provider status alone is insufficient.
+
+## Three-provider production acceptance — 2026-12-16
+
+- PR #37 merged `a0406e029285fcc81c3880697c349f5ab0abd5c9`. Fresh local candidate: integrity 5/5, unit 24/24, browser 219/219, 178 prerendered routes; GitHub browser regression and Firebase preview succeeded. Postmerge exact-tree build passed and clean server checkout fast-forwarded (BridgeHead cmxqaiqgt01o7oq0b6s8qbpaq).
+- Firebase production workflow 49834216641 success; Vercel production deployment dpl_6NkZXXMC1UUNbGEPYU5VFam7ZJKC READY at exact merge SHA, backend status success; Cloudflare dashboard active version d64d8e94, main PR #37, 100% traffic and Ready.
+- All three public production origins passed the committed verifier: release `1e02d9535ddd0f88c6d6a5096af04f401cede4a46a17beda17679e2e14d25ee9`; 12 files per host, 36 exact-byte SHA-256 comparisons plus release manifest checks. Firebase/Vercel evidence cmxqajniv01ojoq0bt7xrd8gx; Cloudflare cmxqak72o01ouoq0b7t9pjurt. Cache header check cmxqakmqf01owoq0bk4uunwia confirms Firebase and Cloudflare sw.js no-cache/no-store, Vercel sw.js no-cache, release.json no-cache/no-store on all three. Previous Firebase one-hour cache corrected.
+- Hosting release acceptance PASS for this exact runtime. Remaining incident, branch protection, repository coverage, additional demos/media, unavailable origins and physical/human UX gates stay open. No historical compromised revision rerun, credential values inspected, native application installation or unrelated Docker change.
+
+## Physical Android acceptance — 2026-12-16
+
+- Device: USB-authorized Infinix X6831, Android 13, Chrome 159.0.8154.58, 1080x2460 physical resolution, 360x728 CSS viewport, DPR 3, five touch points. Prior baseline rendered 53 cards and matched release fingerprint. Fresh tests used the existing portfolio Chrome target via ADB/CDP on the Windows runner; no native app installation or device permission change.
+- BridgeHead execution cmxqbfgk401y7oq0br4ityl1b, exit 0: evidence sort and zero overflow; video filter returned 12 projects and URL state; Arabic RTL preserved sort/filter; reset returned 53 and cleared URL query; browser-protocol text entry found Forge AI; case navigation and layout passed; homepage rendered WebGL in intentional mobile static mode, zero overflow. Desktop pause/resume control is deliberately hidden at this mobile viewport; animation toggle is not a physical-mobile PASS claim.
+- Execution cmxqbgfkx01ysoq0bo5niei9c, exit 0: service worker controlled the page; manifest present; Chrome installability errors empty; cached hire and work routes present. Target-scoped offline emulation rendered 53 cards, navigator.onLine false, zero overflow. Network restored in finally. Actual home-screen installation/standalone launch and physical radio-off testing not performed. Browser was backgrounded while another app was active; no foreground takeover or new browser tab. Subsequent cross-host mobile repeat failed because the debug socket was unavailable; ADB remained authorized and temporary forward removed. No iOS or independent human review.
+- Fresh three-origin artifact verification cmxqbfv8801ygoq0b80onujq0: 36/36 selected file hashes matched, release 1e02d9535ddd0f88c6d6a5096af04f401cede4a46a17beda17679e2e14d25ee9. Firebase run 49834951723 previously succeeded. Static hosting has no Compose configuration.
+- Security follow-up: pre-install integrity 5/5; npm audit with and without dev dependencies returned zero reported vulnerabilities (cmxqbho6m01zmoq0b5xv5otdn, cmxqbhwgi01zuoq0bihrlha1c). Rulesets endpoint returned empty; branch protection read remains forbidden. Registry audit does not establish historical credential or source safety. No credential rotation or branch history modification performed.
+
+### Next acceptance gates
+
+- Physical Android interactive browser acceptance on Cloudflare: PASS for above scope. Actual PWA installation and launch, cross-host physical interaction and independent human UI review remain open. Do not turn static mobile motion into a forced animation merely to expose desktop controls.
+- Continue SEC-02/03 historical incident/branch protection, CAT-01/02 source and evidence coverage, OPS-01/02 unavailable origins/NexaHub. Keep verified fallback links and shared services intact.
+
+## Owner-approved scope update — 2026-12-16
+
+Physical iOS acceptance is excluded from the active completion gates at the owner's request (no iOS device). Historical notes remain evidence, not active requirements. Retain responsive and WebKit automated compatibility tests. Android browser/PWA standalone installation remains an active gate. The attached Android device is currently running another application; no foreground takeover or installation was performed. ADB remains authorized.
+
+- New reproducible defect: offline deep links containing supported directory query parameters failed with ERR_INTERNET_DISCONNECTED (BridgeHead cmxqbvzv50245oq0bca69u0mm). Fix permits only same-origin GET navigation for /work/ and /ar/work/ with the existing category/q/access/sort keys; network-first with cached canonical shell fallback. Unknown parameters, APIs, assets with queries and unrelated routes remain excluded. Query strings are never added to offline cache keys. Regression covers offline filtered reload, language switch and unknown-query exclusion. Verify before release.
+- Application probe: NexaHub custom domain 502; Vercel fallback initially 404, repeat 200 and assigned production READY. No removal based on transient result. Clara custom endpoint returned 502 in latest single sweep; recheck before changing its advertised status. Dynamic UI custom domains 200; TalentBridge connection failed. NexaHub self-host API unhealthy, seven source modifications; no shared service mutation.
+- Firebase workflow 49840537232 succeeded for previous docs-only release. Continue historical security review and independent human UI acceptance; no iOS gate in active list.
+
+## Offline directory release acceptance — 2026-12-16
+
+- PR #40 merged `df51e13c7884386fb56918b2f19d934a43fd3ce9`. Red reproduction cmxqbvzv50245oq0bca69u0mm: offline filtered navigation disconnected. Green isolated build cmxqbx490024eoq0b1it434ka: 5/5 pre-install, 24/24 unit, 220/220 browser, 178 generated routes. GitHub browser CI 49842952245 and Firebase preview 49842952282 passed. AlmaLinux fast-forward and exact postmerge build passed (cmxqc03z80257oq0bsufinvnv).
+- Firebase production workflow 49843455523 success; Vercel frontend/backend success. Cloudflare dashboard confirmed version fefe4e93 Ready, 100% traffic, PR #40. Initial Cloudflare artifact mismatch detected during rollout; final strict verification cmxqc26070267oq0bihkfte3a passed 12/12 artifacts on each host, 36/36 total, fingerprint 2c8f1e754bfbd57caa82729d4c66317af5ff011890a66adcfbdebfed3c4b7671. No provider cache rule changed to bypass the verifier.
+- Independent production automated Chromium test at 360x728 cmxqc4fb1027boq0bq49tpmfy: all three origins controlled by their service worker, filtered offline deep link rendered 12 cards, Arabic locale/filter preserved on offline reload, no overflow. This is browser emulation, not a fresh physical-device test of PR #40.
+- Owner-approved physical iOS exclusion remains final for this scope; do not re-add to pending list. ADB confirmed connected Android; another app was foregrounded and no portfolio WebAPK package was listed. Actual Android home-screen installation/standalone and new-release physical cross-host tests remain open; independent human UX review remains open. No OS-level network, permission, app installation or foreground changes performed.
+- Fresh inventory: 100 accessible repos (43 public, 57 private); six named root layouts inspected, two repositories reported empty. Three previously flagged bootstrap paths remain; no execution or safety certification. This is not exhaustive source review. Repeated NexaHub primary and Clara domain checks returned 502; NexaHub alternate returned 200 on two repeats after initial 404, Vercel production READY. TalentBridge failed connection. No unrelated service start/restart or unsafe source modification. Reconcile Clara availability before next catalog release and investigate origins separately.
+
+Active next gates: historical incident/branch protection, remaining source/evidence coverage, unavailable origins, Android standalone installation and fresh physical-device acceptance, independent human UX review. No physical iOS gate.
