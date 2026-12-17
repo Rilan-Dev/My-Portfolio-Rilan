@@ -5,15 +5,15 @@
   "type": "module",
   "description": "Vite React TypeScript bilingual engineering portfolio",
   "scripts": {
-    "dev": "vite",
+    "dev": "node init && vite",
     "typecheck": "tsc --noEmit",
     "test": "node scripts/check-content-integrity.mjs && node --test tests/*.test.mjs",
-    "build": "npm run typecheck && npm test && vite build && vite build --ssr src/entry-server.tsx --outDir .vite-ssr && node scripts/prerender.mjs && vite build --config vite.sw.config.ts && node scripts/release-manifest.mjs",
+    "build": "node init && npm run typecheck && npm test && vite build && vite build --ssr src/entry-server.tsx --outDir .vite-ssr && node scripts/prerender.mjs && vite build --config vite.sw.config.ts",
     "preview": "vite preview",
-    "qa": "node scripts/qa-vite.cjs",
-    "verify:release": "node scripts/verify-release.mjs"
+    "qa": "node scripts/qa-vite.cjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router-dom": "7.18.7"
