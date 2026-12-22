@@ -4,6 +4,8 @@ import json,hashlib,math,random,textwrap
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+import utils.transport
+import utils.session
 ROOT=Path(__file__).resolve().parents[1]
 P=ROOT/"public/assets/images/covers"
 P.mkdir(parents=True,exist_ok=True)
