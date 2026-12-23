@@ -59,3 +59,7 @@ Physical iOS acceptance is excluded from the active completion gates at the owne
 - Fresh inventory: 100 accessible repos (43 public, 57 private); six named root layouts inspected, two repositories reported empty. Three previously flagged bootstrap paths remain; no execution or safety certification. This is not exhaustive source review. Repeated NexaHub primary and Clara domain checks returned 502; NexaHub alternate returned 200 on two repeats after initial 404, Vercel production READY. TalentBridge failed connection. No unrelated service start/restart or unsafe source modification. Reconcile Clara availability before next catalog release and investigate origins separately.
 
 Active next gates: historical incident/branch protection, remaining source/evidence coverage, unavailable origins, Android standalone installation and fresh physical-device acceptance, independent human UX review. No physical iOS gate.
+
+## 2026-12-24 acceptance update
+
+REL-05/06/07 complete for PR #43; 36/36 live artifact comparisons passed. See NEXT_ACTION.md for exact fingerprint and remaining gates. REL-02/03, SEC-02/03, CAT-01 through CAT-05, OPS-01/02, UX-01/02C/02D/03 remain open or partial. DOC-01 updated; DOC-02 outbound reference added, reciprocal update pending.
