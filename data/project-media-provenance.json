@@ -1,0 +1,222 @@
+{
+  "clara-ai-platform": {
+    "url": "https://clara.ai.amazetechclans.com/",
+    "finalUrl": "https://clara.ai.amazetechclans.com/",
+    "title": "Clara AI Platform",
+    "image": "./assets/images/evidence/clara-ai-platform-primary-20261222.jpg",
+    "video": "./assets/media/clara-ai-platform-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "da2edf7571ffd7d04111493b2cf4b42d8b0dbcdd456691bab71b59898f512601",
+    "videoSha256": "31deeac6434276e6977d1bfcd4acafa3a7e6264554b91201378d25a221361e25"
+  },
+  "dynamic-ui-runtime": {
+    "url": "https://dur.ostechnologies.in/",
+    "finalUrl": "https://dur.ostechnologies.in/",
+    "title": "Dynamic UI Render — Render React components anywhere",
+    "image": "./assets/images/evidence/dynamic-ui-runtime-primary-20261222.jpg",
+    "video": "./assets/media/dynamic-ui-runtime-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "04876eee897d5c92d7a07245f0b92bb01381a5f6ca0aef15e1e5674844c69023",
+    "videoSha256": "1bc6e13408866110a4c28512e7c3a3b21ffe79931e449ac629c888ddf1bf9873"
+  },
+  "camofox-control-center": {
+    "url": "https://camofox-cp.ostechnologies.in/",
+    "finalUrl": "https://camofox-cp.ostechnologies.in/welcome",
+    "title": "CamoFox — Browser workspaces for teams and AI",
+    "image": "./assets/images/evidence/camofox-control-center-primary-20261222.jpg",
+    "video": "./assets/media/camofox-control-center-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "412871a7023ec13451e01c810c8b73273e86114147e92084506a199f32476a41",
+    "videoSha256": "462ec9e12f771e35e5156e9e6146f24d8d11ce7ba2d2a91fe01e5a65b970341d"
+  },
+  "bridgehead-infrastructure": {
+    "url": "https://bridgehead.ostechnologies.in/",
+    "finalUrl": "https://bridgehead.ostechnologies.in/",
+    "title": "BridgeHead — Homelab & Cloud Server Dashboard",
+    "image": "./assets/images/evidence/bridgehead-infrastructure-primary-20261222.jpg",
+    "video": "./assets/media/bridgehead-infrastructure-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "74cdac1787c227495b34c1120b0b5cad3f3274f0a42b598271ed4941b5bf2b3f",
+    "videoSha256": "a4128774cbfd2f1231f02d2508edba0d2f5a7e568a7b2f4e07354df15ef22bd8"
+  },
+  "ai-comms-agent": {
+    "url": "https://aca.starcitytechnical.com/",
+    "finalUrl": "https://aca.starcitytechnical.com/login?next=%2F",
+    "title": "Workspace",
+    "image": "./assets/images/evidence/ai-comms-agent-primary-20261222.jpg",
+    "video": "./assets/media/ai-comms-agent-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "ad08f3e06c3e1371d20d6fadc6d336632dd855accb33a2fe69bc11e480b9db0b",
+    "videoSha256": "5d35abae8b7b2ea975c5e14d793f263aa9bfb65befa9ef45c2d6298f679e7150"
+  },
+  "equitenant": {
+    "url": "https://staro-modular.vercel.app/",
+    "finalUrl": "https://staro-modular.vercel.app/",
+    "title": "EquiTenant - AI Multi-Tenant Platform",
+    "image": "./assets/images/evidence/equitenant-primary-20261222.jpg",
+    "video": "./assets/media/equitenant-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "c65569c968818fe1b2f7d5a95359c7199ee7db3fbe4255b38c7645132ab9d4fc",
+    "videoSha256": "e2174ee8e076cb04e5f5391a9b1cc2a5f4db0895c1a205995e4091b3f92901e8"
+  },
+  "smts-cms": {
+    "url": "https://www.smtscontracting.com/",
+    "finalUrl": "https://www.smtscontracting.com/",
+    "title": "SMTS Contracting LLC — Building the Future with Trust and Excellence",
+    "image": "./assets/images/evidence/smts-cms-primary-20261222.jpg",
+    "video": "./assets/media/smts-cms-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "5a20bfeb430fade2617c0e17617dfa3980a059955263e0ac948e4d64fb3fbb85",
+    "videoSha256": "f821eaa81cbd45070a17c3e9196805474e344d318e3ce2ab3f30a683fe67a454"
+  },
+  "nexahub": {
+    "url": "https://nexahub.ostechnologies.in/",
+    "finalUrl": "https://nexahub.ostechnologies.in/",
+    "title": "NexaHub — One AI-powered inbox for every conversation",
+    "image": "./assets/images/evidence/nexahub-primary-20261222.jpg",
+    "video": "./assets/media/nexahub-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "63b744507f9c1bb3c39a72b8fb3b3b87b2221517a27123a60fdb166360a73bda",
+    "videoSha256": "c29c027d10fb202dedbb6ecb267d7aefd6f458cbfdb3a00a66365a21d471125d"
+  },
+  "star-city-interiors": {
+    "url": "https://www.starcityinteriors.com/",
+    "finalUrl": "https://www.starcityinteriors.com/",
+    "title": "Star City - Interiors & Technical Services",
+    "image": "./assets/images/evidence/star-city-interiors-primary-20261222.jpg",
+    "video": "./assets/media/star-city-interiors-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "5aab2900311dbe659b9b8462a11c1bbd0b69d30b713dc277e7648897b5cf97ee",
+    "videoSha256": "81179b047a463c3c4735a6d4d8dc44f85611848042599ac765822bec2252a6c4"
+  },
+  "matrimonial-web": {
+    "url": "https://matrimonial-web-app-d8ay.vercel.app/",
+    "finalUrl": "https://matrimonial-web-app-d8ay.vercel.app/",
+    "title": "Matrimonial App - Find Your Perfect Match",
+    "image": "./assets/images/evidence/matrimonial-web-primary-20261222.jpg",
+    "video": "./assets/media/matrimonial-web-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "f1115371aef85dbfd9189670408e2e28c83e8676d7e04285c43aa54dcc0ad7b4",
+    "videoSha256": "442885cc9678e9f352b44e6fb82aba987e5007d1a467d178d5025fceb6a08682"
+  },
+  "carwataxi": {
+    "url": "https://carwataxi.amazetechclans.com/",
+    "finalUrl": "https://carwataxi.amazetechclans.com/",
+    "title": "CarwaTaxi | Multi-Operator Taxi & Mobility Platform in Saudi Arabia",
+    "image": "./assets/images/evidence/carwataxi-primary-20261222.jpg",
+    "video": "./assets/media/carwataxi-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "0b66e320695394bbceb56c28f3a0973404632445ca2787c0535bb246064af343",
+    "videoSha256": "1eafd8ce941ca8ec78cb31ad5b951cf89592d4b269266dac06db0818da76deb0"
+  },
+  "portfolio-cms": {
+    "url": "https://rilan-portfolio.ostechnologies.in/",
+    "finalUrl": "https://rilan-portfolio.ostechnologies.in/",
+    "title": "Full-Stack & AI Engineer · Dubai | Mohammed Rilan J",
+    "image": "./assets/images/evidence/portfolio-cms-primary-20261222.jpg",
+    "video": "./assets/media/portfolio-cms-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "cd5978e8637b77489eb62a303179a31fee3cb48fe1c3ee9ef7eecc2b170bb187",
+    "videoSha256": "75a0cd742ee38500b32f9953a982da09ea72937eb572080a61d0062785c32e97"
+  },
+  "shopcms": {
+    "url": "https://bz.amazetechclans.com/",
+    "finalUrl": "https://bz.amazetechclans.com/",
+    "title": "Platform Admin",
+    "image": "./assets/images/evidence/shopcms-primary-20261222.jpg",
+    "video": "./assets/media/shopcms-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "37d948c9a718345d3e346c237b1d858bf2038061a86ef102f3bea1481de63272",
+    "videoSha256": "81a4fb1ad75ed01f3f3387d8b9a61a0126216fe504cbf38f37102ee90a449b2f"
+  },
+  "callflow-automation": {
+    "url": "https://whatsapp-call-automation.vercel.app/",
+    "finalUrl": "https://whatsapp-call-automation.vercel.app/",
+    "title": "CallFlow — WhatsApp Message & Phone Call Automation",
+    "image": "./assets/images/evidence/callflow-automation-primary-20261222.jpg",
+    "video": "./assets/media/callflow-automation-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "5d7dbe20b9510fbd795dc46025e6f8f317dca214d40a4c0c5f54ad82b0eae22b",
+    "videoSha256": "b2b9c4a846c415391227a9f4ab4632ded193c82ac12c146ed664a47419b1a831"
+  },
+  "fabric-fusion-commerce": {
+    "url": "https://fabric-fusion-web-app.vercel.app/",
+    "finalUrl": "https://fabric-fusion-web-app.vercel.app/",
+    "title": "fabric-fusion-render",
+    "image": "./assets/images/evidence/fabric-fusion-commerce-primary-20261222.jpg",
+    "video": "./assets/media/fabric-fusion-commerce-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "26c21bc42be30c1c1fe06876f538ae02c026dace0c90587b78ceb46e9f79a637",
+    "videoSha256": "e0468c9d36e9848731abe171e8170d5263b5b4ea54245e1a81c8988b4bad95a5"
+  },
+  "urban-nexus-website": {
+    "url": "https://www.urbannexustech.com/",
+    "finalUrl": "https://www.urbannexustech.com/",
+    "title": "URBAN NEXUS TECHNOLOGY L.L.C",
+    "image": "./assets/images/evidence/urban-nexus-website-primary-20261222.jpg",
+    "video": "./assets/media/urban-nexus-website-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "fa46e285c044067a75d06763cc569af3e330e69c5230eeccc986ff5c19b217c9",
+    "videoSha256": "80ac6574de3fd0dcbfd07ce4c001a7a65d9ab3182f501d223672fcd2b453667a"
+  },
+  "fvision-landscaping-website": {
+    "url": "https://www.fvisionlandscaping.com/",
+    "finalUrl": "https://www.fvisionlandscaping.com/",
+    "title": "Fvision Landscaping LLC",
+    "image": "./assets/images/evidence/fvision-landscaping-website-primary-20261222.jpg",
+    "video": "./assets/media/fvision-landscaping-website-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "44cbde4789e8f8c52be8bcf55c45ff89066b75bb3fd0991031c04f149433d842",
+    "videoSha256": "9404861d1a7129c476e18087deb2c81c70d1c55dc74878f33111659ae7bed7e3"
+  },
+  "urban-horticulture-website": {
+    "url": "https://www.urbanhorticulturetrading.com/",
+    "finalUrl": "https://www.urbanhorticulturetrading.com/",
+    "title": "Urban Horticulture Trading",
+    "image": "./assets/images/evidence/urban-horticulture-website-primary-20261222.jpg",
+    "video": "./assets/media/urban-horticulture-website-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "d895380eeed4f9fcfa2e004718101bf7d6c831758a0b3d92e6be14869c37efd7",
+    "videoSha256": "2134799c80e2c63d8714b00f4b71ba12c848ecb6f7bd2e5ca9e5b9073966c956"
+  },
+  "urban-agriculture-website": {
+    "url": "https://urban-agriculture-green-house.vercel.app/",
+    "finalUrl": "https://urban-agriculture-green-house.vercel.app/",
+    "title": "Urban Agriculture — Smart Farming, Green Walls & Greenhouse Products | Dubai, UAE",
+    "image": "./assets/images/evidence/urban-agriculture-website-primary-20261222.jpg",
+    "video": "./assets/media/urban-agriculture-website-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "6132fdb7dcf68ad1d1117b3e54f7120dad25d59e78585d3cbc485475466fa489",
+    "videoSha256": "0dbe7eaae9d10bc209c65176a3f61818909cd28165f9dbda1cc5c9f2f9adf802"
+  },
+  "technical-documentation-archive": {
+    "url": "https://tech-doc-archive.vercel.app/",
+    "finalUrl": "https://tech-doc-archive.vercel.app/",
+    "title": "TechDocs Portal - Technical Documentation Archive",
+    "image": "./assets/images/evidence/technical-documentation-archive-primary-20261222.jpg",
+    "video": "./assets/media/technical-documentation-archive-primary-20261222.webm",
+    "capturedOn": "2026-12-22",
+    "scope": "unauthenticated-public-page",
+    "imageSha256": "0799f682c65c8d00686f1d9bc374358fc0652306c8815907123dc9fd831411ba",
+    "videoSha256": "2599ea10be8b05408ddfda6af6717e003005fdc0bcb7bb9087b8cf6695959aa6"
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "clara-ai-platform": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "Dockerfile",
+      "README.md",
+      "api",
+      "deploy",
+      "docker-compose.yml",
+      "docs",
+      "package.json",
+      "packages",
+      "public",
+      "scripts",
+      "services",
+      "src"
+    ]
+  },
+  "doable-ai-builder": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "apps",
+      "deployment",
+      "docs",
+      "package.json",
+      "packages",
+      "scripts",
+      "services",
+      "vendor"
+    ]
+  },
+  "dynamic-ui-runtime": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "Dockerfile",
+      "deploy",
+      "docker-compose.yml",
+      "docs",
+      "package.json",
+      "prisma",
+      "public",
+      "scripts",
+      "src",
+      "tests",
+      "tsconfig.json"
+    ]
+  },
+  "camofox-control-center": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "AGENTS.md",
+      "ARCHITECTURE.md",
+      "Dockerfile",
+      "api",
+      "apps",
+      "browser-bridge",
+      "browser-extension",
+      "deploy",
+      "docker-compose.yml",
+      "docs",
+      "package.json",
+      "packages"
+    ]
+  },
+  "bridgehead-infrastructure": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "db",
+      "docs",
+      "package.json",
+      "prisma",
+      "public",
+      "scripts",
+      "src",
+      "tests",
+      "tsconfig.json"
+    ]
+  },
+  "ai-comms-agent": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "AGENTS.md",
+      "Dockerfile",
+      "README.md",
+      "apps",
+      "docker-compose.yml",
+      "docs",
+      "infra",
+      "package.json",
+      "packages",
+      "scripts"
+    ]
+  },
+  "enterprise-data-governance": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "package.json",
+      "src",
+      "tsconfig.json"
+    ]
+  },
+  "hybrid-kubernetes": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "cloudflare-home-server": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "nexa-personal-assistant": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "AGENTS.md",
+      "README.md",
+      "apps",
+      "docs",
+      "package.json",
+      "packages",
+      "scripts",
+      "services",
+      "tsconfig.json"
+    ]
+  },
+  "equitenant": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "Dockerfile",
+      "README.md",
+      "docker-compose.yaml",
+      "docs",
+      "package.json",
+      "public",
+      "scripts",
+      "src",
+      "tests",
+      "tsconfig.json"
+    ]
+  },
+  "smts-cms": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "AGENTS.md",
+      "Dockerfile",
+      "app",
+      "components",
+      "db",
+      "docker-compose.yaml",
+      "docs",
+      "lib",
+      "package.json",
+      "public",
+      "scripts",
+      "tsconfig.json"
+    ]
+  },
+  "nexahub": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "AGENTS.md",
+      "README.md",
+      "apps",
+      "docker-compose.yml",
+      "docs",
+      "infra",
+      "package.json",
+      "scripts",
+      "vendor"
+    ]
+  },
+  "star-city-interiors": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "twsl-logistics": {
+    "status": "unavailable",
+    "checkedOn": "2026-12-22",
+    "areas": []
+  },
+  "matrimonial-web": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "Dockerfile",
+      "README.md",
+      "app",
+      "components",
+      "docker-compose.yaml",
+      "lib",
+      "package.json",
+      "public",
+      "scripts",
+      "tsconfig.json"
+    ]
+  },
+  "cyberbullying-ai": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "Dockerfile",
+      "README.md",
+      "docker-compose.yml",
+      "docs",
+      "project",
+      "requirements.txt"
+    ]
+  },
+  "school-management": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "app",
+      "components",
+      "lib",
+      "package.json",
+      "public",
+      "tsconfig.json"
+    ]
+  },
+  "mtton-student-app": {
+    "status": "empty",
+    "checkedOn": "2026-12-22",
+    "areas": []
+  },
+  "mtton-erp": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "carwataxi": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "megzy-admin": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "megzy-customer": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "estore-commerce": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "matrimonial-mobile": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "android",
+      "ios",
+      "lib",
+      "pubspec.yaml",
+      "test"
+    ]
+  },
+  "rag-agentic-ai": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "lib",
+      "package.json",
+      "public",
+      "src",
+      "tsconfig.json"
+    ]
+  },
+  "portfolio-cms": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "backend",
+      "data",
+      "docs",
+      "package.json",
+      "public",
+      "scripts",
+      "src",
+      "tests",
+      "tsconfig.json"
+    ]
+  },
+  "shopcms": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "nadir-investment": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "dynamic-ui-and-cms": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "scripts",
+      "tests"
+    ]
+  },
+  "jenkins-container-operations": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "database-cdc-lab": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "database-migration-recovery": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "local-llm-research": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "ai-source-library": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "public"
+    ]
+  },
+  "data-platform-stack": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "AGENTS.md",
+      "README.md"
+    ]
+  },
+  "sql-server-backup-manager": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "backend",
+      "docker-compose.yml",
+      "frontend",
+      "requirements.txt"
+    ]
+  },
+  "tiny-llm-training": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "Dockerfile",
+      "docker-compose.yml",
+      "workspace"
+    ]
+  },
+  "callflow-automation": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "docs",
+      "package.json",
+      "prisma",
+      "public",
+      "scripts",
+      "src",
+      "tests",
+      "tsconfig.json"
+    ]
+  },
+  "staro-modular-platform": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "backend",
+      "frontend",
+      "scripts"
+    ]
+  },
+  "clara-knowledge-assistant": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "Dockerfile",
+      "README.md",
+      "docker-compose.yaml",
+      "package.json",
+      "public",
+      "scripts",
+      "src",
+      "tsconfig.json"
+    ]
+  },
+  "talentbridge-platform": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "Dockerfile",
+      "app",
+      "docker-compose.yml",
+      "docs",
+      "package.json",
+      "public",
+      "tsconfig.json"
+    ]
+  },
+  "visual-application-builder": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "app",
+      "components",
+      "lib",
+      "package.json",
+      "public",
+      "tsconfig.json"
+    ]
+  },
+  "fabric-fusion-commerce": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "Dockerfile",
+      "README.md",
+      "docker-compose.yaml",
+      "package.json",
+      "public",
+      "src",
+      "tsconfig.json"
+    ]
+  },
+  "urban-nexus-website": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "fvision-landscaping-website": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "urban-horticulture-website": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "urban-agriculture-website": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "technical-documentation-archive": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "package.json",
+      "public",
+      "src",
+      "tsconfig.json"
+    ]
+  },
+  "rive-avatar-research": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "package.json",
+      "public",
+      "scripts",
+      "src",
+      "tsconfig.json"
+    ]
+  },
+  "interactive-ai-interface": {
+    "status": "mapping-pending",
+    "areas": []
+  },
+  "forge-ai-workspace": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "package.json",
+      "src",
+      "tsconfig.json",
+      "vendor"
+    ]
+  },
+  "gif-play-mobile": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "README.md",
+      "android",
+      "docs",
+      "ios",
+      "lib",
+      "pubspec.yaml",
+      "test"
+    ]
+  },
+  "computer-use-research": {
+    "status": "root-reviewed",
+    "checkedOn": "2026-12-22",
+    "areas": [
+      "AGENTS.md",
+      "IMPLEMENTATION_PLAN.md",
+      "PROJECT_STATE.md",
+      "docs",
+      "vendor"
+    ]
+  }
+}
