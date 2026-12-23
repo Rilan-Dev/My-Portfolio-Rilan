@@ -52,7 +52,8 @@ export const entries={
     "rive-avatar-research",
     "interactive-ai-interface",
     "forge-ai-workspace",
-    "gif-play-mobile"
+    "gif-play-mobile",
+    "computer-use-research"
   ],
   "posts": [
     "reliable-retrieval-ai-applications",
