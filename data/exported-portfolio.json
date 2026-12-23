@@ -267,11 +267,11 @@
     ],
     "projects": [
       {
-        "title": "Clara AI Platform — Multi-Tenant AI Assistants",
+        "title": "Clara AI Platform — Knowledge & Voice Agents",
         "slug": "clara-ai-platform",
         "category": "ai",
-        "description": "Contributions to a multi-tenant AI assistant platform covering knowledge bases, document retrieval, agent workflows, organization access and deployment operations.",
-        "image": "./assets/images/covers/clara-ai-platform.svg",
+        "description": "A multi-tenant AI product for organizations that need assistants grounded in their own knowledge. It combines document ingestion, retrieval-augmented generation, configurable assistants and voice-enabled experiences. The public site presents the product; enterprise isolation, citation quality and live voice still require separate acceptance.",
+        "image": "./assets/images/evidence/clara-ai-platform-primary-20261222.jpg",
         "technologies": [
           "Next.js",
           "TypeScript",
@@ -287,7 +287,7 @@
           "API integrations and deployment support"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Document ingestion",
           "Parse & chunk",
@@ -295,7 +295,7 @@
           "Context assembly",
           "Cited answer"
         ],
-        "evidenceStatus": "Conceptual architecture summary of documented scope; not a certification of production readiness.",
+        "evidenceStatus": "Public product homepage rendered on the original Clara domain on 22 December 2026. Knowledge-base access, answer correctness, live voice and tenant isolation remain unverified.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -315,13 +315,13 @@
           }
         ],
         "gallery": [
-          "./assets/images/evidence/clara-ai-platform-public-home.jpg"
+          "./assets/images/evidence/clara-ai-platform-primary-20261222.jpg"
         ],
-        "galleryCaption": "Actual browser capture of the public landing page, December 4, 2026. Marketing content does not independently verify backend capabilities or production metrics.",
-        "demoVideo": "./assets/media/clara-ai-platform-public-walkthrough.webm",
-        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/clara-ai-platform-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions.",
         "link": "https://clara.ai.amazetechclans.com/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Primary website"
       },
       {
         "slug": "doable-ai-builder",
@@ -378,9 +378,9 @@
       },
       {
         "slug": "dynamic-ui-runtime",
-        "title": "Dynamic UI Render — Application Runtime",
+        "title": "DUR — Dynamic UI Rendering & Streaming AI Builder",
         "category": "ai",
-        "description": "Development work on dynamic application rendering, source transformation, dependency resolution, live preview and release publishing. Source includes release-safety tests and runtime routing components.",
+        "description": "DUR is an AI-assisted application creation and release platform centered on live rendering rather than a conventional build-and-deploy preview cycle. Its intended workflow is agent-managed streaming UI generation, instant editable drafts, runtime preview and versioned releases; the source includes transformation, dependency resolution and release-safety components. The public landing page demonstrates the runtime concept, not complete autonomous publishing acceptance.",
         "role": "Full-stack AI platform engineering",
         "technologies": [
           "Next.js",
@@ -395,22 +395,22 @@
           "Socket.IO"
         ],
         "features": [
-          "Runtime module loading and dependency registry",
-          "Provider discovery and model integration",
-          "Versioned releases and runtime health checks",
-          "Sandbox boundaries and release-safety testing"
+          "Agent-managed streaming UI generation and instant draft workflow (product direction)",
+          "Live TSX transformation, module loading and dependency registry",
+          "Provider discovery and model integration for application generation",
+          "Versioned runtime releases, health checks and release-safety tests"
         ],
         "visibility": "case-study",
-        "image": "./assets/images/covers/dynamic-ui-runtime.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "image": "./assets/images/evidence/dynamic-ui-runtime-primary-20261222.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
-          "Project source",
+          "Agent request & intent",
+          "Streaming TSX draft",
           "Transform & resolve",
-          "Runtime registry",
-          "Isolated preview",
+          "Live runtime preview",
           "Versioned release"
         ],
-        "evidenceStatus": "The custom-domain frontend and alias rendered in an unauthenticated browser on 10 December 2026. Workspace statistics require authorization and the deployed backend was reported unreachable. Source manifest declares Babel, Monaco, Neo4j and Socket.IO dependencies.",
+        "evidenceStatus": "Original DUR landing page and two secondary origins rendered on 22 December 2026. Streaming draft-to-release, editor/provider orchestration and production runtime safety remain separate acceptance gates.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -418,7 +418,7 @@
           },
           {
             "title": "Design approach",
-            "text": "Track a versioned artifact, resolve permitted dependencies, validate before publishing and retain a rollback target. Distinguish gateway failures from rendering errors."
+            "text": "The intended no-rebuild preview workflow streams draft changes into a live runtime, resolves permitted dependencies and preserves release versions. Publishing and rollback need separate verification rather than assumptions from the public preview."
           },
           {
             "title": "Trade-offs & validation",
@@ -430,20 +430,19 @@
           }
         ],
         "gallery": [
-          "./assets/images/evidence/dynamic-ui-20261210.jpg",
-          "./assets/images/evidence/dur-custom-domain-20261210.png"
+          "./assets/images/evidence/dynamic-ui-runtime-primary-20261222.jpg"
         ],
-        "galleryCaption": "Two unauthenticated browser captures on 10 December 2026: the earlier public page and the recovered custom-domain runtime interface. The latter reports an unreachable deployed backend; no authenticated or runtime workflow is certified.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
         "link": "https://dur.ostechnologies.in/",
-        "linkLabel": "Open runtime interface",
-        "demoVideo": "./assets/media/dynamic-ui-public-20261210.webm",
-        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
+        "linkLabel": "Primary website",
+        "demoVideo": "./assets/media/dynamic-ui-runtime-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "slug": "camofox-control-center",
-        "title": "CamoFox — Browser Automation Control Plane",
+        "title": "CamoFox — AI Browser Workspace & Agent Tool",
         "category": "platform",
-        "description": "Browser management work spanning hosted and local sessions, shared application services, MCP and REST adapters, durable state and realtime reconciliation. Live browser state is separate from control-plane records.",
+        "description": "A browser workspace control plane for people and AI agents. It brings local and hosted browser connections, scoped workspace permissions, session and tab operations, MCP/REST integrations and realtime state reconciliation into a shared workflow. Designed to maintain predictable boundaries between agents and operator-owned browser activity.",
         "role": "Browser platform integration and QA",
         "technologies": [
           "TypeScript",
@@ -461,8 +460,8 @@
           "Browser health and regression testing"
         ],
         "visibility": "case-study",
-        "image": "./assets/images/covers/camofox-control-center.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "image": "./assets/images/evidence/camofox-control-center-primary-20261222.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Manager / MCP / REST",
           "Application command layer",
@@ -470,7 +469,7 @@
           "Durable state & outbox",
           "Realtime reconciliation"
         ],
-        "evidenceStatus": "Architecture reviewed; feature-level acceptance varies.",
+        "evidenceStatus": "Original domain redirects to its public welcome page; it rendered on 22 December 2026. Authenticated workspace sync, offline continuity and persistent browser authentication are separate acceptance requirements.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -488,13 +487,21 @@
             "title": "Evidence boundary",
             "text": "Architecture and test modules reviewed; individual native-browser features require physical-device verification."
           }
-        ]
+        ],
+        "link": "https://camofox-cp.ostechnologies.in/",
+        "linkLabel": "Primary website",
+        "gallery": [
+          "./assets/images/evidence/camofox-control-center-primary-20261222.jpg"
+        ],
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/camofox-control-center-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "slug": "bridgehead-infrastructure",
-        "title": "BridgeHead — Authorized Infrastructure Control",
+        "title": "BridgeHead — AI Infrastructure & Server Control",
         "category": "platform",
-        "description": "Infrastructure management tooling connecting authorized clients to remote hosts through scoped access, SSH services and execution tracking. Source includes grants, approvals, sessions and execution history.",
+        "description": "An infrastructure operations platform connecting authorized AI clients to remote servers. It combines server-scoped grants, SSH and terminal operations, Docker management, approval policies and execution history. The public product preview explains the workflow; billing is described as sandbox test mode and security acceptance is independent.",
         "role": "Infrastructure control-plane engineering",
         "technologies": [
           "Next.js",
@@ -512,8 +519,8 @@
           "Private network connectivity"
         ],
         "visibility": "case-study",
-        "image": "./assets/images/covers/bridgehead-infrastructure.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "image": "./assets/images/evidence/bridgehead-infrastructure-primary-20261222.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Authorized client",
           "Grant & approval checks",
@@ -521,7 +528,7 @@
           "Remote operation",
           "Execution history"
         ],
-        "evidenceStatus": "Source-backed scope; not an independent security certification.",
+        "evidenceStatus": "Public homepage rendered on original domain on 22 December 2026. Product preview advertises test-mode billing; this is not a security certification or production subscription acceptance.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -539,14 +546,22 @@
             "title": "Evidence boundary",
             "text": "Source routes and authorized connector execution reviewed; not an independent security certification."
           }
-        ]
+        ],
+        "link": "https://bridgehead.ostechnologies.in/",
+        "linkLabel": "Primary website",
+        "gallery": [
+          "./assets/images/evidence/bridgehead-infrastructure-primary-20261222.jpg"
+        ],
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/bridgehead-infrastructure-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "title": "AI Comms Agent — Human-in-the-Loop Communications",
         "slug": "ai-comms-agent",
         "category": "ai",
         "description": "AI-assisted communication workflows spanning account-connected email, messaging and voice. Work includes safe drafting, approvals and integration reliability.",
-        "image": "./assets/images/covers/ai-comms-agent.svg",
+        "image": "./assets/images/evidence/ai-comms-agent-primary-20261222.jpg",
         "technologies": [
           "TypeScript",
           "AI Agents",
@@ -562,7 +577,7 @@
           "Voice integration and diagnostics"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Connected account",
           "Message retrieval",
@@ -586,11 +601,13 @@
           }
         ],
         "link": "https://aca.starcitytechnical.com/",
-        "linkLabel": "Open sign-in page",
+        "linkLabel": "Primary website",
         "gallery": [
-          "./assets/images/evidence/aca-public-signin-20261210.png"
+          "./assets/images/evidence/ai-comms-agent-primary-20261222.jpg"
         ],
-        "galleryCaption": "Actual unauthenticated browser capture of the primary application sign-in page on December 10, 2026. No authenticated workspace, customer data, messages or voice features were accessed."
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/ai-comms-agent-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "title": "Enterprise Data Governance & Quality Suite",
@@ -754,7 +771,6 @@
           "User approvals and safe device operations"
         ],
         "visibility": "case-study",
-        "github": "https://github.com/Rilan-Dev/personal-ai-assistant",
         "imageDescription": "Original illustrative artwork; not a product screenshot",
         "architecture": [
           "Android input",
@@ -784,7 +800,7 @@
         "slug": "equitenant",
         "category": "web development",
         "description": "A configurable multi-industry SaaS architecture for tenant onboarding, catalog and RFQ workflows, role-based access and service integration.",
-        "image": "./assets/images/covers/equitenant.svg",
+        "image": "./assets/images/evidence/equitenant-primary-20261222.jpg",
         "technologies": [
           "Django REST",
           "PostgreSQL",
@@ -799,7 +815,7 @@
           "Role-based business interfaces"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Tenant onboarding",
           "Authenticated API",
@@ -823,20 +839,20 @@
           }
         ],
         "gallery": [
-          "./assets/images/evidence/equitenant-20261210.jpg"
+          "./assets/images/evidence/equitenant-primary-20261222.jpg"
         ],
-        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
         "link": "https://staro-modular.vercel.app/",
-        "linkLabel": "Visit public page",
-        "demoVideo": "./assets/media/equitenant-public-20261210.webm",
-        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
+        "linkLabel": "Primary website",
+        "demoVideo": "./assets/media/equitenant-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "title": "SMTS Digital Platforms & Content Management",
         "slug": "smts-cms",
         "category": "web development",
         "description": "Responsive business sites and a configurable content-management workflow for project portfolios and digital assets, with separate release environments.",
-        "image": "./assets/images/covers/smts-cms.svg",
+        "image": "./assets/images/evidence/smts-cms-primary-20261222.jpg",
         "technologies": [
           "Next.js",
           "TypeScript",
@@ -851,7 +867,7 @@
           "UAT and production release processes"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Content editor",
           "Draft and asset validation",
@@ -875,20 +891,20 @@
           }
         ],
         "gallery": [
-          "./assets/images/evidence/smts-20261210.jpg"
+          "./assets/images/evidence/smts-cms-primary-20261222.jpg"
         ],
-        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
         "link": "https://www.smtscontracting.com/",
-        "linkLabel": "Visit public page",
-        "demoVideo": "./assets/media/smts-public-20261210.webm",
-        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
+        "linkLabel": "Primary website",
+        "demoVideo": "./assets/media/smts-cms-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
-        "title": "NexaHub — Omnichannel AI Workflows",
+        "title": "NexaHub — Unified Inbox & Omnichannel AI Agents",
         "slug": "nexahub",
         "category": "ai",
-        "description": "Multi-channel messaging and AI workflow platform with separate web and server applications. The public product page describes a shared inbox across email and chat channels; source manifests declare provider, tenant, realtime and queue integrations.",
-        "image": "./assets/images/covers/nexahub.svg",
+        "description": "NexaHub brings WhatsApp, Telegram, email and other supported channels into a consolidated messaging workspace. Its product concept combines message triage, context-aware drafting, agent configuration, provider binding and configurable automation. Separate web/server applications and tenant-control data boundaries support the architecture.",
+        "image": "./assets/images/evidence/nexahub-primary-20261222.jpg",
         "technologies": [
           "React",
           "TypeScript",
@@ -907,7 +923,7 @@
           "Redis caching and RabbitMQ resilience verification scripts"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Connected channel",
           "Message normalization",
@@ -915,7 +931,7 @@
           "Backend orchestration",
           "Channel response"
         ],
-        "evidenceStatus": "Source manifests reviewed and alternate public marketing page rendered on 10 December 2026. Authenticated messaging, tenant isolation and test execution were not independently verified.",
+        "evidenceStatus": "Original product homepage and secondary Vercel marketing homepage rendered on 22 December 2026. Actual sign-in, channel authorization, delivery, tenant isolation and self-host service health remain unverified.",
         "engineeringNotes": [
           {
             "title": "Engineering challenge",
@@ -931,21 +947,20 @@
           }
         ],
         "gallery": [
-          "./assets/images/evidence/nexahub-vercel-public-20261210.png",
-          "./assets/images/evidence/nexahub-public-home.jpg"
+          "./assets/images/evidence/nexahub-primary-20261222.jpg"
         ],
-        "galleryCaption": "Actual unauthenticated browser captures: first, alternate Vercel marketing homepage on December 10, 2026; second, historical public landing page on December 4, 2026. Marketing content does not independently verify backend capabilities.",
-        "demoVideo": "./assets/media/nexahub-public-walkthrough.webm",
-        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown.",
-        "link": "https://nexa-hub-eight.vercel.app/",
-        "linkLabel": "Visit public page"
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/nexahub-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions.",
+        "link": "https://nexahub.ostechnologies.in/",
+        "linkLabel": "Primary website"
       },
       {
         "title": "Star City Interiors — Company Website",
         "slug": "star-city-interiors",
         "category": "web development",
         "description": "Company website and content presentation improvements with responsive user interfaces, SEO foundations and contact/lead capture flows.",
-        "image": "./assets/images/covers/star-city-interiors.svg",
+        "image": "./assets/images/evidence/star-city-interiors-primary-20261222.jpg",
         "technologies": [
           "Next.js",
           "React",
@@ -960,13 +975,13 @@
           "Hosting and deployment support"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "gallery": [
-          "./assets/images/evidence/starcity-public-home.jpg"
+          "./assets/images/evidence/star-city-interiors-primary-20261222.jpg"
         ],
-        "galleryCaption": "Actual capture of the publicly accessible Star City Interiors website, December 4, 2026. This demonstrates the public interface, not private CMS or admin functionality.",
-        "demoVideo": "./assets/media/starcity-public-walkthrough.webm",
-        "demoVideoCaption": "Silent recording of the public Star City Interiors landing page and scrolling interaction.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/star-city-interiors-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions.",
         "architecture": [
           "Public visitor",
           "Responsive page",
@@ -990,7 +1005,7 @@
           }
         ],
         "link": "https://www.starcityinteriors.com/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Primary website"
       },
       {
         "title": "TWSL — Logistics & Delivery Operations",
@@ -1041,7 +1056,7 @@
         "slug": "matrimonial-web",
         "category": "web development",
         "description": "Matrimonial platform functionality for member profiles, authentication, discovery, filters and accessible mobile-first experiences.",
-        "image": "./assets/images/covers/matrimonial-web.svg",
+        "image": "./assets/images/evidence/matrimonial-web-primary-20261222.jpg",
         "technologies": [
           "Next.js",
           "React",
@@ -1056,7 +1071,7 @@
         ],
         "visibility": "case-study",
         "github": "https://github.com/Rilan-Dev/Matrimonial-Web-App",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Account authentication",
           "Member profile",
@@ -1080,11 +1095,13 @@
           }
         ],
         "gallery": [
-          "./assets/images/evidence/matrimonial-20261210.jpg"
+          "./assets/images/evidence/matrimonial-web-primary-20261222.jpg"
         ],
-        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
         "link": "https://matrimonial-web-app-d8ay.vercel.app/",
-        "linkLabel": "Open sign-in page"
+        "linkLabel": "Primary website",
+        "demoVideo": "./assets/media/matrimonial-web-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "title": "Cyberbullying Detection — Text & Image Analysis",
@@ -1266,7 +1283,7 @@
         "slug": "carwataxi",
         "category": "applications",
         "description": "Android ride-hailing workflows for drivers and passengers, including booking, location tracking and backend API integrations.",
-        "image": "./assets/images/covers/carwataxi.svg",
+        "image": "./assets/images/evidence/carwataxi-primary-20261222.jpg",
         "technologies": [
           "Kotlin",
           "Java",
@@ -1281,7 +1298,7 @@
           "Driver and passenger experiences"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Passenger booking",
           "Backend ride API",
@@ -1303,7 +1320,15 @@
             "title": "Trade-offs & validation",
             "text": "Weak connectivity and duplicate events require reconciliation; real dispatch and device acceptance are separate."
           }
-        ]
+        ],
+        "link": "https://carwataxi.amazetechclans.com/",
+        "linkLabel": "Primary website",
+        "gallery": [
+          "./assets/images/evidence/carwataxi-primary-20261222.jpg"
+        ],
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/carwataxi-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "title": "Megzy — Admin Platform Maintenance",
@@ -1519,7 +1544,7 @@
         "slug": "portfolio-cms",
         "category": "web development",
         "description": "Personal portfolio with a responsive public site, generated static pages, local draft editing and Git-reviewed publication. The legacy shared Firebase editor has been retired.",
-        "image": "./assets/images/covers/portfolio-cms.svg",
+        "image": "./assets/images/evidence/portfolio-cms-primary-20261222.jpg",
         "technologies": [
           "JavaScript",
           "Firebase",
@@ -1535,15 +1560,13 @@
         ],
         "visibility": "case-study",
         "github": "https://github.com/Rilan-Dev/My-Portfolio-Rilan",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "gallery": [
-          "./assets/images/evidence/portfolio-home.jpg",
-          "./assets/images/evidence/portfolio-projects.jpg",
-          "./assets/images/evidence/portfolio-architecture.jpg"
+          "./assets/images/evidence/portfolio-cms-primary-20261222.jpg"
         ],
-        "galleryCaption": "Actual browser captures of this portfolio release, not third-party product screens.",
-        "demoVideo": "./assets/media/portfolio-walkthrough.webm",
-        "demoVideoCaption": "Silent browser recording: homepage, project search, and architecture case study.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/portfolio-cms-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions.",
         "architecture": [
           "Reviewed content snapshot",
           "Build validation",
@@ -1566,15 +1589,15 @@
             "text": "Static publication favors reliability over immediate live editing. Test generated consistency and rollback."
           }
         ],
-        "link": "https://portfolio.mohammedrilan-ksa.workers.dev/",
-        "linkLabel": "Cloudflare portfolio"
+        "link": "https://rilan-portfolio.ostechnologies.in/",
+        "linkLabel": "Primary website"
       },
       {
         "title": "ShopCMS — E-Commerce SaaS",
         "slug": "shopcms",
         "category": "web development",
         "description": "Multi-tenant storefront and administration workflow with configurable catalogs and subscription-aware organization access.",
-        "image": "./assets/images/covers/shopcms.svg",
+        "image": "./assets/images/evidence/shopcms-primary-20261222.jpg",
         "technologies": [
           "React",
           "Supabase",
@@ -1588,7 +1611,7 @@
           "Catalog workflows"
         ],
         "visibility": "case-study",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Tenant onboarding",
           "Organization permissions",
@@ -1612,13 +1635,13 @@
           }
         ],
         "gallery": [
-          "./assets/images/evidence/shopcms-public-home.jpg"
+          "./assets/images/evidence/shopcms-primary-20261222.jpg"
         ],
-        "galleryCaption": "Actual browser capture of the public landing page, December 4, 2026. Marketing content does not independently verify backend capabilities or production metrics.",
-        "demoVideo": "./assets/media/shopcms-public-walkthrough.webm",
-        "demoVideoCaption": "Silent recording of the public website and scrolling interaction. No authenticated data or private administration screens are shown.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/shopcms-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions.",
         "link": "https://bz.amazetechclans.com/",
-        "linkLabel": "Open application entry"
+        "linkLabel": "Primary website"
       },
       {
         "title": "Nadir — Property & Investment UI",
@@ -2101,8 +2124,8 @@
           "Simulation provider tests and audit trails"
         ],
         "visibility": "case-study",
-        "image": "./assets/images/covers/callflow-automation.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "image": "./assets/images/evidence/callflow-automation-primary-20261222.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Member form",
           "Subscription & payment state",
@@ -2126,13 +2149,13 @@
           }
         ],
         "gallery": [
-          "./assets/images/evidence/callflow-20261210.jpg"
+          "./assets/images/evidence/callflow-automation-primary-20261222.jpg"
         ],
-        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
         "link": "https://whatsapp-call-automation.vercel.app/",
-        "linkLabel": "Visit public page",
-        "demoVideo": "./assets/media/callflow-public-20261210.webm",
-        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
+        "linkLabel": "Primary website",
+        "demoVideo": "./assets/media/callflow-automation-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "slug": "staro-modular-platform",
@@ -2338,8 +2361,8 @@
           "Showroom interface exploration"
         ],
         "visibility": "case-study",
-        "image": "./assets/images/covers/fabric-fusion-commerce.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "image": "./assets/images/evidence/fabric-fusion-commerce-primary-20261222.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "architecture": [
           "Catalog",
           "Product detail",
@@ -2363,13 +2386,13 @@
           }
         ],
         "gallery": [
-          "./assets/images/evidence/fabric-fusion-commerce-public-home.jpg"
+          "./assets/images/evidence/fabric-fusion-commerce-primary-20261222.jpg"
         ],
-        "galleryCaption": "Actual browser capture of the public TextTiles commerce prototype, December 4, 2026. No completed purchase or payment is claimed.",
-        "demoVideo": "./assets/media/fabric-fusion-commerce-public-walkthrough.webm",
-        "demoVideoCaption": "Silent recording of the public landing page and scrolling interaction.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/fabric-fusion-commerce-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions.",
         "link": "https://fabric-fusion-web-app.vercel.app/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Primary website"
       },
       {
         "slug": "urban-nexus-website",
@@ -2410,17 +2433,17 @@
           }
         ],
         "evidenceStatus": "The public homepage returned HTTP 200 and was visually inspected on 10 December 2026. Repository dependency metadata was reviewed; personal authorship, contact delivery and authenticated operations are not independently established.",
-        "image": "./assets/images/evidence/urban-nexus-20261210.jpg",
-        "imageDescription": "Actual unauthenticated browser capture; not a functional certification",
+        "image": "./assets/images/evidence/urban-nexus-website-primary-20261222.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "visibility": "case-study",
         "gallery": [
-          "./assets/images/evidence/urban-nexus-20261210.jpg"
+          "./assets/images/evidence/urban-nexus-website-primary-20261222.jpg"
         ],
-        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
         "link": "https://www.urbannexustech.com/",
-        "linkLabel": "Visit public page",
-        "demoVideo": "./assets/media/urban-nexus-public-20261210.webm",
-        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
+        "linkLabel": "Primary website",
+        "demoVideo": "./assets/media/urban-nexus-website-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "slug": "fvision-landscaping-website",
@@ -2460,15 +2483,17 @@
           }
         ],
         "evidenceStatus": "The public homepage returned HTTP 200 and was visually inspected on 10 December 2026. Repository dependency metadata was reviewed; personal authorship, contact delivery and authenticated operations are not independently established.",
-        "image": "./assets/images/evidence/fvision-20261210.jpg",
-        "imageDescription": "Actual unauthenticated browser capture; not a functional certification",
+        "image": "./assets/images/evidence/fvision-landscaping-website-primary-20261222.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "visibility": "case-study",
         "gallery": [
-          "./assets/images/evidence/fvision-20261210.jpg"
+          "./assets/images/evidence/fvision-landscaping-website-primary-20261222.jpg"
         ],
-        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
         "link": "https://www.fvisionlandscaping.com/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Primary website",
+        "demoVideo": "./assets/media/fvision-landscaping-website-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "slug": "urban-horticulture-website",
@@ -2508,15 +2533,17 @@
           }
         ],
         "evidenceStatus": "The public homepage returned HTTP 200 and was visually inspected on 10 December 2026. Repository dependency metadata was reviewed; personal authorship, contact delivery and authenticated operations are not independently established.",
-        "image": "./assets/images/evidence/urban-horticulture-20261210.jpg",
-        "imageDescription": "Actual unauthenticated browser capture; not a functional certification",
+        "image": "./assets/images/evidence/urban-horticulture-website-primary-20261222.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "visibility": "case-study",
         "gallery": [
-          "./assets/images/evidence/urban-horticulture-20261210.jpg"
+          "./assets/images/evidence/urban-horticulture-website-primary-20261222.jpg"
         ],
-        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
         "link": "https://www.urbanhorticulturetrading.com/",
-        "linkLabel": "Visit public page"
+        "linkLabel": "Primary website",
+        "demoVideo": "./assets/media/urban-horticulture-website-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "slug": "urban-agriculture-website",
@@ -2558,17 +2585,17 @@
           }
         ],
         "evidenceStatus": "The public homepage returned HTTP 200 and was visually inspected on 10 December 2026. Repository dependency metadata was reviewed; personal authorship, contact delivery and authenticated operations are not independently established.",
-        "image": "./assets/images/evidence/urban-agriculture-20261210.jpg",
-        "imageDescription": "Actual unauthenticated browser capture; not a functional certification",
+        "image": "./assets/images/evidence/urban-agriculture-website-primary-20261222.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "visibility": "case-study",
         "gallery": [
-          "./assets/images/evidence/urban-agriculture-20261210.jpg"
+          "./assets/images/evidence/urban-agriculture-website-primary-20261222.jpg"
         ],
-        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
         "link": "https://urban-agriculture-green-house.vercel.app/",
-        "linkLabel": "Visit public page",
-        "demoVideo": "./assets/media/urban-agriculture-public-20261210.webm",
-        "demoVideoCaption": "Short silent browser recording of the public landing page on 10 December 2026. Shows page navigation or scrolling only; no product transactions or authenticated operations."
+        "linkLabel": "Primary website",
+        "demoVideo": "./assets/media/urban-agriculture-website-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "slug": "technical-documentation-archive",
@@ -2610,15 +2637,17 @@
         ],
         "evidenceStatus": "Public sign-in page and source dependency manifest inspected on 10 December 2026. Authenticated features and individual contribution are not independently verified.",
         "github": "https://github.com/Rilan-Dev/tech-doc-archive",
-        "image": "./assets/images/evidence/tech-doc-20261210.jpg",
-        "imageDescription": "Actual unauthenticated browser capture; not a functional certification",
+        "image": "./assets/images/evidence/technical-documentation-archive-primary-20261222.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "visibility": "case-study",
         "gallery": [
-          "./assets/images/evidence/tech-doc-20261210.jpg"
+          "./assets/images/evidence/technical-documentation-archive-primary-20261222.jpg"
         ],
-        "galleryCaption": "Public homepage or sign-in screen captured on 10 December 2026 in an unauthenticated browser. The image documents the visible interface; backend functions, claims shown on the page and authenticated workflows were not independently tested.",
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 22 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
         "link": "https://tech-doc-archive.vercel.app/",
-        "linkLabel": "Open sign-in page"
+        "linkLabel": "Primary website",
+        "demoVideo": "./assets/media/technical-documentation-archive-primary-20261222.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "slug": "rive-avatar-research",
@@ -2701,10 +2730,10 @@
         ],
         "evidenceStatus": "The connected Vercel project declares Next.js and its unauthenticated interface rendered on 10 December 2026. Source repository attribution and backend execution were not established. No chat or account data was submitted.",
         "image": "./assets/images/covers/interactive-ai-interface.svg",
-        "imageDescription": "Illustrative original cover, not a product screenshot",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
         "visibility": "case-study",
         "link": "https://app-six-ruddy-91.vercel.app/",
-        "linkLabel": "Visit public interface"
+        "linkLabel": "Primary website"
       },
       {
         "slug": "forge-ai-workspace",
@@ -2796,6 +2825,50 @@
         "imageDescription": "Original illustrative artwork; not a product screenshot",
         "visibility": "case-study",
         "image": "./assets/images/covers/gif-play-mobile.svg"
+      },
+      {
+        "slug": "computer-use-research",
+        "title": "Rilan Computer Use — Policy-Governed Desktop Agent Research",
+        "category": "research",
+        "description": "Design and workspace preparation for a self-hosted remote computer-use platform for authorized AI clients and Windows desktop execution. The documented work covers source provenance, pinned reference implementations, policy boundaries and staged development planning; product implementation is not started.",
+        "role": "Architecture, source research and development planning",
+        "technologies": [
+          "TypeScript (planned)",
+          "C# / .NET (planned)",
+          "MCP (planned)",
+          "Git submodules",
+          "Cloudflare Tunnel (planned)"
+        ],
+        "features": [
+          "Policy-governed authorized desktop interaction design",
+          "Read-only reference source pinning and provenance inventory",
+          "Staged implementation plan and verification boundaries"
+        ],
+        "visibility": "case-study",
+        "image": "./assets/images/covers/computer-use-research.svg",
+        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "architecture": [
+          "Authorized AI client (planned)",
+          "Policy and authorization (planned)",
+          "Control plane (planned)",
+          "Windows execution agent (planned)",
+          "Audit and verification (planned)"
+        ],
+        "engineeringNotes": [
+          {
+            "title": "Engineering challenge",
+            "text": "Remote interaction with a desktop needs practical authorization boundaries, reliable execution records and explicit separation of operator and agent actions."
+          },
+          {
+            "title": "Design approach",
+            "text": "Prepare a controlled source workspace, pin reference implementations and verify provenance before importing or adapting implementation code."
+          },
+          {
+            "title": "Evidence boundary",
+            "text": "Project-state documentation confirms workspace preparation only. No running agent, public deployment or production-ready remote execution is claimed."
+          }
+        ],
+        "evidenceStatus": "Private repository project-state documentation reviewed on 22 December 2026. Workspace preparation is documented; implementation and runtime acceptance are not started."
       }
     ]
   },

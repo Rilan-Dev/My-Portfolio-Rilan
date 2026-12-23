@@ -274,3 +274,9 @@ main .content-section>p,main .content-section>ul,main .content-section>div:not([
 @media(prefers-reduced-motion:reduce){.endpoint-links a,.card-visit{transition:none}}
 
 .directory-sort{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.directory-sort label{font-size:12px;font-weight:750;color:var(--ink)}.directory-sort select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface,#fff);border:1px solid var(--line-strong);border-radius:10px;padding:8px 12px;min-height:40px;max-width:100%}.directory-sort select:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* Primary-domain evidence must never expand the mobile grid. */
+.case-summary>*,.case-detail-grid>*{min-width:0}
+.media-source{overflow-wrap:anywhere}
+.content-section video{max-width:min(100%,1000px)}
+@media(max-width:900px){.case-summary,.case-detail-grid{grid-template-columns:minmax(0,1fr)}}
