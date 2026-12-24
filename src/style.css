@@ -264,6 +264,7 @@ main .content-section>p,main .content-section>ul,main .content-section>div:not([
 .card-actions{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;width:100%;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
 .card-actions .read-more{padding:5px 0;margin:0}
 .card-visit{font-size:12px;font-weight:750;text-decoration:none;overflow-wrap:anywhere;color:var(--accent-strong);padding:7px 10px;border:1px solid var(--line-strong);border-radius:9px;transition:background .2s,border-color .2s}
+.product-tile .card-visit{overflow-wrap:normal}
 .card-visit:hover{background:var(--accent-soft);border-color:var(--accent)}
 .project-access-panel{margin:20px 0 0;padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
 .project-access-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}

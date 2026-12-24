@@ -21,10 +21,15 @@ export function resolveRoute(pathname:string,search=""){
  return {lang,path,kind,slug,id,project,article,role,canonical,private:["admin","login","offline","notfound"].includes(kind)};
 }
 export type Route=ReturnType<typeof resolveRoute>;
+/** Clamp a meta description to a search-friendly length: prefer the last full sentence inside the limit, else a word boundary with an ellipsis. */
+function clampDesc(s:string,max=158){if(s.length<=max)return s;const cut=s.slice(0,max);const ends=[cut.lastIndexOf(". "),cut.lastIndexOf("! "),cut.lastIndexOf("? ")].map(x=>x+1);const end=Math.max(...ends);if(end>=60)return s.slice(0,end).trim();const sp=cut.lastIndexOf(" ");return (sp>=60?s.slice(0,sp):cut).trim()+"…"}
+/** Keep the HTML title within ~70 characters: fall back to the product name (text before the em dash) when the full title overflows. */
+function titleTag(t:string){const suffix=" | Mohammed Rilan J";if(t.length+suffix.length<=70)return t+suffix;const name=t.split(" — ")[0];return (name.length+suffix.length<=70?name:t.slice(0,68))+suffix}
 export function metadata(r:Route){
  const a=r.lang==="ar",p=r.project&&projectIn(r.project,r.lang),n=r.article&&articleIn(r.article,r.lang);
  const labels:Record<string,string>={home:a?"مهندس البرمجيات والذكاء الاصطناعي":"Full-Stack & AI Engineer · Dubai",hire:a?"نظرة عامة للتوظيف":"Recruiter overview",work:a?"المشاريع":"Project directory",notes:a?"المقالات التقنية":"Technical articles",resume:a?"السيرة المهنية":"Professional resume",cv:r.role?(a?r.role.ar:r.role.title):(a?"السيرة الذاتية":"ATS-friendly CV"),contact:a?"التواصل":"Contact",privacy:a?"الخصوصية":"Privacy",admin:a?"مساحة المسودات":"Draft workspace",login:a?"الإدارة":"Administration",offline:a?"دون اتصال":"Offline",notfound:a?"الصفحة غير موجودة":"Page not found"};
- return {title:(p?.title||n?.title||labels[r.kind]||labels.notfound)+" | Mohammed Rilan J",description:p?.description||n?.excerpt||(a?"مهندس برمجيات وذكاء اصطناعي في دبي. مشاريع تقنية ومقالات وسيرة مهنية.":"Dubai-based full-stack and AI engineer: documented projects, technical articles and professional experience."),image:asset(p?.image||n?.image||"./assets/images/optimized/rilan-avator.webp"),canonical:r.canonical,noindex:r.private};
+ const desc=p?.description||n?.excerpt||(a?"مهندس برمجيات وذكاء اصطناعي في دبي. مشاريع تقنية ومقالات وسيرة مهنية.":"Dubai-based full-stack and AI engineer: documented projects, technical articles and professional experience.");
+ return {title:titleTag(p?.title||n?.title||labels[r.kind]||labels.notfound),description:clampDesc(desc),image:asset(p?.image||n?.image||"./assets/images/optimized/rilan-avator.webp"),canonical:r.canonical,noindex:r.private};
 }
 export function pagePaths(){
  const base=["/","/hire","/resume","/resume-ats","/work/","/notes/","/contact","/privacy",...roles.map(r=>"/cv/"+r.id),...projects.map(p=>"/work/"+p.slug),...articles.map(p=>"/notes/"+p.slug)];

@@ -39,3 +39,33 @@ vision model, plus DOM-level verification of media element loading.
 No functional or layout defects found. The walkthrough does not replace the
 physical-device and independent human review gates (UX-02C/02D, UX-03), which
 remain open.
+
+## Follow-up fixes — sixth sandbox session (same day)
+
+Both cosmetic observations were fixed in the next development iteration and
+verified on the new release candidate `063847e3…0438`:
+
+1. **Domain-pill mid-word wrapping** — Live-products hostnames now render with
+   break opportunities only after dots (`<wbr/>`), and `.product-tile
+   .card-visit` overrides the inherited `overflow-wrap:anywhere` with
+   `normal`. Verified visually: `clara.ai. / amazetechclans. / com` style
+   breaks only at dot boundaries; zero horizontal overflow at 1280px and at a
+   480px narrow viewport.
+2. **RTL logo mark** — `.brand-mark` and `.footer-mark` now carry `dir="ltr"`,
+   so both read "R." in Arabic pages. Verified in the rendered AR header and
+   footer.
+
+A search/social-meta verification on the same candidate found and fixed two
+further issues: case-page meta descriptions were the full project descriptions
+(340–472 characters, truncated by search engines) and one title exceeded 70
+characters. Descriptions now clamp at a sentence boundary to at most 158
+characters (both locales, sentence-preferring, ellipsis only when no sentence
+fits); titles fall back to the product name before the em dash when the full
+title overflows. Sitemap (170 URLs), og:title/description/image/url, canonical
+and hreflang alternates verified present on all sampled pages in both
+languages; og:image assets verified to exist.
+
+Full acceptance re-run on `063847e3c9a52cb9fe20c685f6eee0300dc50b472f52ddaefce486a51d240438`:
+typecheck + content integrity 54 + unit 25/25 (build chain), qa-vite 228/228,
+cross-browser 32/32 on a strict local preview. Not deployed; production
+remains on `5f83cf72` pending authorized access.
