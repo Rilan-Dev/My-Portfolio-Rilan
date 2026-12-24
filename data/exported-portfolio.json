@@ -2728,12 +2728,18 @@
             "text": "Actual provider execution, persistence, upload handling and voice require isolated functional acceptance."
           }
         ],
-        "evidenceStatus": "The connected Vercel project declares Next.js and its unauthenticated interface rendered on 10 December 2026. Source repository attribution and backend execution were not established. No chat or account data was submitted.",
-        "image": "./assets/images/covers/interactive-ai-interface.svg",
-        "imageDescription": "Original illustrative artwork; not a product screenshot",
+        "evidenceStatus": "The primary website rendered its unauthenticated public conversation workspace on 24 December 2026 and a browser capture and silent scroll recording were taken from it. Source repository attribution and backend execution were not established. No chat or account data was submitted.",
+        "image": "./assets/images/evidence/interactive-ai-interface-primary-20261224.jpg",
+        "imageDescription": "Actual public browser capture from the primary website.",
         "visibility": "case-study",
         "link": "https://app-six-ruddy-91.vercel.app/",
-        "linkLabel": "Primary website"
+        "linkLabel": "Primary website",
+        "gallery": [
+          "./assets/images/evidence/interactive-ai-interface-primary-20261224.jpg"
+        ],
+        "galleryCaption": "Actual unauthenticated browser capture from the primary website, 24 December 2026. Public UI only; marketing claims and authenticated functionality are not independently verified.",
+        "demoVideo": "./assets/media/interactive-ai-interface-primary-20261224.webm",
+        "demoVideoCaption": "Silent recording of the same primary website and scrolling only. No authentication, private workspace data, transactions or actual agent actions."
       },
       {
         "slug": "forge-ai-workspace",

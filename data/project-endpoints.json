@@ -492,9 +492,9 @@
   },
   "interactive-ai-interface": {
     "state": "public",
-    "checkedOn": "2026-12-10",
-    "note": "Public conversation interface rendered. A prototype account label is visible; no account, chat, tool, voice or backend functionality was exercised.",
-    "noteAr": "ظهرت واجهة المحادثة العامة مع تسمية حساب تجريبية؛ لم تُختبر وظائف الحساب أو المحادثة أو الأدوات أو الصوت أو الخادم.",
+    "checkedOn": "2026-12-24",
+    "note": "Primary website rendered in an unauthenticated browser on 24 December 2026. This confirms the visible page only; authenticated workflows and marketing metrics remain unverified.",
+    "noteAr": "ظهر الموقع الرئيسي في متصفح دون مصادقة في 24 ديسمبر 2026. يؤكد ذلك الصفحة الظاهرة فقط؛ لم تُعتمد الوظائف بعد المصادقة والمؤشرات التسويقية.",
     "links": [
       {
         "url": "https://app-six-ruddy-91.vercel.app/",
