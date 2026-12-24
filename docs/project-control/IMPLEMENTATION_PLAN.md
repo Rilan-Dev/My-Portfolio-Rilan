@@ -63,3 +63,11 @@ Active next gates: historical incident/branch protection, remaining source/evide
 ## 2026-12-24 acceptance update
 
 REL-05/06/07 complete for PR #43; 36/36 live artifact comparisons passed. See NEXT_ACTION.md for exact fingerprint and remaining gates. REL-02/03, SEC-02/03, CAT-01 through CAT-05, OPS-01/02, UX-01/02C/02D/03 remain open or partial. DOC-01 updated; DOC-02 outbound reference added, reciprocal update pending.
+
+## 2026-12-24 second sandbox session update
+
+- PR #45: validated independently (CI 5/5; sandbox 96/96 across three providers including real Firefox 304 revalidations); still open on GitHub — merging requires authorized access. Fix carried on local Development as bf76df6.
+- CAT-03/CAT-04: primary/secondary domain labeling verified complete for all multi-link projects; interactive-ai-interface added as the 21st primary-domain media pair (provenance, bilingual captions, SHA-256, docs/IAI_EVIDENCE_CAPTURE_20261224.json). Remaining 33: 27 case-only with no live origin by design, 5 unavailable (recovery needs authorized server inspection), 1 store listing. No fabricated media for projects without a live public origin, per the evidence contract.
+- OPS-01 probe: all 26 documented links returned HTTP 200, including Clara and NexaHub primary domains previously returning 502. Snapshot recorded; advertised states unchanged pending owner review.
+- CAT-02: 54/54 bilingual cases with EN/AR parity confirmed by the integrity gate; deep source review still partial (33 root-reviewed, 19 mapping-pending, 1 empty).
+- New release candidate a7a1749e3e50a42e0984ed3937a20a76ffd53f38c8572a0bbb2c894e06758efd fully accepted locally (integrity, unit, qa-vite 228/228, cross-browser 32/32); awaiting authorized push/merge/deploy. Production remains on 5f83cf72 until then.
