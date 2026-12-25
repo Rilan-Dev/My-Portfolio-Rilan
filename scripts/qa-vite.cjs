@@ -46,7 +46,7 @@ const b=await launch();try{
 
  const ctx=await b.newContext({javaScriptEnabled:false,viewport:{width:360,height:800}});
  await Promise.all(Array.from({length:5},async(_,i)=>{const p=await ctx.newPage();for(const r of routes.filter(x=>!x.private).filter((x,n)=>n%5===i)){
- const response=await p.goto(base+r.route,{waitUntil:"domcontentloaded",timeout:15000});
+ const response=await p.goto(base+r.route,{waitUntil:"load",timeout:20000});
  assert.ok(response.ok(),r.route+" HTTP "+response.status());assert.equal(await p.locator("main h1").count(),1,r.route);assert.equal(await p.locator("html").getAttribute("lang"),r.route.startsWith("/ar")?"ar":"en");assert.equal(await p.locator("html").getAttribute("dir"),r.route.startsWith("/ar")?"rtl":"ltr");assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,r.route+" overflow");assert.ok((await p.locator('link[rel=canonical]').getAttribute("href")).endsWith(r.canonical));
  const path=r.route.replace(/^\/ar(?=\/)/,""),project=data.portfolio.projects.find(x=>path==="/work/"+x.slug),article=data.blog.posts.find(x=>path==="/notes/"+x.slug);
  if(project){assert.equal(await p.locator(".flow summary").count(),project.architecture.length);await p.locator(".flow summary").first().click();assert.equal(await p.locator(".flow details[open]").count(),1)}
