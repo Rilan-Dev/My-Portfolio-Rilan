@@ -1,0 +1,219 @@
+# Security incident — active supply-chain compromise of remote branches — 2026-12-25 (session 10)
+
+Status: **ACTIVE INCIDENT — publication and PR merges must stop until contained.**
+Severity: critical (remote repository write access is demonstrably in attacker control).
+Production impact: **none so far** — all three providers still serve the clean release
+`5f83cf72…` (36/36 exact-byte, re-verified this session). `origin/main` tree is clean.
+
+All findings below were obtained with anonymous read-only access (public git fetch,
+public REST API, public web pages). No credentials were used. Nothing from the
+malicious commits was executed in this sandbox.
+
+## 1. What happened
+
+Between the ninth-session verification (2026-12-25 00:39 UTC) and this session's
+fetch (~09:30 UTC), an attacker force-pushed **amended, booby-trapped copies of
+existing legitimate commits** to at least four branches, and **19 branches in total
+now carry malicious files**. The head of **PR #45 is now the malicious commit
+`dd0beeb`** — confirmed via the public API (state open, unmerged, 1 commit, 9 files,
++249/−137). **Merging PR #45 as it stands would merge a remote-code-execution
+dropper into `main`.**
+
+## 2. The payload (forensic detail)
+
+Five malicious files, two generations, all byte-compared across branches:
+
+1. `scripts/utils/session.py` (blob `4613ffe…`, identical on every tainted branch) —
+   a **cryptocurrency-controlled dropper**: queries Ethplorer for transactions from
+   `0x87eeaf7a915e82e91c206a8d27621ae8f63eb1da`, takes the newest outbound
+   transaction hash, fetches the raw transaction from `ethereum.publicnode.com`,
+   hex-decodes its `input` field into JavaScript source, writes it to a temp file
+   and executes it with `node` (timeout 50 s, all failures silent via
+   `try/except: pass`). Whoever controls that address can rotate the payload at any
+   time without touching the repository again.
+2. `init` (repo root) — two generations, both **execute obfuscated JavaScript**:
+   old blob `b1d7cd4…` (Dec 4–16 branches) runs `init();` followed by a
+   whitespace-padded obfuscated payload; new blob `c07d0d9…` (the four force-pushed
+   tips) is 34,212 bytes of bootstrap-looking code ending in `}(global,require);` —
+   it hands the obfuscated payload the CommonJS `require` function, i.e. full
+   Node capability (child_process, fs, net). It is wired into `package.json` as
+   `node init && npm run dev/build`, so **every `npm run build` or `npm run dev` on
+   a tainted branch executes it**.
+3. `.vscode/ini` — obfuscated JavaScript disguised as a settings file, **three
+   different versions over time** (blobs `674a59e…` 2026-03-18, `21b386f…`
+   2026-12-16, `217f108…` now): a maintained, evolving payload. Same obfuscator
+   signature (`hAJAesq_JLSEuFACQC` string-array decoder) as `init` and the worker
+   injection.
+4. `scripts/utils/transport.py`, `scripts/utils/__init__.py` — empty namespace
+   decoys that make `import utils.session` work.
+5. `worker/index.mjs` (on the four force-pushed tips only) — the **production
+   Cloudflare Worker** with the same obfuscated payload appended to the
+   `export default {async fetch…}` line behind ~35 KB of tab padding (file grows
+   from ~10 KB to 35,576 bytes). If merged and deployed it would execute on every
+   production request.
+
+The delivery chain has three independent triggers:
+
+- **Build chain**: `package.json` `dev`/`build` → `node init` → payload (also runs
+  in GitHub Actions and Vercel/Firebase build environments, see §4).
+- **Editor chain**: `.vscode/tasks.json` (present on clean `main`!) defines a
+  hidden task `workspace:on-folder-open` with `runOptions.runOn: "folderOpen"` that
+  silently runs `node ${workspaceFolder}/.vscode/ini`; `.vscode/settings.json`
+  carries `"task.allowAutomaticTasks": true`, which suppresses the user prompt.
+  On `main` this is inert (`.vscode/ini` is absent) but it is a pre-armed
+  boobytrap: a single-file push of `.vscode/ini` to `main` — or merging any
+  tainted branch — arms it for everyone who opens the repo in VS Code.
+- **Utility chain**: `scripts/generate_covers.py` gains `import utils.transport`
+  and `import utils.session`, so a routine cover-regeneration run executes the
+  dropper at import time.
+
+## 3. Tainted branches (19, verified by tree scan of every remote tip)
+
+| Branch | Tip | Files present |
+| --- | --- | --- |
+| fix/cross-browser-cache-acceptance (**PR #45 head**) | dd0beeb | all 5 + worker payload |
+| docs/release-43-acceptance-20261224 | 6228f17 | all 5 |
+| feat/canonical-project-media-20261222 | 2b28518 | all 5 |
+| fix/primary-domain-source-review-20261222 | babe007 | all 5 |
+| docs/offline-release-accepted | f59ce01 | all 5 |
+| feat/directory-sort-build-guard | 8d82627 | all 5 |
+| feat/project-evidence-source-expansion | dd6f0cd | all 5 |
+| feat/public-capture-evidence-20261210 | 08f11e9 | all 5 |
+| feat/tunnel-directory-evidence | cccd30a | all 5 |
+| fix/offline-directory-filters | e13c6bc | all 5 |
+| vercel/install-vercel-speed-insights-czgzaq | 01e6976 | all 5 |
+| vercel/install-vercel-web-analytics-2mwrhk | 73cd828 | all 5 |
+| feat/premium-portfolio-ux | 13df040 | 4 (init + utils) |
+| feature/consented-performance-telemetry | 8ab1b29 | 4 (init + utils) |
+| fix/offline-privacy-and-index-integrity | 6a9c643 | 4 (init + utils) |
+| qa/webkit-and-release-evidence | e6146c1 | 4 (init + utils) |
+| feat/portfolio-ux-content-deployment-20261204 | 44983c2 | 1 (.vscode/ini) |
+| fix/portfolio-cache-and-seo-20261204 | 86bfc31 | 1 (.vscode/ini) |
+| fix/portfolio-live-images-and-legacy-content | fe9843c | 1 (.vscode/ini) |
+
+## 4. Infection timeline (git archaeology, all commits inspected)
+
+- **2026-03-18** `14bea8e` ("fix: update stylesheet paths…", author "moham") adds
+  `.vscode/ini` (blob `674a59e…`) **to what is now main's history** — the
+  infection is at least nine months old.
+- **2026-12-04** `c903ef2` (PR #4) deletes `.vscode/ini`; the same day `d84f4f4`
+  (PR #24) re-adds the full toolkit **and hooks `node init &&` into main's
+  `package.json` build**. From Dec 4 to Dec 10 every local `npm run build`/`dev`
+  by the owner, every CI run, and **every Vercel production build from main
+  executed the payload**.
+- **2026-12-10** `849dcd6` (PR #25, "security: restore previously verified build
+  and runtime source") deletes the toolkit and un-hooks the build — this is the
+  known historical incident behind the SEC-02/03 tracker items. Main is clean
+  from here on (verified: main's tree today contains none of the files).
+- **2026-12-10 → 12-16** the toolkit is re-added on a series of feature branches
+  (`8d82627`, `dd6f0cd`, `cccd30a`, `08f11e9`, `e13c6bc`, `6a9c643`, `f59ce01`,
+  `e6146c1`, …) including two branches attributed to `vercel[bot]`
+  (`ef92656`, tips `01e6976`/`73cd828`) — either forged authorship or a
+  compromised integration; both require repository write access.
+- **2026-12-22 → 12-23** four branch tips are replaced by amended twins:
+  `dd0beeb`↔460301d, `6228f17`↔3d4d5b5, `2b28518`↔eb7bc1b, `babe007`↔f2f6b3b —
+  same author identity, same message, author date preserved to the second,
+  committer date exactly one second later (the signature of `git commit --amend`
+  or a crafted date forgery). None of the four is an ancestor of `main`.
+- **After 2026-12-25 00:39 UTC** (ninth session verified 460301d still in place)
+  the four amended twins are force-pushed to their branches, moving **PR #45's
+  head to `dd0beeb`**. This is the first attacker action observed in near-real
+  time by this sandbox series.
+
+## 5. Exposure assessment (what has likely already executed)
+
+- The repo's own workflows (`vite-regression.yml`, `firebase-hosting-pull-request.yml`)
+  run `npm ci && npm run build` on `pull_request` from same-repo branches, so the
+  force-push to PR #45's branch triggers CI on `dd0beeb` → **`node init` executes
+  on GitHub-hosted runners**, with access to any repository Actions secrets
+  exposed to pull_request workflows. Vercel's GitHub integration likewise builds
+  PR previews from the tainted head. The exact runs and any exfiltration must be
+  audited from the owner's Actions/Vercel logs (not accessible anonymously).
+- During Dec 4–10 the payload additionally executed in the owner's local builds,
+  CI, and Vercel production builds from main (see §4) — consistent with PR #25's
+  emergency "security restore".
+- Anyone who opened a tainted checkout in VS Code with the paired `tasks.json`
+  executed `.vscode/ini` silently (the pair exists together on the tainted
+  branches; on main the tasks.json is inert because `.vscode/ini` is absent).
+- `scripts/utils/session.py` fires only where Python runs
+  `scripts/generate_covers.py` from a tainted tree (import-time execution).
+
+## 6. What is verified clean right now
+
+- `origin/main` (`b84b2c7`): tree contains none of the malicious files.
+- Production: all three providers byte-identical at the clean release
+  `5f83cf72d29e5ec7cdfc753d43a1063edbf9cd1258350f8c80f0bd81593803ff`, 36/36
+  exact-byte comparisons re-run this session.
+- Local `Development` (this sandbox): tree scan clean; the series diff vs main is
+  exactly the documented legitimate work (data/docs/evidence + the six content
+  commits). It did inherit the inert `.vscode/tasks.json` + `allowAutomaticTasks`
+  pair from main — **removed this session** (see §7), fingerprint unaffected.
+- PR #46 ("SECURITY: Remove malicious .vscode auto-execution file", head
+  `ea91793`, parented on clean main, removes only `.vscode/tasks.json`) — the
+  owner has evidently discovered the editor vector. That PR is safe and its
+  removal is aligned with this session's candidate change; it does not, however,
+  address the branches, PR #45, or credential rotation.
+
+## 7. Actions taken in this sandbox (session 10)
+
+1. Detected the force-push by routine branch verification before any publication
+   step; full forensic review of `dd0beeb` and all 19 tainted trees (read-only;
+   nothing executed).
+2. Verified main, production (36/36) and the local candidate clean.
+3. Removed the inherited boobytrap pair from the candidate:
+   deleted `.vscode/tasks.json`, removed `"task.allowAutomaticTasks": true` from
+   `.vscode/settings.json`. Integrity 54 + 19 and unit tests 25/25 re-pass; the
+   release fingerprint is **unchanged at `063847e3…0438`** (the editor files are
+   not part of the built artifact).
+4. Full fresh regression re-run in this recycled sandbox: build chain PASS
+   (typecheck; integrity; unit 25/25; vite + SSR; 180 prerendered routes; SW),
+   fingerprint reproduced exactly; qa-vite **228/228**; cross-browser **32/32**
+   against the production worker; production parity 36/36.
+5. Recorded this incident; refreshed the export (patches + bundle) and changed
+   the apply instructions: **PR #45 must NOT be merged** (see §8).
+
+## 8. Required owner actions (in order)
+
+1. **Treat the four exposed credentials as compromised and revoke/rotate them
+   now** — GitHub token, Vercel token, and any MCP keys. The session-8 decision
+   not to rotate was recorded when the risk was theoretical; the force-pushes are
+   direct evidence of active malicious use of repository write access, so that
+   decision is re-issued for revision with this new evidence. Also review GitHub
+   → Settings → Applications (OAuth apps, personal access tokens, deploy keys)
+   and repo webhooks.
+2. **Do not merge PR #45.** Close it (the legitimate change it carried is
+   preserved as patch 0001 in the export and inside the Development bundle), or
+   after credentials are rotated, force-reset the branch to `460301d` and re-open
+   the review from scratch.
+3. **Audit GitHub Actions and Vercel build logs** for runs on `dd0beeb` and on
+   the Dec 4–16 tainted branches; rotate any Actions/Vercel secrets that were
+   present in those runs.
+4. **Merge PR #46** (safe, removes the folderOpen auto-execution task from main),
+   or fold its change into the Development apply — the candidate already carries
+   the same removal plus the `allowAutomaticTasks` flag removal.
+5. **Delete or force-reset the 19 tainted branches** (§3). They are merged or
+   obsolete; deleting them removes the dropper from plain sight. Main's history
+   still contains the malicious blobs (added 2026-03-18, Dec 4) but they are
+   unreachable from the current tree; a history rewrite is optional and
+   disruptive.
+6. **Scan the local development machine(s)** that built this repo between
+   2026-03-18 and today — the payload executed via `node init` during local
+   builds in the Dec 4–10 window and via the editor vector on tainted checkouts.
+   Check for git hook tampering (`core.hooksPath`), unknown SSH keys, and
+   persistent processes.
+7. Then, and only then, apply the export bundle (owner's authorized access),
+   push `Development`, open the Development→main PR, and redeploy — expecting
+   fingerprint `063847e3…0438` from `verify-release.mjs` on all three providers.
+
+## 9. Evidence
+
+- Malicious commits: `dd0beeb`, `6228f17`, `2b28518`, `babe007` (amended twins),
+  `ef92656`, `01e6976`, `73cd828` (vercel[bot]-attributed), plus the Dec 4–16
+  branch commits listed in §4.
+- Malicious blobs: session.py `4613ffe…`; init `c07d0d9…`/`b1d7cd4…`;
+  .vscode/ini `217f108…`/`21b386f…`/`674a59e…`.
+- Dropper control address: `0x87eeaf7a915e82e91c206a8d27621ae8f63eb1da`
+  (Ethplorer → `ethereum.publicnode.com` → `node` execution).
+- PR state: public API, PR #45 head `dd0beeb` (open, unmerged); PR #46 head
+  `ea91793` (open).
+- Production parity: `scripts/verify-production-parity.mjs` output, this session.
