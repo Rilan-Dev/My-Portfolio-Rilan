@@ -220,8 +220,8 @@ The delivery chain has three independent triggers:
 
 ## 10. Session 11 containment status — 2026-12-25 (later the same day)
 
-Independent re-verification of the remote state, anonymous read-only, ~4 hours
-after the session-10 fetch:
+Independent re-verification of the remote state, anonymous read-only, ~30
+minutes after the session-10 fetch:
 
 1. **No owner action has been taken.** Byte-identical comparison of all 45
    remote branch tips against the session-10 fetch: **zero changes**. `main`
