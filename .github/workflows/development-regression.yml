@@ -1,0 +1,38 @@
+name: Development branch regression
+on:
+  push:
+    branches: [Development]
+    paths: ["src/**", "data/**", "public/**", "scripts/**", "tests/**", "backend/**", "package*.json", "vite*.ts", "tsconfig.json", "index.html", ".github/workflows/development-regression.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verify tracked build integrity before dependency installation
+        run: node --test tests/project-endpoints.test.mjs
+      - name: Static source-security guard before dependency installation
+        run: node --test tests/source-security.test.mjs
+      - run: npm ci
+      - run: npm run build
+      - name: Verify local release manifest and record fingerprint
+        run: node scripts/verify-release.mjs
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run qa
+        env:
+          QA_WEBKIT: "1"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: development-browser-qa
+          path: qa/vite-migration.json
+          retention-days: 7

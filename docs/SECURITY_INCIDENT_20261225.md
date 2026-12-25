@@ -367,3 +367,57 @@ below was re-established from scratch; nothing from prior sessions was assumed.
    (build, qa-vite 228/228, cross-browser 32/32, SEO 0 issues, parity 36/36).
    Publication remains **NO-GO** until the §8 checklist is completed by the
    owner through authorized access.
+
+## 12. Session 13 verification and permanent-development-workflow hardening — 2026-12-25
+
+1. **Remote state re-verified again (fresh `git ls-remote`, all refs): still
+   byte-identical to the session-10/11/12 observations.** No owner action, no
+   new attacker activity; `main` at `b84b2c7`; PR #45 open at `dd0beeb`; PR
+   #46 open at `ea91793`; all 19 tainted branches unchanged; no remote
+   `Development`; the 10-point owner checklist still shows 0 of 10 evidenced
+   complete. Production re-verified 36/36 byte-exact at `5f83cf72…` this
+   session.
+2. **Authorized-access discovery repeated exhaustively (per the session-13
+   directive to check alternative environments before declaring blocked)**:
+   nine provider CLIs absent (gh, vercel, wrangler, firebase, flyctl,
+   netlify, heroku, docker, doctl); no provider config directories; no token
+   environment variables; no SSH keys or credential helpers; no MCP
+   configurations or integrations (the sandbox platform's own tooling
+   libraries are not project access); one anonymous push attempt captured —
+   `fatal: could not read Username` (exit 128), identical to session 9. The
+   GitHub REST API rate limit was exhausted from this IP again (Actions-list
+   check not possible; branch-tip identity already proves no pushes
+   occurred). Conclusion: every publish-side operation remains owner-side;
+   this is now verified evidence, not assumption.
+3. **Permanent-development-workflow hardening added (session-13 deliverable,
+   fingerprint-neutral)**: new `.github/workflows/development-regression.yml`
+   — push-triggered on `Development` (plus `workflow_dispatch`), least
+   privilege (`contents: read`, `persist-credentials: false`), and the
+   security ordering the incident motivates: the tracked-integrity guard
+   (`tests/project-endpoints.test.mjs`, 6/6) **and** the static
+   source-security guard (`tests/source-security.test.mjs`, 5/5) run
+   **before `npm ci`** — both verified dependency-free (Node builtins only) —
+   then build (typecheck + unit 30/30 + vite + SSR + prerender + SW +
+   manifest), local release-manifest/fingerprint verification
+   (`scripts/verify-release.mjs`), browser QA with WebKit (as the PR
+   workflow does), and artifact upload. The workflow activates on the first
+   push of `Development` after containment. No existing workflow was
+   modified; the series' "no CI/workflow changes" audit property becomes
+   "one additive, line-reviewed, least-privilege workflow for the
+   Development branch" — a deliberate, documented deviation required by the
+   session-13 brief.
+4. **Preview-verification capability confirmed and exercised**: the
+   repository's verifiers already target arbitrary deployments —
+   `scripts/verify-release.mjs <url>` byte-verifies any HTTPS origin against
+   the exact fingerprint (usable unchanged for Vercel/Cloudflare/Firebase
+   preview URLs), and both browser suites accept `QA_BASE` (qa-vite 228
+   checks; qa-cross-browser 32 checks). This session ran cross-browser
+   against the built candidate served over HTTP (local preview simulation,
+   `QA_BASE=http://127.0.0.1:18820`): 32/32 — satisfying the requirement to
+   test the candidate, not only the production release. Full fresh
+   regression re-run green; fingerprint reproduced exactly at
+   `063847e3…0438`.
+5. **Containment verdict unchanged: ACTIVE and UNCONTAINED on the
+   repository; production unaffected.** The §8 owner checklist stands;
+   `docs/UX03_HUMAN_REVIEW_PROTOCOL.md` was added so the independent human
+   review can begin immediately once the preview environment exists.
