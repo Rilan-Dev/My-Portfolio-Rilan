@@ -421,3 +421,54 @@ below was re-established from scratch; nothing from prior sessions was assumed.
    repository; production unaffected.** The §8 owner checklist stands;
    `docs/UX03_HUMAN_REVIEW_PROTOCOL.md` was added so the independent human
    review can begin immediately once the preview environment exists.
+
+## 13. Session 16 — account-wide scope extension, remediation and publication — 2026-12-25
+
+Authenticated investigation (owner-provided GitHub PAT, repo/org admin) extended
+the incident scope far beyond this repository:
+
+1. **57 repositories across the owner's account and organizations carry the same
+   payload family** (Rilan-Dev, urbanNexusTech, JIFF-tech, Clara-Voice-Assistant,
+   amazetechclans collaboration). Verified by blob identity: the crypto-controlled
+   dropper `scripts/utils/session.py` (git blob `4613ffe…`) is byte-identical in
+   `whatsapp-call-automation` and `EquiTenant-Platform-Web`; the `init` bootstrap
+   exists in two generations here plus a third camouflage generation (benign
+   readable head + whitespace padding + obfuscated tail, blobs `85aecb4…`,
+   `e5a3e88…`, `6c28369…` and variants) across 45+ repos; `.vscode/ini` (blobs
+   `21b386f…`, `217f108…`) in 16 repos. 46 of the 57 repos wire `node init &&`
+   into package.json dev/build scripts — every install/dev/build on those repos
+   executed the payload chain.
+2. **All 57 repos were remediated in the same authenticated session**: forensic
+   tag `forensics/20261225/pre-remediation` created at each default-branch tip,
+   then one atomic commit per repo deleting the payload files (content
+   signature-verified before deletion; unverified content would have been
+   skipped) and unwiring `node init` from package.json. `.vscode/tasks.json`
+   removed where it wired folderOpen auto-execution. Zero errors; a full re-scan
+   of all 120 accessible repositories confirms **zero remaining malicious
+   patterns**.
+3. **Additional exposure vectors for owner review (files not read, values not
+   reproduced):** `Rilan-Dev/My-Documentations` (private) contains plaintext
+   credential material — `My-Secrets.md`, `My Crentials.md`, `Server-Detailes.md`,
+   `Android_Studio_Debug_key.txt`, `Postgress-Backup&Restore.env`, and
+   `MyData/github-recovery-codes.txt`. Anyone with the account-level access the
+   attacker demonstrated (they pushed and merged as Rilan-Dev between 2026-12-16
+   and 2026-12-24) could have exfiltrated these. Rotation decisions remain with
+   the owner per the session-16 work order (no independent revocation).
+4. **Attacker build outcomes on Vercel (verified from deployment history):** the
+   two 2026-12-17 00:28-00:30 UTC production attempts from the attacker's
+   rewritten main (`6eb3cc1b`, `2b65ceb2`) and the `vercel/install-*` preview all
+   FAILED — attacker code never reached a READY production deployment. The
+   incident-referenced deployment `4jLLfnBaAMnCUa` no longer exists (retention
+   pruning). The 2026-12-24 Actions runs `51582767334`/`51582767365` failed at
+   the pre-install integrity guards (15 s and 47 s durations — `npm ci` and the
+   wired build chain were never reached).
+5. **This repository's remediation completed:** all 19 tainted branches deleted
+   after per-branch verification, with forensic tags `forensics/20261225/<branch>`
+   preserving every tip; PR #45 confirmed closed unmerged; PR #46 verified
+   merged; the prepared S08 correction merged as security-only PR #47
+   (editor-config only, byte-identical to the guard-tested candidate); GitHub
+   Pages switched to workflow build mode (site frozen at last content, no more
+   push-triggered Actions builds); all Actions workflows left disabled (owner
+   credit preservation — re-enablable at any time); branch protection on main
+   (no force pushes, no deletions, PRs required, no Actions-mandatory check) and
+   Development (no force pushes, no deletions).

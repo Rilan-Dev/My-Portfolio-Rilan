@@ -109,12 +109,27 @@
     ]
   },
   "hybrid-kubernetes": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "TechStacks/DevOps/Kubernets/Kubernets-And-WireGuard",
+      "TechStacks/DevOps/Kubernets/Kubernets-Work-Notes"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "Rilan-Dev/My-Documentations",
+    "repositoryAccess": "private-owner",
+    "mappingNote": "Authenticated mapping 2026-12-25: runbook repository confirmed — the Kubernets-And-WireGuard directory matches the case study's multi-node cluster setup and WireGuard connectivity records."
   },
   "cloudflare-home-server": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "TechStacks/DevOps/CloudFlare",
+      "Installation-Apache2-Site-Hosting",
+      "MyData/Docker_Deployment_Commands.txt"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "Rilan-Dev/My-Documentations",
+    "repositoryAccess": "private-owner",
+    "mappingNote": "Authenticated mapping 2026-12-25: self-hosted publishing audit docs (CloudFlare directory plus Apache2 site-hosting installation notes and Docker deployment commands) match the tunnel/reverse-proxy operational audit case study."
   },
   "nexa-personal-assistant": {
     "status": "root-reviewed",
@@ -181,13 +196,34 @@
     ]
   },
   "star-city-interiors": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "README.md",
+      "package.json",
+      "app",
+      "components",
+      "Dockerfile",
+      "Jenkinsfile",
+      "next.config.ts"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "urbanNexusTech/StarCityNextJS",
+    "repositoryAccess": "private-org",
+    "mappingNote": "Authenticated mapping 2026-12-25: the Next.js migration repository (nodemailer contact flows, migrated from the static site) is the mapped primary source; the organization also holds the original static site and two later revamp attempts (Next.js GSAP revamp, TanStack Start rebuild) recorded as related repositories. The live site is served via Vercel behind Cloudflare DNS.",
+    "relatedRepositories": [
+      "urbanNexusTech/star-city-interiors-revamp",
+      "urbanNexusTech/startcity-revamp",
+      "urbanNexusTech/starCityInteriors"
+    ]
   },
   "twsl-logistics": {
     "status": "unavailable",
     "checkedOn": "2026-12-22",
-    "areas": []
+    "areas": [],
+    "repository": "Rilan-Dev/twsl_flutter",
+    "repositoryAccess": "private-owner",
+    "investigatedOn": "2026-12-25",
+    "investigationNote": "Repository identified 2026-12-25 via authenticated access: Rilan-Dev/twsl_flutter exists but contains zero files (0-byte repository, last push 2024-10-15) — the 'unavailable' status is confirmed as an empty source repository, not a missing mapping."
   },
   "matrimonial-web": {
     "status": "root-reviewed",
@@ -233,27 +269,52 @@
   "mtton-student-app": {
     "status": "empty",
     "checkedOn": "2026-12-22",
-    "areas": []
+    "areas": [],
+    "repository": "Rilan-Dev/Mtton-Customer-UI",
+    "repositoryAccess": "private-owner",
+    "investigatedOn": "2026-12-25",
+    "investigationNote": "Repository identified 2026-12-25 via authenticated access: Rilan-Dev/Mtton-Customer-UI contains only .gitattributes and .gitignore (no application source) — the 'empty' status is confirmed. The school administration source itself is amazetechclans/Mtton-Admin-UI (mapped under mtton-erp)."
   },
   "mtton-erp": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "README.md",
+      "package.json",
+      "app",
+      "components",
+      "middleware.ts",
+      "Dockerfile",
+      "Jenkinsfile",
+      "docker-compose.yml"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "amazetechclans/Mtton-Admin-UI",
+    "repositoryAccess": "private-collaborator",
+    "mappingNote": "Authenticated mapping 2026-12-25: TypeScript/Next.js school-administration interface confirmed (amazetechclans organization); the same organization hosts the carwataxi and shopcms deployments."
   },
   "carwataxi": {
     "status": "mapping-pending",
-    "areas": []
+    "areas": [],
+    "investigatedOn": "2026-12-25",
+    "investigationNote": "Investigated 2026-12-25 with authenticated access: no repository for the CarwaTaxi ride-hailing applications is accessible to the current credentials (searched 120 accessible repositories including organizations JIFF-tech, urbanNexusTech, Clara-Voice-Assistant and the amazetechclans collaboration; the deployed site lives at carwataxi.amazetechclans.com, an organization whose repositories are not listable with this token). Owner input or org-level access is required."
   },
   "megzy-admin": {
     "status": "mapping-pending",
-    "areas": []
+    "areas": [],
+    "investigatedOn": "2026-12-25",
+    "investigationNote": "Investigated 2026-12-25 with authenticated access: no repository matching the Megzy Laravel e-commerce administration application is accessible (name and dependency searches across 120 accessible repositories returned nothing). The source may live in the client's own version control."
   },
   "megzy-customer": {
     "status": "mapping-pending",
-    "areas": []
+    "areas": [],
+    "investigatedOn": "2026-12-25",
+    "investigationNote": "Investigated 2026-12-25 with authenticated access: no repository matching the Megzy customer web application is accessible (searched as above)."
   },
   "estore-commerce": {
     "status": "mapping-pending",
-    "areas": []
+    "areas": [],
+    "investigatedOn": "2026-12-25",
+    "investigationNote": "Investigated 2026-12-25 with authenticated access: no Flutter+Django e-commerce repository matching this case study is accessible among the 120 accessible repositories."
   },
   "matrimonial-mobile": {
     "status": "root-reviewed",
@@ -297,11 +358,15 @@
   },
   "shopcms": {
     "status": "mapping-pending",
-    "areas": []
+    "areas": [],
+    "investigatedOn": "2026-12-25",
+    "investigationNote": "Investigated 2026-12-25 with authenticated access: no repository for the multi-tenant ShopCMS SaaS is accessible (deployment observed at bz.amazetechclans.com; the amazetechclans organization is not listable with this token)."
   },
   "nadir-investment": {
     "status": "mapping-pending",
-    "areas": []
+    "areas": [],
+    "investigatedOn": "2026-12-25",
+    "investigationNote": "Investigated 2026-12-25 with authenticated access: no Flutter/GraphQL property-investment repository matching this case study is accessible."
   },
   "dynamic-ui-and-cms": {
     "status": "root-reviewed",
@@ -313,20 +378,51 @@
     ]
   },
   "jenkins-container-operations": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "TechStacks/DevOps/Jenkins"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "Rilan-Dev/My-Documentations",
+    "repositoryAccess": "private-owner",
+    "mappingNote": "Authenticated mapping 2026-12-25: Jenkins directory contains Jenkins_Setup.md and remote/server-to-server deployment Groovy scripts matching the documented LTS upgrade and recovery exercise."
   },
   "database-cdc-lab": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "TechStacks/Database/DB_CDC_Work"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "Rilan-Dev/My-Documentations",
+    "repositoryAccess": "private-owner",
+    "mappingNote": "Authenticated mapping 2026-12-25: DB_CDC_Work contains Kafka-Domain-Based-Sync.md plus Kafka bundles, matching the change-data-capture lab including domain-oriented synchronization."
   },
   "database-migration-recovery": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "TechStacks/Database/MSSQL",
+      "TechStacks/Database/PostgresSQL"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "Rilan-Dev/My-Documentations",
+    "repositoryAccess": "private-owner",
+    "mappingNote": "Authenticated mapping 2026-12-25: database runbooks live in the documentation repository (MSSQL and PostgresSQL directories); the public mssql-backup-manager repository is the related SQL Server backup tooling.",
+    "relatedRepositories": [
+      "Rilan-Dev/mssql-backup-manager"
+    ]
   },
   "local-llm-research": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "TechStacks/DevOps/Anaconda"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "Rilan-Dev/My-Documentations",
+    "repositoryAccess": "private-owner",
+    "mappingNote": "Authenticated mapping 2026-12-25: LLM From Scratch Runbook.md in the Anaconda directory matches the local-inference experiments; the public Anaconda-LLM-Training repository holds the related notebooks.",
+    "relatedRepositories": [
+      "Rilan-Dev/Anaconda-LLM-Training"
+    ]
   },
   "ai-source-library": {
     "status": "root-reviewed",
@@ -443,20 +539,70 @@
     ]
   },
   "urban-nexus-website": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "README.md",
+      "package.json",
+      "app",
+      "components",
+      "Dockerfile",
+      "Jenkinsfile",
+      "docker-compose.yaml",
+      "next.config.ts"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "urbanNexusTech/urbannexustech",
+    "repositoryAccess": "private-org",
+    "mappingNote": "Authenticated mapping 2026-12-25: organization repository confirmed as the Next.js/React corporate site source; dependency manifest matches the previously reviewed metadata (Next.js, React, validation libraries)."
   },
   "fvision-landscaping-website": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "package.json",
+      "app",
+      "components",
+      "Dockerfile",
+      "Jenkinsfile",
+      "docker-compose.yml",
+      "next.config.ts"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "urbanNexusTech/fvision-website",
+    "repositoryAccess": "private-org",
+    "mappingNote": "Authenticated mapping 2026-12-25: organization repository confirmed as the React/Next.js landscaping site source matching the reviewed dependency stack."
   },
   "urban-horticulture-website": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "api",
+      "css",
+      "js",
+      "images",
+      "PHPMailer-master",
+      "Dockerfile",
+      "Jenkinsfile",
+      "docker-compose.yaml"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "urbanNexusTech/urbanHorticultureTrading",
+    "repositoryAccess": "private-org",
+    "mappingNote": "Authenticated mapping 2026-12-25: organization repository confirmed as the PHP product website with PHPMailer integration, matching the reviewed email-integration dependency declaration."
   },
   "urban-agriculture-website": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "README.md",
+      "ARCHITECTURE.md",
+      "DEPLOYMENT_RUNBOOK.md",
+      "package.json",
+      "src",
+      "public",
+      "next.config.ts"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "urbanNexusTech/urban-agriculture-green-house-forming-products",
+    "repositoryAccess": "private-org",
+    "mappingNote": "Authenticated mapping 2026-12-25: repository package.json declares next 16.2.10, three ^0.185, framer-motion ^12 and gsap ^3.15 — an exact match to the case study's declared source stack."
   },
   "technical-documentation-archive": {
     "status": "root-reviewed",
@@ -482,8 +628,19 @@
     ]
   },
   "interactive-ai-interface": {
-    "status": "mapping-pending",
-    "areas": []
+    "status": "root-reviewed",
+    "areas": [
+      "app",
+      "docs",
+      "checks",
+      "capture",
+      "package.json",
+      ".github"
+    ],
+    "checkedOn": "2026-12-25",
+    "repository": "Rilan-Dev/ChatGPT",
+    "repositoryAccess": "private-owner",
+    "mappingNote": "Authenticated mapping 2026-12-25: the Vercel project interactive-ai-iai is connected to this repository (conversation workspace application sources); prior interface review conclusions unchanged."
   },
   "forge-ai-workspace": {
     "status": "root-reviewed",
