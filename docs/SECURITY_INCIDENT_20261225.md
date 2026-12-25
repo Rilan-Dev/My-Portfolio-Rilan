@@ -307,3 +307,63 @@ minutes after the session-10 fetch:
    infection-era commit `14bea8e`. Unit tests now 30/30; the release
    fingerprint is **unchanged at `063847e3…0438`** (guard and editor files are
    not part of the built artifact; full build chain re-verified).
+
+## 11. Session 12 containment verification — 2026-12-25 (later the same day)
+
+Independent read-only re-verification, anonymous access only. Every check
+below was re-established from scratch; nothing from prior sessions was assumed.
+
+1. **Remote state: byte-identical to the session-11 observation — still zero
+   owner action, zero new attacker activity.** Fresh `git ls-remote` (45
+   branches): every tip matches the session-10/11 state exactly; the fetch
+   updated zero remote-tracking refs (reflog shows the only force-update entry
+   for `fix/cross-browser-cache-acceptance` remains the session-10 detection at
+   2026-12-25 09:28:30 UTC). `main` still `b84b2c7` (clean); no remote
+   `Development`; all 19 tainted branches (§3) retain their documented
+   malicious tips; no new, renamed or deleted branches.
+2. **PR #45: still OPEN and unmerged with the malicious head `dd0beeb`.**
+   Authoritative evidence: `refs/pull/45/head` = `dd0beeb` and
+   `refs/pull/45/merge` exists (git protocol, seconds fresh); the raw
+   `patch-diff.githubusercontent.com` endpoint returns the full malicious
+   9-file diff live (125,780 bytes: `init`, `.vscode/ini`, `package.json`
+   build hook, `scripts/utils/*` dropper, `worker/index.mjs` payload).
+   `main` not moving independently confirms no merge. **Never merge this PR.**
+3. **Methodology note (new, important for future verification): the public PR
+   HTML page retrieved through a caching web proxy can serve a STALE
+   pre-attack view.** During this session a proxied fetch of the PR #45 page
+   reported head `460301d`, 1 file, 1 insertion/1 deletion and the green
+   2026-12-23 23:33 checks — the state before the 2026-12-24 12:14 force-push.
+   The git refs and the raw diff endpoint (both fetched fresh) are
+   authoritative and show the malicious head. Any future PR-state
+   verification must rely on `git ls-remote refs/pull/*` and the
+   `patch-diff.githubusercontent.com` endpoints, not cached HTML.
+4. **PR #46: still OPEN and unmerged at `ea91793`** (`refs/pull/46/head`;
+   `main` unmoved). Its live raw diff re-verified safe: a single-file deletion
+   of `.vscode/tasks.json` (36 lines removed, no additions) — the hidden
+   `workspace:on-folder-open` / `runOptions.runOn: "folderOpen"` task that
+   executes `.vscode/ini`.
+5. **Production: still clean and untouched** — all three providers verified
+   36/36 exact-byte at `5f83cf72…383ff` this session
+   (`scripts/verify-production-parity.mjs`). Documented-links probe 30/30
+   HTTP 200 including all five primary domains.
+6. **Owner containment status against the §8 checklist: 0 of 10 actions have
+   any evidence of completion.** Verified incomplete (fresh evidence):
+   close PR #45 (still open, malicious head); merge/apply PR #46 (main
+   unmoved, tasks.json still present); delete/reset the 19 tainted branches
+   (all tips unchanged). Unknown (owner-side dashboards, not anonymously
+   observable): the four-credential rotation; the GitHub PAT/deploy-key/
+   webhook/integration audit; the Vercel deployment `4jLLfnBaAMnCUa` log
+   audit; the Actions runs 51582767334/51582767365 review; the Cloudflare
+   build-failure review; the Dec 4–16 preview-build review; the
+   development-machine persistence scans. The total absence of repository
+   activity of any kind since the attack (~36 h) is consistent with the
+   incident remaining uncontained, but per the verification rule, unknown
+   items are not counted as either done or not done.
+7. **Candidate preservation re-verified**: local Development `5540e93`
+   (19 commits ahead), HEAD tree `2426c90…` byte-exact against the session-11
+   record; the 19-patch export and bundle both apply-tested on fresh isolated
+   clones reproducing the exact tree; source-security guards 30/30; full
+   regression green with the fingerprint reproduced exactly at `063847e3…0438`
+   (build, qa-vite 228/228, cross-browser 32/32, SEO 0 issues, parity 36/36).
+   Publication remains **NO-GO** until the §8 checklist is completed by the
+   owner through authorized access.
