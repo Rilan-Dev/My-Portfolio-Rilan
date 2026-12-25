@@ -217,3 +217,52 @@ The delivery chain has three independent triggers:
 - PR state: public API, PR #45 head `dd0beeb` (open, unmerged); PR #46 head
   `ea91793` (open).
 - Production parity: `scripts/verify-production-parity.mjs` output, this session.
+
+## 10. Session 11 containment status — 2026-12-25 (later the same day)
+
+Independent re-verification of the remote state, anonymous read-only, ~4 hours
+after the session-10 fetch:
+
+1. **No owner action has been taken.** Byte-identical comparison of all 45
+   remote branch tips against the session-10 fetch: **zero changes**. `main`
+   still `b84b2c7` (clean, verified); no remote `Development` exists; PR #45
+   still OPEN, unmerged, head `dd0beeb` (public API); PR #46 still OPEN,
+   unmerged, head `ea91793` (public PR page: 1 commit, 1 file). All 19 tainted
+   branches retain their malicious tips exactly. No new branches, no new
+   contamination since session 10.
+2. **Production remains clean and untouched**: all three providers re-verified
+   byte-identical at `5f83cf72…` (36/36 exact-byte comparisons this session).
+   The attacker has not deployed to production.
+3. **Confirmed provider-side execution exposure (new evidence)**: the public
+   PR #45 page shows the tainted head `dd0beeb` was **built by Vercel** (both
+   projects `rilan-portfolio-backend` and `rilan-vite-portfolio` report
+   "Ready") and **deployed by Cloudflare** ("Deployment successful!" — a
+   preview deployment, not production). Since `dd0beeb`'s `package.json` wires
+   `node init &&` into the build (§2), the payload **executed in the Vercel
+   build environments** for this PR, and the tainted `worker/index.mjs` (with
+   its appended obfuscated payload) **reached the Cloudflare edge as a
+   preview** where it can execute on request. The PR also carries 5 status
+   checks (the repo's `pull_request` workflows run `npm ci && npm run build`),
+   so `node init` likewise executed on GitHub-hosted runners with
+   `pull_request`-scoped secret access. Exact run logs and any exfiltration
+   remain owner-side to audit (§8 item 3) — this strengthens that requirement
+   from "possible" to "confirmed build-time execution occurred".
+4. **Credential revocation status: still unknown from the outside.** No
+   revocation can be verified anonymously without using the exposed values
+   (forbidden). The absence of any repository cleanup (item 1) is consistent
+   with the incident remaining uncontained; treat all four exposed credentials
+   as compromised until the owner confirms rotation (§8 item 1).
+5. **Candidate hardening extended (this sandbox series)**: commit `8986811`
+   adds `tests/source-security.test.mjs` — a static, never-executing regression
+   guard that fails the unit suite if any confirmed malicious vector re-enters
+   the tree (editor auto-tasks and `allowAutomaticTasks`, executables in
+   `.vscode/`, a root `init` bootstrap, `node init` in npm scripts, unexpected
+   npm lifecycle hooks, the `scripts/utils` dropper namespace and its Ethereum
+   control endpoint, worker tab-padding/size/obfuscation signatures, and known
+   obfuscator signatures across tracked source surfaces). Negative-tested: each
+   deliberately reintroduced vector fails the suite. Also removed the dormant
+   `tasks` object (a `runOn: "folderOpen"` lookalike referencing a nonexistent
+   `lint` script) from `.vscode/settings.json` — an inert remnant of the
+   infection-era commit `14bea8e`. Unit tests now 30/30; the release
+   fingerprint is **unchanged at `063847e3…0438`** (guard and editor files are
+   not part of the built artifact; full build chain re-verified).
