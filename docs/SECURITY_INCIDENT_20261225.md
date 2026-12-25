@@ -233,20 +233,61 @@ after the session-10 fetch:
 2. **Production remains clean and untouched**: all three providers re-verified
    byte-identical at `5f83cf72…` (36/36 exact-byte comparisons this session).
    The attacker has not deployed to production.
-3. **Confirmed provider-side execution exposure (new evidence)**: the public
-   PR #45 page shows the tainted head `dd0beeb` was **built by Vercel** (both
-   projects `rilan-portfolio-backend` and `rilan-vite-portfolio` report
-   "Ready") and **deployed by Cloudflare** ("Deployment successful!" — a
-   preview deployment, not production). Since `dd0beeb`'s `package.json` wires
-   `node init &&` into the build (§2), the payload **executed in the Vercel
-   build environments** for this PR, and the tainted `worker/index.mjs` (with
-   its appended obfuscated payload) **reached the Cloudflare edge as a
-   preview** where it can execute on request. The PR also carries 5 status
-   checks (the repo's `pull_request` workflows run `npm ci && npm run build`),
-   so `node init` likewise executed on GitHub-hosted runners with
-   `pull_request`-scoped secret access. Exact run logs and any exfiltration
-   remain owner-side to audit (§8 item 3) — this strengthens that requirement
-   from "possible" to "confirmed build-time execution occurred".
+3. **Provider build outcomes on `dd0beeb` — all failed; exposure is narrower
+   than first recorded (corrected after full run/status audit this session)**.
+   Force-push timestamp established as **2026-12-24T12:14:23Z** (Actions run
+   and check timestamps; see item 3b). Per-provider results for the tainted
+   head, from the public check-runs/commit-status APIs:
+   - **GitHub Actions ×2** ("browser-qa" 51582767334, "validate_and_preview"
+     51582767365): both **failed at the first step** — the pre-install
+     integrity guard (`node --test tests/project-endpoints.test.mjs`, added to
+     main via PR #43/`eb7bc1b`) deterministically fails on the tainted tree.
+     Run durations ~6 s and ~20 s: **`npm ci` and `node init` were never
+     reached; the payload did NOT execute on GitHub-hosted runners.** The
+     pre-existing defense worked exactly as designed.
+   - **Vercel frontend (`rilan-vite-portfolio`)**: build **FAILED ~16 s** after
+     the push (status 2026-12-24T12:14:39Z, deployment `4jLLfnBaAMnCUa`).
+     Dependencies are identical to the legitimate head (verified by diffing
+     the malicious `package.json`), whose green build completed in ~21 s — so
+     install succeeded and the earliest failing step is the build command
+     itself, which begins with `node init &&`. **The payload was invoked in
+     the Vercel build environment and evidently crashed within seconds**
+     (consistent with the obfuscated bootstrap failing fast rather than the
+     dropper's silent try/except). A brief execution window with potential
+     access to Vercel build environment variables existed. Owner action:
+     audit the deployment log and rotate Vercel env vars/secrets (§8 item 3).
+   - **Vercel backend (`rilan-portfolio-backend`)**: SUCCESS within ~4 s — a
+     cache hit; the malicious diff does not touch `backend/`, so no payload
+     executed in that build context.
+   - **Cloudflare Workers build**: **FAILED** (check-run 2026-12-24T12:14:27Z).
+     **The tainted `worker/index.mjs` was never deployed — not even as a
+     preview.** (An earlier "Deployment successful!" fragment on the PR page
+     belongs to the Cloudflare bot's comment from the legitimate Dec 23
+     23:33 build; the check-run for `dd0beeb` is authoritative.)
+   - **Firebase**: nothing tainted was deployed (the Actions preview failed at
+     the guard).
+   The earlier statement (first recorded in this §10 draft and in the
+   session-11 control-doc entries) that the payload "executed on GitHub-hosted
+   runners" and that the worker "reached the Cloudflare edge" is **retracted
+   and corrected** by the run-level evidence above.
+
+   3b. **Attack timeline correction**: the force-push of `dd0beeb` to
+   `fix/cross-browser-cache-acceptance` happened at **2026-12-24T12:14:23Z**
+   (not "after 2026-12-25 00:39 UTC" as §4 inferred). §4's inference relied on
+   the ninth session's report that `460301d` was still in place at Dec 25
+   00:39 — that verification was a **misidentification**: the amended twin
+   preserves the commit message and commit count, and the run record proves
+   no re-push of `460301d` occurred after Dec 23 23:33 (its only runs are the
+   green ones from 2026-12-23T23:33:05Z; any branch update would have
+   triggered the unfiltered `firebase-hosting-pull-request` workflow). No
+   workflow runs have been deleted (the complete all-time list is consistent
+   with the PR history). The push times of the other three amended twins
+   remain unobserved (their branches carry no open PRs, so no runs exist to
+   timestamp them anonymously). Note also: the owner opened PR #46 at/by
+   2026-12-25T00:01:39Z (its Firebase preview run timestamp) — evidence of
+   owner awareness of the `.vscode` vector by then, roughly 12 hours after
+   the force-push, while the broader compromise (PR #45 head swap, 19
+   branches, credentials) remained unaddressed.
 4. **Credential revocation status: still unknown from the outside.** No
    revocation can be verified anonymously without using the exposed values
    (forbidden). The absence of any repository cleanup (item 1) is consistent
