@@ -1,6 +1,6 @@
 import {matchRoutes} from "react-router-dom";
 import {articles,projects,roles,projectIn,articleIn,asset,origin,type Locale} from "./content/data";
-const table=[{path:"/",id:"home"},{path:"/hire",id:"hire"},{path:"/resume",id:"resume"},{path:"/resume-ats",id:"cv"},{path:"/cv/:id",id:"cv"},{path:"/work",id:"work"},{path:"/work/:slug",id:"project"},{path:"/notes",id:"notes"},{path:"/notes/:slug",id:"article"},{path:"/contact",id:"contact"},{path:"/privacy",id:"privacy"},{path:"/admin",id:"admin"},{path:"/login",id:"login"},{path:"/offline",id:"offline"},{path:"*",id:"notfound"}];
+const table=[{path:"/",id:"home"},{path:"/about",id:"about"},{path:"/expertise",id:"expertise"},{path:"/hire",id:"hire"},{path:"/resume",id:"resume"},{path:"/resume-ats",id:"cv"},{path:"/cv/:id",id:"cv"},{path:"/work",id:"work"},{path:"/work/:slug",id:"project"},{path:"/notes",id:"notes"},{path:"/notes/:slug",id:"article"},{path:"/contact",id:"contact"},{path:"/privacy",id:"privacy"},{path:"/admin",id:"admin"},{path:"/login",id:"login"},{path:"/offline",id:"offline"},{path:"*",id:"notfound"}];
 export function href(path:string,lang:Locale){return lang==="ar"?"/ar"+path:path}
 export function resolveRoute(pathname:string,search=""){
  let path=pathname.replace(/\/index\.html$/,"/").replace(/\.html$/,"").replace(/\/+$/,"")||"/";
@@ -27,12 +27,14 @@ function clampDesc(s:string,max=158){if(s.length<=max)return s;const cut=s.slice
 function titleTag(t:string){const suffix=" | Mohammed Rilan J";if(t.length+suffix.length<=70)return t+suffix;const name=t.split(" — ")[0];return (name.length+suffix.length<=70?name:t.slice(0,68))+suffix}
 export function metadata(r:Route){
  const a=r.lang==="ar",p=r.project&&projectIn(r.project,r.lang),n=r.article&&articleIn(r.article,r.lang);
- const labels:Record<string,string>={home:a?"مهندس البرمجيات والذكاء الاصطناعي":"Full-Stack & AI Engineer · Dubai",hire:a?"نظرة عامة للتوظيف":"Recruiter overview",work:a?"المشاريع":"Project directory",notes:a?"المقالات التقنية":"Technical articles",resume:a?"السيرة المهنية":"Professional resume",cv:r.role?(a?r.role.ar:r.role.title):(a?"السيرة الذاتية":"ATS-friendly CV"),contact:a?"التواصل":"Contact",privacy:a?"الخصوصية":"Privacy",admin:a?"مساحة المسودات":"Draft workspace",login:a?"الإدارة":"Administration",offline:a?"دون اتصال":"Offline",notfound:a?"الصفحة غير موجودة":"Page not found"};
- const desc=p?.description||n?.excerpt||(a?"مهندس برمجيات وذكاء اصطناعي في دبي. مشاريع تقنية ومقالات وسيرة مهنية.":"Dubai-based full-stack and AI engineer: documented projects, technical articles and professional experience.");
+ const labels:Record<string,string>={home:a?"مهندس البرمجيات والذكاء الاصطناعي":"Full-Stack & AI Engineer · Dubai",about:a?"نبذة ونظرة مهنية":"About",expertise:a?"الخبرات الهندسية":"Engineering expertise",hire:a?"نظرة عامة للتوظيف":"Recruiter overview",work:a?"المشاريع":"Project directory",notes:a?"المقالات التقنية":"Technical articles",resume:a?"السيرة المهنية":"Professional resume",cv:r.role?(a?r.role.ar:r.role.title):(a?"السيرة الذاتية":"ATS-friendly CV"),contact:a?"التواصل":"Contact",privacy:a?"الخصوصية":"Privacy",admin:a?"مساحة المسودات":"Draft workspace",login:a?"الإدارة":"Administration",offline:a?"دون اتصال":"Offline",notfound:a?"الصفحة غير موجودة":"Page not found"};
+ const aboutDesc=a?"مهندس برمجيات وذكاء اصطناعي مقيم في دبي: المسار المهني والقيم الهندسية والتعليم.":"Dubai-based full-stack and AI engineer: professional path, engineering values and education.";
+ const expertiseDesc=a?"أربع مسارات هندسية: الذكاء الاصطناعي والبرمجيات المتكاملة والسحابة والجوال مع مهارات ومشاريع مختارة لكل مسار.":"Four engineering tracks — AI, full-stack, cloud and mobile — with skills and selected case studies for each.";
+ const desc=p?.description||n?.excerpt||(r.kind==="about"?aboutDesc:r.kind==="expertise"?expertiseDesc:(a?"مهندس برمجيات وذكاء اصطناعي في دبي. مشاريع تقنية ومقالات وسيرة مهنية.":"Dubai-based full-stack and AI engineer: documented projects, technical articles and professional experience."));
  return {title:titleTag(p?.title||n?.title||labels[r.kind]||labels.notfound),description:clampDesc(desc),image:asset(p?.image||n?.image||"./assets/images/optimized/rilan-avator.webp"),canonical:r.canonical,noindex:r.private};
 }
 export function pagePaths(){
- const base=["/","/hire","/resume","/resume-ats","/work/","/notes/","/contact","/privacy",...roles.map(r=>"/cv/"+r.id),...projects.map(p=>"/work/"+p.slug),...articles.map(p=>"/notes/"+p.slug)];
+ const base=["/","/about","/expertise","/hire","/resume","/resume-ats","/work/","/notes/","/contact","/privacy",...roles.map(r=>"/cv/"+r.id),...projects.map(p=>"/work/"+p.slug),...articles.map(p=>"/notes/"+p.slug)];
  return [...base,...base.map(p=>href(p,"ar")),"/admin","/login","/offline","/404","/ar/admin","/ar/login","/ar/offline","/ar/404","/project-detail","/blog"];
 }
 

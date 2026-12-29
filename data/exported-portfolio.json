@@ -281,6 +281,8 @@
           "LLM APIs"
         ],
         "role": "AI, full-stack and platform contributions",
+        "problem": "Organizations need assistants grounded in their own knowledge rather than a fluent general model. The engineering problem is retrieval fidelity: answers must cite evidence from the intended knowledge base, respect organizational access boundaries, and stay correct as documents are replaced.",
+        "outcome": "The multi-tenant platform combines document ingestion, retrieval-augmented generation, configurable assistants and voice-enabled experiences on a Next.js/TypeScript and Python stack with PostgreSQL and Qdrant, with organizational roles and assistant configuration. The public product homepage rendered on the original Clara domain on 22 December 2026; knowledge-base access, answer correctness, live voice and tenant isolation remain unverified.",
         "features": [
           "Knowledge-base ingestion and RAG workflows",
           "Organizational roles and assistant configuration",
@@ -444,6 +446,8 @@
         "category": "platform",
         "description": "A browser workspace control plane for people and AI agents. It brings local and hosted browser connections, scoped workspace permissions, session and tab operations, MCP/REST integrations and realtime state reconciliation into a shared workflow. Designed to maintain predictable boundaries between agents and operator-owned browser activity.",
         "role": "Browser platform integration and QA",
+        "problem": "People and AI agents need to share a browser workspace without agents holding unbounded control: real tabs must be tracked without treating browser runtime handles as durable records, expired sessions must reconcile cleanly, and operator-owned activity must stay predictable.",
+        "outcome": "The control plane unifies Manager, MCP and REST command surfaces over local and managed browser runtimes, with shared session/tab lifecycle services, durable state, an event outbox, realtime reconciliation, and browser health and regression testing. The public welcome page rendered on 22 December 2026; authenticated workspace sync, offline continuity and persistent browser authentication are separate acceptance requirements.",
         "technologies": [
           "TypeScript",
           "Next.js",
@@ -571,6 +575,8 @@
           "PostgreSQL"
         ],
         "role": "Product engineering and integrations",
+        "problem": "A communication assistant that acts on account-connected email, messaging and voice must distinguish reading, drafting and sending. Without that separation, automation can produce external side effects that no human approved.",
+        "outcome": "The documented scope covers email summaries and draft workflows, approval-aware interactions, voice integration with diagnostics, and integration-reliability work, keeping drafting separate from delivery and requiring explicit approval for external side effects. The public application entry rendered on 22 December 2026; account-connected workflows are not independently verified and this is not a certification of production readiness.",
         "features": [
           "Email summaries and draft workflows",
           "Approval-aware interactions",
@@ -861,6 +867,8 @@
           "CI/CD"
         ],
         "role": "Full-stack and deployment contributions",
+        "problem": "A contracting business needs public websites plus a content workflow in which nontechnical editors can update portfolios and digital assets without accidentally overwriting live business content, and in which releases can be previewed and rolled back safely.",
+        "outcome": "Delivered responsive business sites and a configurable content-management workflow with separate draft validation, UAT preview and release promotion environments, reusable UI and a documented release process. The public business site rendered on 22 December 2026; the CMS workflow is a conceptual summary of documented project scope, not an independently verified live topology.",
         "features": [
           "Content-management and portfolio workflows",
           "Responsive layouts and reusable UI",
@@ -916,6 +924,8 @@
           "RabbitMQ"
         ],
         "role": "Full-stack and AI workflow contributions",
+        "problem": "Teams receive customer conversations across WhatsApp, Telegram, email and other channels, and each channel exposes different identities and delivery semantics. Without a consolidated workspace, message triage is slow, context is lost between channels, and automation is difficult to bound safely.",
+        "outcome": "The product combines a consolidated omnichannel inbox with configurable agent workflows, provider binding and automation, implemented as separate web/server applications with tenant-control data boundaries, provider-binding contracts and queue-resilience checks. The primary product homepage and a secondary marketing homepage rendered publicly on 22 December 2026; sign-in, channel authorization, delivery, tenant isolation and self-hosted service health remain unverified.",
         "features": [
           "Omnichannel inbox and configurable agent workflows",
           "Provider selection and channel lifecycle test contracts",
@@ -1292,6 +1302,8 @@
           "Maps"
         ],
         "role": "Mobile development and integration contributions",
+        "problem": "A ride-hailing service needs paired passenger and driver Android workflows in which bookings, location updates and ride-state events may arrive out of order or duplicated, especially on weak connectivity, while location permissions must stay explicit.",
+        "outcome": "Built Android booking and ride workflow interfaces for drivers and passengers with location and backend API integration, separating booking requests, the driver workflow and server-confirmed trip states. The public application entry rendered on 22 December 2026; real dispatch, weak-connectivity reconciliation and physical-device acceptance are separate.",
         "features": [
           "Booking and ride workflow interfaces",
           "Location and API integrations",
